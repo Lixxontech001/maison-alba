@@ -1,65 +1,32 @@
-import { FlaskConical, Leaf, Plane, ShieldCheck } from 'lucide-react';
-
-const PILLARS = [
-  {
-    id: 'dermatologist',
-    icon: ShieldCheck,
-    title: 'Dermatologist Formulated',
-    description: 'Bio-available clinical concentrations',
-  },
-  {
-    id: 'transparency',
-    icon: FlaskConical,
-    title: 'Full Active Transparency',
-    description: 'Disclosed percentages & INCI',
-  },
-  {
-    id: 'botanical',
-    icon: Leaf,
-    title: 'Clean Botanical Standards',
-    description: 'Cold-pressed oils & mineral clays',
-  },
-  {
-    id: 'dispatch',
-    icon: Plane,
-    title: 'Global Express Dispatch',
-    description: 'North America, Qatar & GCC',
-  },
+const BENCHMARKS = [
+  'DERMATOLOGIST FORMULATED',
+  'DISCLOSED ACTIVE CONCENTRATIONS',
+  'ZERO SYNTHETIC FRAGRANCE',
+  'DISPATCH: NORTH AMERICA & GCC',
 ] as const;
 
 export function TrustStrip() {
   return (
     <section
-      aria-label="Clinical and botanical standards"
-      className="border-y border-hairline bg-sand py-6 sm:py-7"
+      aria-label="Clinical benchmarks"
+      className="border-b border-hairline bg-alabaster py-4"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.id}
-                className="flex items-start gap-3 lg:border-l lg:border-hairline lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
-              >
-                <Icon
-                  size={17}
-                  strokeWidth={1.25}
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-between lg:gap-x-0">
+          {BENCHMARKS.map((item, index) => (
+            <li key={item} className="flex items-center">
+              {index > 0 && (
+                <span
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-burgundy"
+                  className="mr-5 hidden h-3 w-[1px] bg-hairline lg:inline-block"
                 />
-                <div className="min-w-0">
-                  <h2 className="font-sans text-[10px] font-medium uppercase leading-snug tracking-[0.15em] text-espresso sm:text-[11px]">
-                    {pillar.title}
-                  </h2>
-                  <p className="mt-1 font-sans text-[12px] leading-snug text-stone">
-                    {pillar.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              )}
+              <span className="font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-stone">
+                {item}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

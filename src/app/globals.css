@@ -27,8 +27,9 @@
   --color-sage: var(--status-sage);
   --color-error: var(--status-error);
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 
   --radius-none: 0px;
   --radius-sharp: 2px;
@@ -54,6 +55,39 @@
   *:focus-visible {
     outline: 1px solid var(--ink-primary);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .input-luxury {
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-primary) 25%, transparent);
+    border-radius: 0px;
+    padding: 0.5rem 0 0.625rem 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-primary);
+    transition: border-color 0.25s ease;
+  }
+
+  .input-luxury::placeholder {
+    color: color-mix(in srgb, var(--ink-secondary) 55%, transparent);
+  }
+
+  .input-luxury:focus {
+    outline: none;
+    border-bottom-color: var(--ink-primary);
+  }
+
+  .input-luxury-error {
+    border-bottom-color: var(--status-error);
+  }
+
+  .input-luxury-error:focus {
+    border-bottom-color: var(--status-error);
   }
 }
 

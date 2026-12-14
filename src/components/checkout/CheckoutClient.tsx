@@ -1,13 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, Lock } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import type { DeliveryMethod, OrderRecord, ShippingAddress } from '@/types/commerce';
-import {
-  SHIPPING_METHOD_META,
-  SHIPPING_RATES_USD,
-  formatPrice,
-} from '@/lib/currency';
+import { SHIPPING_METHOD_META, SHIPPING_RATES_USD, formatPrice } from '@/lib/currency';
 import { getCartSummary, useCartStore } from '@/store/useCartStore';
 import { useCurrencyStore } from '@/store/useCurrencyStore';
 import { generateOrderReference, cn } from '@/lib/utils';
@@ -75,18 +71,17 @@ export function CheckoutClient() {
   if (mounted && safeItems.length === 0) {
     return (
       <section className="mx-auto flex min-h-[60vh] max-w-[1440px] flex-col items-start justify-center px-5 py-20 sm:px-8 lg:px-12">
-        <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
           Checkout Unavailable
         </p>
         <h1 className="mt-3 font-serif text-[36px] font-normal leading-tight text-espresso sm:text-[48px]">
           Your shopping bag is currently empty.
         </h1>
         <p className="mt-4 max-w-md font-sans text-[14px] leading-[1.65] text-stone">
-          Add one or more formulations to your ritual bag before proceeding to dispatch
-          and simulated order review.
+          Add one or more formulations to your ritual bag before proceeding to dispatch.
         </p>
         <Button href="/shop" variant="primary" className="mt-8">
-          Explore Formulations
+          Explore the Collection
         </Button>
       </section>
     );
@@ -97,6 +92,16 @@ export function CheckoutClient() {
     value: ShippingAddress[K],
   ) => {
     setAddress((prev) => ({ ...prev, [key]: value }));
+    if (errors[key]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+  };
+
+  const clearError = (key: string) => {
     if (errors[key]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -144,7 +149,7 @@ export function CheckoutClient() {
     }
     const digitsOnly = cardNumber.replace(/\s+/g, '');
     if (digitsOnly.length < 13 || digitsOnly.length > 19 || !/^\d+$/.test(digitsOnly)) {
-      nextErrors.cardNumber = 'Enter a valid simulated card number (13–19 digits).';
+      nextErrors.cardNumber = 'Enter a valid card number (13–19 digits).';
     }
     if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExpiry.trim())) {
       nextErrors.cardExpiry = 'Use MM/YY format.';
@@ -170,7 +175,9 @@ export function CheckoutClient() {
     }
 
     const createdAt = new Date().toISOString();
-    const seed = `${address.email}|${safeItems.map((i) => `${i.sku}:${i.quantity}`).join(',')}|${createdAt.slice(0, 10)}`;
+    const seed = `${address.email}|${safeItems
+      .map((i) => `${i.sku}:${i.quantity}`)
+      .join(',')}|${createdAt.slice(0, 10)}`;
 
     const order: OrderRecord = {
       orderReference: generateOrderReference(seed),
@@ -192,11 +199,9 @@ export function CheckoutClient() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const inputClass = (fieldKey: string) =>
-    cn(
-      'h-12 w-full rounded-none border bg-crisp px-4 font-sans text-[14px] text-espresso placeholder:text-stone/60 transition-colors focus:border-espresso focus:outline-none',
-      errors[fieldKey] ? 'border-error' : 'border-hairline',
-    );
+  const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
+  const labelClass =
+    'mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone';
 
   const stageSteps: Array<{ num: CheckoutStage; label: string }> = [
     { num: 1, label: 'Information' },
@@ -206,35 +211,34 @@ export function CheckoutClient() {
 
   return (
     <section className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
-      <header className="mb-8 border-b border-hairline pb-6 sm:mb-10">
-        <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy">
-          Secure Demonstration Checkout
+      <header className="mb-10 border-b border-hairline pb-6">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+          MAISON ALBA · Checkout Ledger
         </p>
-        <h1 className="mt-2 font-serif text-[34px] font-normal leading-[1.1] text-espresso sm:text-[44px]">
+        <h1 className="mt-2 font-serif text-[34px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[46px]">
           Complete Your Ritual
         </h1>
 
-        {/* 3-Step Hairline Progress Indicator */}
-        <ol className="mt-6 flex flex-wrap items-center gap-6">
+        <ol className="mt-6 flex flex-wrap items-center gap-7">
           {stageSteps.map((step) => {
             const isActive = stage === step.num;
             const isCompleted = stage > step.num;
             return (
-              <li key={step.num} className="flex items-center gap-2.5">
+              <li key={step.num}>
                 <button
                   type="button"
                   disabled={step.num > stage}
                   onClick={() => setStage(step.num)}
                   className={cn(
-                    'inline-flex items-center gap-2.5 border-b pb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors',
+                    'inline-flex items-center gap-2 border-b-[1.5px] pb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none',
                     isActive
                       ? 'border-burgundy text-burgundy'
                       : isCompleted
                         ? 'border-hairline text-espresso hover:border-espresso'
-                        : 'cursor-default border-transparent text-stone/60',
+                        : 'cursor-default border-transparent text-stone/55',
                   )}
                 >
-                  <span className="tabular-nums">
+                  <span className="font-mono text-[10px] tabular-nums">
                     {isCompleted ? (
                       <Check size={12} strokeWidth={1.5} aria-hidden="true" />
                     ) : (
@@ -249,10 +253,9 @@ export function CheckoutClient() {
         </ol>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Main Flow Column */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Open-Canvas Main Checkout Flow (Zero White Box Wrapper) */}
         <div className="lg:col-span-7">
-          {/* Mobile collapsible Order Summary sits above form on < lg */}
           <div className="lg:hidden">
             <OrderSummaryPanel
               items={safeItems}
@@ -263,24 +266,22 @@ export function CheckoutClient() {
             />
           </div>
 
-          {/* Stage 1: Contact & Shipping */}
+          {/* Stage 1: Information */}
           {stage === 1 && (
-            <div className="space-y-6 border border-hairline bg-crisp p-5 sm:p-8">
+            <div className="space-y-8">
               <div>
                 <h2 className="font-serif text-[26px] font-normal text-espresso">
                   Contact &amp; Shipping Address
                 </h2>
-                <p className="mt-1 font-sans text-[12px] text-stone">
-                  Tracked cold-chain dispatch to United States, Canada, Qatar, UAE, and UK.
+                <p className="mt-1 font-sans text-[13px] text-stone">
+                  Climate-controlled dispatch across the United States, Canada, Qatar, UAE,
+                  and the United Kingdom.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-email"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-email" className={labelClass}>
                     Email Address
                   </label>
                   <input
@@ -298,10 +299,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="checkout-firstName"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-firstName" className={labelClass}>
                     First Name
                   </label>
                   <input
@@ -320,10 +318,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="checkout-lastName"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-lastName" className={labelClass}>
                     Last Name
                   </label>
                   <input
@@ -342,10 +337,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-phone"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-phone" className={labelClass}>
                     Telephone
                   </label>
                   <input
@@ -353,7 +345,7 @@ export function CheckoutClient() {
                     type="tel"
                     value={address.phone}
                     onChange={(e) => updateAddressField('phone', e.target.value)}
-                    placeholder="+974 / +1 ..."
+                    placeholder="+974 / +1"
                     autoComplete="tel"
                     className={inputClass('phone')}
                   />
@@ -363,36 +355,38 @@ export function CheckoutClient() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-country"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-country" className={labelClass}>
                     Country / Region
                   </label>
-                  <select
-                    id="checkout-country"
-                    value={address.country}
-                    onChange={(e) =>
-                      updateAddressField(
-                        'country',
-                        e.target.value as ShippingAddress['country'],
-                      )
-                    }
-                    className={inputClass('country')}
-                  >
-                    {COUNTRIES.map((country) => (
-                      <option key={country} value={country}>
-                        {country}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      id="checkout-country"
+                      value={address.country}
+                      onChange={(e) =>
+                        updateAddressField(
+                          'country',
+                          e.target.value as ShippingAddress['country'],
+                        )
+                      }
+                      className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+                    >
+                      {COUNTRIES.map((country) => (
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      size={14}
+                      strokeWidth={1.25}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+                    />
+                  </div>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-address1"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-address1" className={labelClass}>
                     Street Address
                   </label>
                   <input
@@ -411,10 +405,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-address2"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-address2" className={labelClass}>
                     Apartment, Villa, or Suite (Optional)
                   </label>
                   <input
@@ -428,10 +419,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="checkout-city"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-city" className={labelClass}>
                     City
                   </label>
                   <input
@@ -448,10 +436,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="checkout-region"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-region" className={labelClass}>
                     State / Province / Municipality
                   </label>
                   <input
@@ -468,10 +453,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-postalCode"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-postalCode" className={labelClass}>
                     Postal / Zone Code
                   </label>
                   <input
@@ -500,20 +482,21 @@ export function CheckoutClient() {
 
           {/* Stage 2: Delivery Method */}
           {stage === 2 && (
-            <div className="space-y-6 border border-hairline bg-crisp p-5 sm:p-8">
-              <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
+            <div className="space-y-8">
+              <div className="flex items-start justify-between gap-4 border-b border-hairline pb-5">
                 <div>
-                  <p className="font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-stone">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
                     Shipping To
                   </p>
                   <p className="mt-1 font-sans text-[13px] text-espresso">
-                    {address.addressLine1}, {address.city}, {address.region} {address.country}
+                    {address.addressLine1}, {address.city}, {address.region}{' '}
+                    {address.country}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStage(1)}
-                  className="shrink-0 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-burgundy underline underline-offset-4"
+                  className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy underline underline-offset-4"
                 >
                   Edit
                 </button>
@@ -523,14 +506,14 @@ export function CheckoutClient() {
                 <h2 className="font-serif text-[26px] font-normal text-espresso">
                   Select Dispatch Method
                 </h2>
-                <p className="mt-1 font-sans text-[12px] text-stone">
+                <p className="mt-1 font-sans text-[13px] text-stone">
                   {summary.freeShippingQualified
                     ? 'Your order qualifies for complimentary Express Air shipping.'
                     : 'Choose your preferred climate-protected courier tier.'}
                 </p>
               </div>
 
-              <div className="space-y-3" role="radiogroup" aria-label="Delivery method">
+              <div className="divide-y divide-hairline border-y border-hairline" role="radiogroup" aria-label="Delivery method">
                 {(['standard', 'express'] as DeliveryMethod[]).map((method) => {
                   const meta = SHIPPING_METHOD_META[method];
                   const selected = deliveryMethod === method;
@@ -546,23 +529,37 @@ export function CheckoutClient() {
                       aria-checked={selected}
                       onClick={() => setDeliveryMethod(method)}
                       className={cn(
-                        'flex w-full items-start justify-between gap-4 rounded-none border p-4 text-left transition-colors',
-                        selected
-                          ? 'border-burgundy bg-burgundy-tint'
-                          : 'border-hairline bg-alabaster hover:border-espresso',
+                        'flex w-full items-start justify-between gap-4 py-5 px-2 text-left transition-colors',
+                        selected ? 'bg-burgundy-tint/60' : 'hover:bg-sand/50',
                       )}
                     >
-                      <div>
-                        <p className="font-sans text-[12px] font-medium uppercase tracking-[0.13em] text-espresso">
-                          {meta.label} · {meta.estimate}
-                        </p>
-                        <p className="mt-1 font-sans text-[12px] leading-[1.55] text-stone">
-                          {meta.description}
-                        </p>
+                      <div className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-none border',
+                            selected
+                              ? 'border-burgundy bg-burgundy text-alabaster'
+                              : 'border-espresso/40 bg-transparent',
+                          )}
+                        >
+                          {selected && <Check size={11} strokeWidth={1.5} />}
+                        </span>
+                        <div>
+                          <p className="font-sans text-[12px] font-medium uppercase tracking-[0.13em] text-espresso">
+                            {meta.label}{' '}
+                            <span className="font-mono text-[11px] font-normal text-stone">
+                              · {meta.estimate}
+                            </span>
+                          </p>
+                          <p className="mt-1 font-sans text-[12px] leading-[1.55] text-stone">
+                            {meta.description}
+                          </p>
+                        </div>
                       </div>
                       <span className="shrink-0 font-sans text-[13px] font-medium tabular-nums text-espresso">
                         {rateUsd === 0 ? (
-                          <span className="text-[11px] uppercase tracking-[0.12em] text-sage">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">
                             Complimentary
                           </span>
                         ) : (
@@ -576,7 +573,7 @@ export function CheckoutClient() {
 
               <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
                 <Button variant="secondary" fullWidth onClick={() => setStage(1)}>
-                  Back to Shipping
+                  Back to Information
                 </Button>
                 <Button
                   variant="primary"
@@ -592,16 +589,16 @@ export function CheckoutClient() {
             </div>
           )}
 
-          {/* Stage 3: Payment & Review */}
+          {/* Stage 3: Payment */}
           {stage === 3 && (
-            <div className="space-y-6 border border-hairline bg-crisp p-5 sm:p-8">
-              <div className="space-y-2 border-b border-hairline pb-4 font-sans text-[12px]">
+            <div className="space-y-8">
+              <div className="space-y-2.5 border-b border-hairline pb-5 font-sans text-[12px]">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-stone">Contact: {address.email}</span>
                   <button
                     type="button"
                     onClick={() => setStage(1)}
-                    className="text-[10px] font-medium uppercase tracking-[0.14em] text-burgundy underline underline-offset-4"
+                    className="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy underline underline-offset-4"
                   >
                     Edit
                   </button>
@@ -613,7 +610,7 @@ export function CheckoutClient() {
                   <button
                     type="button"
                     onClick={() => setStage(2)}
-                    className="text-[10px] font-medium uppercase tracking-[0.14em] text-burgundy underline underline-offset-4"
+                    className="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy underline underline-offset-4"
                   >
                     Edit
                   </button>
@@ -621,21 +618,14 @@ export function CheckoutClient() {
               </div>
 
               <div>
-                <div className="flex items-center gap-2 text-espresso">
-                  <Lock size={15} strokeWidth={1.25} aria-hidden="true" />
-                  <h2 className="font-serif text-[26px] font-normal">Payment Details</h2>
-                </div>
-                <p className="mt-1 font-sans text-[12px] text-stone">
-                  Simulated luxury checkout — no real card is charged.
-                </p>
+                <h2 className="font-serif text-[26px] font-normal text-espresso">
+                  Payment Details
+                </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-cardName"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-cardName" className={labelClass}>
                     Name on Card
                   </label>
                   <input
@@ -644,13 +634,7 @@ export function CheckoutClient() {
                     value={cardName}
                     onChange={(e) => {
                       setCardName(e.target.value);
-                      if (errors.cardName) {
-                        setErrors((prev) => {
-                          const next = { ...prev };
-                          delete next.cardName;
-                          return next;
-                        });
-                      }
+                      clearError('cardName');
                     }}
                     placeholder="Full name"
                     className={inputClass('cardName')}
@@ -663,11 +647,8 @@ export function CheckoutClient() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label
-                    htmlFor="checkout-cardNumber"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
-                    Card Number (Demo)
+                  <label htmlFor="checkout-cardNumber" className={labelClass}>
+                    Card Number
                   </label>
                   <input
                     id="checkout-cardNumber"
@@ -676,18 +657,11 @@ export function CheckoutClient() {
                     value={cardNumber}
                     onChange={(e) => {
                       const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
-                      const grouped = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-                      setCardNumber(grouped);
-                      if (errors.cardNumber) {
-                        setErrors((prev) => {
-                          const next = { ...prev };
-                          delete next.cardNumber;
-                          return next;
-                        });
-                      }
+                      setCardNumber(digits.replace(/(\d{4})(?=\d)/g, '$1 '));
+                      clearError('cardNumber');
                     }}
                     placeholder="4532 0192 8410 3842"
-                    className={inputClass('cardNumber')}
+                    className={cn(inputClass('cardNumber'), 'font-mono tracking-[0.06em]')}
                   />
                   {errors.cardNumber && (
                     <p className="mt-1.5 font-sans text-[11px] text-error">
@@ -697,10 +671,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="checkout-cardExpiry"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-cardExpiry" className={labelClass}>
                     Expiration (MM/YY)
                   </label>
                   <input
@@ -710,16 +681,10 @@ export function CheckoutClient() {
                     value={cardExpiry}
                     onChange={(e) => {
                       setCardExpiry(e.target.value);
-                      if (errors.cardExpiry) {
-                        setErrors((prev) => {
-                          const next = { ...prev };
-                          delete next.cardExpiry;
-                          return next;
-                        });
-                      }
+                      clearError('cardExpiry');
                     }}
                     placeholder="08/29"
-                    className={inputClass('cardExpiry')}
+                    className={cn(inputClass('cardExpiry'), 'font-mono')}
                   />
                   {errors.cardExpiry && (
                     <p className="mt-1.5 font-sans text-[11px] text-error">
@@ -729,10 +694,7 @@ export function CheckoutClient() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="checkout-cardCvc"
-                    className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-                  >
+                  <label htmlFor="checkout-cardCvc" className={labelClass}>
                     Security Code
                   </label>
                   <input
@@ -742,16 +704,10 @@ export function CheckoutClient() {
                     value={cardCvc}
                     onChange={(e) => {
                       setCardCvc(e.target.value);
-                      if (errors.cardCvc) {
-                        setErrors((prev) => {
-                          const next = { ...prev };
-                          delete next.cardCvc;
-                          return next;
-                        });
-                      }
+                      clearError('cardCvc');
                     }}
                     placeholder="412"
-                    className={inputClass('cardCvc')}
+                    className={cn(inputClass('cardCvc'), 'font-mono')}
                   />
                   {errors.cardCvc && (
                     <p className="mt-1.5 font-sans text-[11px] text-error">
@@ -761,19 +717,24 @@ export function CheckoutClient() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-                <Button variant="secondary" fullWidth onClick={() => setStage(2)}>
-                  Back to Delivery
-                </Button>
-                <Button variant="primary" fullWidth onClick={handleCompleteOrder}>
-                  Complete Order · {formatPrice(summary.totalUsd, activeCurrency)}
-                </Button>
+              <div className="space-y-3 pt-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Button variant="secondary" fullWidth onClick={() => setStage(2)}>
+                    Back to Delivery
+                  </Button>
+                  <Button variant="primary" fullWidth onClick={handleCompleteOrder}>
+                    Complete Order · {formatPrice(summary.totalUsd, activeCurrency)}
+                  </Button>
+                </div>
+                <p className="text-center font-sans text-[11px] text-stone">
+                  Simulated checkout — no payment is processed.
+                </p>
               </div>
             </div>
           )}
         </div>
 
-        {/* Desktop Sticky Order Summary Column */}
+        {/* Desktop Right Order Summary Column */}
         <div className="lg:col-span-5">
           <div className="hidden lg:block">
             <OrderSummaryPanel

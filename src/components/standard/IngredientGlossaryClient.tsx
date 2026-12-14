@@ -40,9 +40,13 @@ export function IngredientGlossaryClient() {
 
   return (
     <div>
-      {/* Filter & Search Toolbar */}
-      <div className="flex flex-col gap-4 border-y border-hairline py-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by origin">
+      {/* Underline Filter Tabs + Bottom-Border Search Input */}
+      <div className="flex flex-col gap-5 border-b border-hairline pb-4 lg:flex-row lg:items-end lg:justify-between">
+        <div
+          className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          role="tablist"
+          aria-label="Filter glossary by origin"
+        >
           {FILTER_OPTIONS.map((origin) => {
             const active = selectedOrigin === origin;
             const count =
@@ -53,45 +57,49 @@ export function IngredientGlossaryClient() {
               <button
                 key={origin}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setSelectedOrigin(origin)}
-                aria-pressed={active}
                 className={cn(
-                  'min-h-[44px] rounded-none border px-4 font-sans text-[10px] font-medium uppercase tracking-[0.14em] transition-colors sm:min-h-[40px]',
+                  'min-h-[40px] border-b-[1.5px] pb-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:text-burgundy',
                   active
-                    ? 'border-burgundy bg-burgundy text-alabaster'
-                    : 'border-hairline bg-crisp text-espresso hover:border-espresso',
+                    ? 'border-burgundy text-espresso'
+                    : 'border-transparent text-stone hover:text-espresso',
                 )}
               >
-                {origin} ({count})
+                {origin}{' '}
+                <span className="font-mono text-[10px] font-normal text-stone">
+                  ({count})
+                </span>
               </button>
             );
           })}
         </div>
 
-        <div className="relative w-full lg:max-w-[300px]">
+        <div className="relative w-full lg:max-w-[260px]">
           <label htmlFor="glossary-search" className="sr-only">
             Search ingredient glossary
           </label>
           <Search
-            size={15}
+            size={14}
             strokeWidth={1.25}
             aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-stone"
+            className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-stone"
           />
           <input
             id="glossary-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search molecule or INCI..."
-            className="h-11 w-full rounded-none border border-hairline bg-crisp pl-10 pr-4 font-sans text-[13px] text-espresso placeholder:text-stone/60 focus:border-espresso focus:outline-none"
+            placeholder="Filter by molecule or INCI"
+            className="input-luxury pl-6 text-[13px] [&::-webkit-search-cancel-button]:hidden"
           />
         </div>
       </div>
 
-      {/* Glossary Cards Grid */}
+      {/* Swiss Clinical Apothecary Ledger Rows */}
       {filteredIngredients.length === 0 ? (
-        <div className="mt-8 border border-hairline bg-sand/50 p-8">
+        <div className="border-b border-hairline py-12">
           <p className="font-serif text-[22px] text-espresso">
             No ingredients matched your current filter.
           </p>
@@ -101,66 +109,68 @@ export function IngredientGlossaryClient() {
               setSelectedOrigin('All');
               setQuery('');
             }}
-            className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-burgundy underline underline-offset-4"
+            className="mt-4 border-b border-espresso pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
           >
             Reset Glossary
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="border-b border-hairline">
           {filteredIngredients.map((ingredient) => {
+            const globalIndex =
+              INGREDIENT_GLOSSARY.findIndex((i) => i.id === ingredient.id) + 1;
+            const indexLabel = String(globalIndex).padStart(2, '0');
             const linkedProducts = getProductsByHandles(ingredient.featuredProductHandles);
+
             return (
               <article
                 key={ingredient.id}
-                className="flex h-full flex-col border border-hairline bg-crisp p-6 sm:p-7"
+                className="grid grid-cols-1 items-baseline gap-4 border-t border-hairline py-7 first:border-t-0 lg:grid-cols-12 lg:gap-6"
               >
-                <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
-                  <div>
-                    <p className="font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-sage">
-                      {ingredient.origin}
-                    </p>
-                    <h3 className="mt-1.5 font-serif text-[24px] font-normal leading-tight text-espresso">
-                      {ingredient.name}
-                    </h3>
-                    <p className="mt-1 font-sans text-[11px] italic text-stone">
-                      INCI: {ingredient.inciName}
-                    </p>
-                  </div>
-                  <span className="shrink-0 bg-sand px-2.5 py-1 font-sans text-[11px] font-medium tabular-nums text-burgundy">
-                    {ingredient.typicalConcentration}
-                  </span>
+                {/* Col 1: Mono Index */}
+                <div className="lg:col-span-1">
+                  <span className="font-mono text-[11px] text-stone">{indexLabel}</span>
                 </div>
 
-                <p className="mt-4 font-sans text-[13px] leading-[1.68] text-stone">
-                  {ingredient.summary}
-                </p>
+                {/* Col 2–4: Ingredient Name + Italic INCI */}
+                <div className="lg:col-span-3">
+                  <h3 className="font-serif text-[22px] font-normal leading-snug text-espresso">
+                    {ingredient.name}
+                  </h3>
+                  <p className="mt-0.5 font-serif text-[13px] italic text-stone">
+                    {ingredient.inciName}
+                  </p>
+                </div>
 
-                <p className="mt-3 font-sans text-[12px] leading-[1.6] text-espresso">
-                  {ingredient.clinicalNote}
-                </p>
+                {/* Col 5–6: Concentration + Provenance */}
+                <div className="lg:col-span-2">
+                  <p className="font-mono text-[12px] font-medium tabular-nums text-burgundy">
+                    {ingredient.typicalConcentration}
+                  </p>
+                  <p className="mt-1 font-sans text-[11px] text-stone">
+                    {ingredient.sourceRegion}
+                  </p>
+                </div>
 
-                <div className="mt-auto pt-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
-                    <span className="font-sans text-[10px] uppercase tracking-[0.14em] text-stone">
-                      Origin: {ingredient.sourceRegion}
-                    </span>
+                {/* Col 7–10: Mechanism */}
+                <div className="lg:col-span-4">
+                  <p className="font-sans text-[13px] leading-[1.65] text-stone">
+                    {ingredient.summary}
+                  </p>
+                </div>
 
-                    {linkedProducts.length > 0 && (
-                      <div className="flex flex-wrap gap-3">
-                        {linkedProducts.map((product) => (
-                          <Link
-                            key={product.id}
-                            href={`/product/${product.handle}`}
-                            className="inline-flex items-center gap-1 font-sans text-[10px] font-medium uppercase tracking-[0.13em] text-espresso underline underline-offset-4 transition-colors hover:text-burgundy"
-                          >
-                            {product.title.split(' ').slice(0, 3).join(' ')}
-                            <ArrowRight size={11} strokeWidth={1.25} aria-hidden="true" />
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                {/* Col 11–12: Right-Aligned Underlined Product Links */}
+                <div className="flex flex-wrap items-start gap-x-4 gap-y-2 lg:col-span-2 lg:flex-col lg:items-end lg:text-right">
+                  {linkedProducts.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={`/product/${product.handle}`}
+                      className="inline-flex items-center gap-1 border-b border-espresso/30 pb-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+                    >
+                      <span>{product.title.split(' ').slice(0, 3).join(' ')}</span>
+                      <ArrowRight size={10} strokeWidth={1.25} aria-hidden="true" />
+                    </Link>
+                  ))}
                 </div>
               </article>
             );

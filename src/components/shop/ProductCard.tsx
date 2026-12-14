@@ -9,21 +9,7 @@ import { useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
 import { useUIStore } from '@/store/useUIStore';
 import { Price } from '@/components/ui/Price';
-import { RatingStars } from '@/components/ui/RatingStars';
 import { cn } from '@/lib/utils';
-
-function formatRoutineTiming(timing: Product['metafields']['applicationRitual']['timing']): string {
-  switch (timing) {
-    case 'AM':
-      return 'AM Defense';
-    case 'PM':
-      return 'PM Recovery';
-    case 'AM & PM':
-      return 'AM & PM Ritual';
-    case '2-3x Weekly':
-      return '2–3× Weekly';
-  }
-}
 
 export interface ProductCardProps {
   product: Product;
@@ -71,7 +57,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
 
   return (
     <article className={cn('group flex h-full flex-col', className)}>
-      {/* 4:5 Studio Image Frame */}
+      {/* Unobstructed 4:5 Studio Image Frame */}
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none bg-sand">
         <Link
           href={`/product/${product.handle}`}
@@ -95,12 +81,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
           />
         </Link>
 
-        {/* Top-left Clinical Badge */}
-        <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 max-w-[75%] truncate bg-alabaster/95 px-2.5 py-1 font-sans text-[9px] font-medium uppercase leading-none tracking-[0.14em] text-sage sm:left-3 sm:top-3 sm:text-[10px]">
-          {product.metafields.clinicalBadge}
-        </span>
-
-        {/* Top-right 44x44 Wishlist Heart Toggle */}
+        {/* Subtle Hover-Only Wishlist Toggle (remains visible if saved) */}
         <button
           type="button"
           onClick={() => toggleWishlist(product.handle)}
@@ -110,10 +91,13 @@ export function ProductCard({ product, priority = false, className }: ProductCar
               : `Save ${product.title} to saved rituals`
           }
           aria-pressed={isSaved}
-          className="absolute right-0 top-0 z-10 flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
+          className={cn(
+            'absolute right-0 top-0 z-10 flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-opacity duration-300 hover:text-burgundy focus-visible:opacity-100',
+            isSaved ? 'opacity-100' : 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100',
+          )}
         >
           <Heart
-            size={16}
+            size={15}
             strokeWidth={1.25}
             aria-hidden="true"
             className={cn(
@@ -136,10 +120,10 @@ export function ProductCard({ product, priority = false, className }: ProductCar
                     onClick={() => setSelectedVariantIndex(index)}
                     aria-pressed={selected}
                     className={cn(
-                      'min-h-[32px] whitespace-nowrap rounded-none border px-2 font-sans text-[10px] font-medium uppercase tracking-[0.1em] transition-colors',
+                      'min-h-[30px] whitespace-nowrap rounded-none border px-2 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors',
                       selected
                         ? 'border-espresso bg-espresso text-alabaster'
-                        : 'border-hairline bg-crisp text-stone hover:border-espresso hover:text-espresso',
+                        : 'border-hairline bg-transparent text-stone hover:border-espresso hover:text-espresso',
                     )}
                   >
                     {variant.volumeShort}
@@ -151,7 +135,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
             <button
               type="button"
               onClick={handleAddToBag}
-              className="inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-none border border-burgundy bg-burgundy px-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-burgundy-dark hover:bg-burgundy-dark"
+              className="inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-none border border-burgundy bg-burgundy px-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-burgundy-dark hover:bg-burgundy-dark"
             >
               <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
               Add
@@ -160,13 +144,25 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         )}
       </div>
 
-      {/* Metadata Stack */}
+      {/* Ultra-Clean Editorial Metadata Stack */}
       <div className="mt-3.5 flex flex-1 flex-col">
-        <p className="truncate font-sans text-[10px] uppercase tracking-[0.15em] text-stone">
-          {formatRoutineTiming(product.metafields.applicationRitual.timing)}
-        </p>
+        {/* Top Meta Row: Mono Active Tag (left) + Price (right) */}
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+            {product.metafields.clinicalBadge}
+          </span>
+          {activeVariant && (
+            <Price
+              amountUsd={activeVariant.price.amount}
+              compareAtUsd={activeVariant.compareAtPrice?.amount}
+              className="shrink-0 font-sans text-[13px] font-medium text-espresso"
+              compareClassName="text-[11px]"
+            />
+          )}
+        </div>
 
-        <h3 className="mt-1.5 line-clamp-2 font-serif text-[17px] font-medium leading-[1.22] tracking-[-0.005em] text-espresso sm:text-[20px]">
+        {/* Title */}
+        <h3 className="mt-1.5 line-clamp-2 font-serif text-[18px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso">
           <Link
             href={`/product/${product.handle}`}
             className="transition-colors hover:text-burgundy"
@@ -175,44 +171,23 @@ export function ProductCard({ product, priority = false, className }: ProductCar
           </Link>
         </h3>
 
+        {/* 1-Line Clinical Descriptor */}
         <p className="mt-1 line-clamp-1 font-sans text-[12px] text-stone">
           {product.subtitle}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <div className="min-w-0">
-            <RatingStars
-              rating={product.ratingSummary.average}
-              count={product.ratingSummary.count}
-              size={11}
-              className="hidden sm:inline-flex"
-            />
-            <span className="inline-flex items-center gap-1 font-sans text-[11px] font-medium tabular-nums text-espresso sm:hidden">
-              {product.ratingSummary.average.toFixed(1)}
-              <span className="font-normal text-stone">({product.ratingSummary.count})</span>
-            </span>
-          </div>
-
-          {activeVariant && (
-            <Price
-              amountUsd={activeVariant.price.amount}
-              compareAtUsd={activeVariant.compareAtPrice?.amount}
-              className="shrink-0 font-sans text-[13px] font-medium text-espresso sm:text-[14px]"
-              compareClassName="text-[11px]"
-            />
-          )}
-        </div>
-
-        {/* Mobile / Tablet Quick-Add */}
+        {/* Mobile Touch Quick-Add */}
         {activeVariant && (
-          <button
-            type="button"
-            onClick={handleAddToBag}
-            className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-none border border-hairline bg-crisp px-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:border-espresso lg:hidden"
-          >
-            <Plus size={12} strokeWidth={1.25} aria-hidden="true" />
-            <span>Add · {activeVariant.volumeShort}</span>
-          </button>
+          <div className="mt-auto pt-3 lg:hidden">
+            <button
+              type="button"
+              onClick={handleAddToBag}
+              className="flex h-10 w-full items-center justify-center gap-1.5 rounded-none border border-hairline bg-transparent px-3 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-espresso"
+            >
+              <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
+              <span>Add · {activeVariant.volumeShort}</span>
+            </button>
+          </div>
         )}
       </div>
     </article>

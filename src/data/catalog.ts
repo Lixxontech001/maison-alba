@@ -225,7 +225,7 @@ export const CATALOG: Product[] = [
     },
     ratingSummary: { average: 4.8, count: 142 },
     isBestseller: true,
-    bestsellerRank: 5,
+    bestsellerRank: 6,
     seo: {
       title: 'Micro-Enzyme Purifying Gel Cleanser',
       description:
@@ -1117,7 +1117,7 @@ export const CATALOG: Product[] = [
     },
     ratingSummary: { average: 4.9, count: 189 },
     isBestseller: true,
-    bestsellerRank: 2,
+    bestsellerRank: 5,
     seo: {
       title: '0.1% Encapsulated Retinaldehyde Night Serum',
       description:
@@ -1264,7 +1264,7 @@ export const CATALOG: Product[] = [
     },
     ratingSummary: { average: 4.9, count: 134 },
     isBestseller: true,
-    bestsellerRank: 4,
+    bestsellerRank: 3,
     seo: {
       title: 'Multi-Peptide & Copper Tripeptide Firming Serum',
       description:
@@ -1571,7 +1571,7 @@ export const CATALOG: Product[] = [
     },
     ratingSummary: { average: 4.9, count: 215 },
     isBestseller: true,
-    bestsellerRank: 3,
+    bestsellerRank: 2,
     seo: {
       title: 'Bio-Identical Ceramide Daily Barrier Emulsion',
       description:
@@ -2299,7 +2299,7 @@ export const CATALOG: Product[] = [
     },
     ratingSummary: { average: 4.9, count: 162 },
     isBestseller: true,
-    bestsellerRank: 7,
+    bestsellerRank: 4,
     seo: {
       title: 'Cold-Pressed Argan & Neroli Dry Body Oil',
       description:
@@ -2740,7 +2740,7 @@ export const CATALOG: Product[] = [
     },
     ratingSummary: { average: 4.9, count: 204 },
     isBestseller: true,
-    bestsellerRank: 8,
+    bestsellerRank: 7,
     seo: {
       title: 'The Clinical Discovery Edit',
       description:

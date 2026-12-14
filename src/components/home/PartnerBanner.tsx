@@ -24,7 +24,7 @@ export function PartnerBanner() {
           {/* Authoritative Framed Editorial Block */}
           <div className="flex flex-col items-start lg:col-span-5">
             <div aria-hidden="true" className="mb-5 h-[2px] w-12 bg-burgundy" />
-            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy sm:text-[11px]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
               Professional &amp; Retail Partnerships
             </p>
             <h2

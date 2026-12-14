@@ -54,7 +54,7 @@ export function SkinConcernGrid() {
                 </div>
 
                 <div className="flex flex-1 flex-col border-t border-hairline bg-alabaster p-4 sm:p-5">
-                  <span className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy">
                     0{index + 1}
                   </span>
                   <h3 className="mt-1.5 font-serif text-[18px] font-medium leading-[1.22] text-espresso transition-colors group-hover:text-burgundy sm:text-[21px]">

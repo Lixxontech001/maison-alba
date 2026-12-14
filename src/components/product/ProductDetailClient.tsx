@@ -115,7 +115,6 @@ export function ProductDetailClient({
             <ProductGallery
               images={product.images}
               productTitle={product.title}
-              clinicalBadge={product.metafields.clinicalBadge}
             />
           </div>
 

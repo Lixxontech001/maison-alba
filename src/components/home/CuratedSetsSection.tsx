@@ -143,7 +143,7 @@ export function CuratedSetsSection() {
                       className="object-cover opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
                     />
                     {savingsUsd > 0 && (
-                      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 bg-burgundy px-2.5 py-1 font-sans text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-alabaster">
+                      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 bg-burgundy px-2.5 py-1 font-mono text-[10px] font-normal uppercase leading-none tracking-[0.1em] text-alabaster">
                         <span>Save</span>
                         <Price amountUsd={savingsUsd} />
                       </span>

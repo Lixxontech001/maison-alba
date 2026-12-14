@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -10,14 +10,12 @@ const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 export interface AccordionItemData {
   id: string;
   title: string;
-  meta?: string;
   content: ReactNode;
 }
 
 export interface AccordionItemProps {
   id?: string;
   title: string;
-  meta?: string;
   isOpen?: boolean;
   defaultOpen?: boolean;
   onToggle?: () => void;
@@ -30,7 +28,6 @@ export interface AccordionItemProps {
 export function AccordionItem({
   id,
   title,
-  meta,
   isOpen: controlledOpen,
   defaultOpen = false,
   onToggle,
@@ -63,27 +60,28 @@ export function AccordionItem({
         aria-controls={panelId}
         onClick={handleClick}
         className={cn(
-          'flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-burgundy',
+          'flex min-h-[54px] w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-burgundy focus:outline-none focus-visible:text-burgundy',
           triggerClassName,
         )}
       >
-        <span className="flex flex-col gap-1">
-          <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso">
-            {title}
-          </span>
-          {meta && (
-            <span className="font-sans text-[12px] font-normal text-stone">{meta}</span>
-          )}
+        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso">
+          {title}
         </span>
-        <Plus
-          size={16}
-          strokeWidth={1.25}
-          aria-hidden="true"
-          className={cn(
-            'shrink-0 text-espresso transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            isOpen && 'rotate-45 text-burgundy',
-          )}
-        />
+        {isOpen ? (
+          <Minus
+            size={15}
+            strokeWidth={1.25}
+            aria-hidden="true"
+            className="shrink-0 text-burgundy"
+          />
+        ) : (
+          <Plus
+            size={15}
+            strokeWidth={1.25}
+            aria-hidden="true"
+            className="shrink-0 text-espresso"
+          />
+        )}
       </button>
 
       <AnimatePresence initial={false}>
@@ -101,7 +99,9 @@ export function AccordionItem({
             }}
             className="overflow-hidden"
           >
-            <div className={cn('pb-6 pt-1 text-[13px] leading-[1.65] text-stone', contentClassName)}>
+            <div
+              className={cn('pb-6 pt-1 text-[13px] leading-[1.65] text-stone', contentClassName)}
+            >
               {children}
             </div>
           </motion.div>
@@ -142,7 +142,6 @@ export function Accordion({
           key={item.id}
           id={item.id}
           title={item.title}
-          meta={item.meta}
           isOpen={openIds.includes(item.id)}
           onToggle={() => handleToggle(item.id)}
         >

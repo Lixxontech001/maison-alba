@@ -87,7 +87,6 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
       routine: isRoutineLocked ? undefined : next.routine,
     };
     const params = serializeFilterParams(cleaned);
-    // Preserve subcategory on locked category collections since cleaned.category is omitted
     if (isCategoryLocked && next.subcategory) {
       params.set('subcategory', next.subcategory);
     }
@@ -159,8 +158,8 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
     activeChips.length > 0 || effectiveFilters.sort !== 'featured';
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
-      <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
+    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-16">
+      <div className="flex flex-col gap-8 lg:flex-row lg:gap-14">
         {/* Desktop Sticky Left Filter Rail */}
         <FilterSidebar
           filters={effectiveFilters}
@@ -173,77 +172,79 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
           hasActiveMutableFilters={hasActiveMutableFilters}
         />
 
-        {/* Main Column: Utility Bar + Chips + Grid */}
+        {/* Main Column */}
         <div className="min-w-0 flex-1">
           {/* Top Utility Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-stone tabular-nums">
-              Showing {filteredProducts.length}{' '}
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone tabular-nums">
+              {filteredProducts.length}{' '}
               {filteredProducts.length === 1 ? 'Formulation' : 'Formulations'}
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               {/* Mobile Filter & Sort Trigger */}
               <button
                 type="button"
                 onClick={openMobileFilters}
-                className="inline-flex h-11 items-center gap-2 rounded-none border border-hairline bg-crisp px-4 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-espresso lg:hidden"
+                className="inline-flex h-11 items-center gap-2 rounded-none border-b border-espresso/30 bg-transparent px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-espresso transition-colors hover:border-espresso lg:hidden"
               >
-                <SlidersHorizontal size={14} strokeWidth={1.25} aria-hidden="true" />
+                <SlidersHorizontal size={13} strokeWidth={1.25} aria-hidden="true" />
                 <span>
                   Filter &amp; Sort
                   {activeChips.length > 0 ? ` (${activeChips.length})` : ''}
                 </span>
               </button>
 
-              {/* Desktop Sort Select */}
+              {/* Desktop Bottom-Border Sort Select */}
               <div className="relative hidden items-center lg:flex">
                 <label
                   htmlFor="shop-sort-select"
-                  className="mr-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
+                  className="mr-3 font-mono text-[10px] uppercase tracking-[0.14em] text-stone"
                 >
                   Sort
                 </label>
-                <select
-                  id="shop-sort-select"
-                  value={effectiveFilters.sort}
-                  onChange={(event) => handleSelectSort(event.target.value as SortOption)}
-                  className="h-11 appearance-none rounded-none border border-hairline bg-crisp pl-4 pr-10 font-sans text-[12px] text-espresso transition-colors focus:border-espresso focus:outline-none"
-                >
-                  {SORT_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  size={14}
-                  strokeWidth={1.25}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone"
-                />
+                <div className="relative">
+                  <select
+                    id="shop-sort-select"
+                    value={effectiveFilters.sort}
+                    onChange={(event) => handleSelectSort(event.target.value as SortOption)}
+                    className="input-luxury min-w-[164px] cursor-pointer appearance-none bg-transparent py-1.5 pr-7 font-sans text-[12px]"
+                  >
+                    {SORT_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={13}
+                    strokeWidth={1.25}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Removable Active Filter Chips */}
+          {/* Whisper-Quiet Underlined Active Filter Chips */}
           {activeChips.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               {activeChips.map((chip) => (
                 <button
                   key={chip.key}
                   type="button"
                   onClick={chip.onRemove}
-                  className="inline-flex min-h-[36px] items-center gap-2 rounded-none border border-hairline bg-crisp px-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-espresso"
+                  className="inline-flex min-h-[32px] items-center gap-1.5 border-b border-espresso/30 pb-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy focus:outline-none"
                 >
                   <span>{chip.label}</span>
-                  <X size={12} strokeWidth={1.25} aria-hidden="true" className="text-stone" />
+                  <X size={11} strokeWidth={1.25} aria-hidden="true" className="text-stone" />
                 </button>
               ))}
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="ml-1 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-burgundy underline underline-offset-4 transition-opacity hover:opacity-75"
+                className="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy underline underline-offset-4 transition-opacity hover:opacity-75 focus:outline-none"
               >
                 Reset All
               </button>
@@ -252,8 +253,8 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
 
           {/* Product Grid or Empty Filter State */}
           {filteredProducts.length === 0 ? (
-            <div className="mt-10 flex flex-col items-start border border-hairline bg-sand/50 px-6 py-12 sm:px-10">
-              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy">
+            <div className="mt-10 border-t border-hairline py-14">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
                 No Exact Matches
               </p>
               <h2 className="mt-3 font-serif text-[28px] font-normal leading-snug text-espresso">
@@ -268,7 +269,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
               </Button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:gap-x-8">
               {filteredProducts.map((product, index) => (
                 <ProductCard
                   key={product.id}

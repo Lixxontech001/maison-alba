@@ -1,24 +1,31 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, Inter, Newsreader } from 'next/font/google';
 import { GlobalChrome } from '@/components/layout/GlobalChrome';
+import { SITE_URL } from '@/lib/seo';
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['300', '400', '500'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  variable: '--font-newsreader',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
-  variable: '--font-jakarta',
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const SITE_URL = 'https://maison-alba.vercel.app';
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-ibm-plex-mono',
+  display: 'swap',
+});
+
 const SITE_TITLE = 'MAISON ALBA — Clean Clinical Skincare & Botanical Rituals';
 const SITE_DESCRIPTION =
   'Dermatological precision meets apothecary botanical rituals. High-potency clean clinical formulations crafted for barrier integrity, luminosity, and dermal longevity.';
@@ -69,7 +76,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+    >
       <body className="min-h-screen bg-alabaster font-sans text-espresso antialiased">
         <GlobalChrome>{children}</GlobalChrome>
       </body>

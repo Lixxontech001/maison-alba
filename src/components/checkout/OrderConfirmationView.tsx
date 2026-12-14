@@ -42,7 +42,7 @@ export function OrderConfirmationView({ order }: OrderConfirmationViewProps) {
             <p className="font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-stone">
               Order Reference
             </p>
-            <p className="mt-1 font-sans text-[15px] font-medium tabular-nums text-burgundy">
+            <p className="mt-1 font-mono text-[14px] font-medium tabular-nums text-burgundy">
               {order.orderReference}
             </p>
           </div>
@@ -184,7 +184,7 @@ export function OrderConfirmationView({ order }: OrderConfirmationViewProps) {
         </div>
 
         <p className="mt-6 font-sans text-[11px] leading-[1.6] text-stone">
-          Simulated luxury checkout — no real card was charged.
+          Simulated checkout — no payment is processed.
         </p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">

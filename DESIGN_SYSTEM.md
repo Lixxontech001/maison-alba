@@ -110,9 +110,11 @@
 
 
 
-&#x20; --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+&#x20; --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
 
-&#x20; --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, sans-serif;
+&#x20; --font-sans: var(--font-inter), "Inter", -apple-system, sans-serif;
+
+&#x20; --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 
 
 
@@ -168,19 +170,19 @@ html {
 
 ```typescript
 
-import { Cormorant\_Garamond, Plus\_Jakarta\_Sans } from 'next/font/google';
+import { IBM\_Plex\_Mono, Inter, Newsreader } from 'next/font/google';
 
 
 
-const cormorant = Cormorant\_Garamond({
+const newsreader = Newsreader({
 
 &#x20; subsets: \['latin'],
 
-&#x20; weight: \['400', '500', '600'],
+&#x20; weight: \['300', '400', '500'],
 
 &#x20; style: \['normal', 'italic'],
 
-&#x20; variable: '--font-cormorant',
+&#x20; variable: '--font-newsreader',
 
 &#x20; display: 'swap',
 
@@ -188,13 +190,27 @@ const cormorant = Cormorant\_Garamond({
 
 
 
-const jakarta = Plus\_Jakarta\_Sans({
+const inter = Inter({
 
 &#x20; subsets: \['latin'],
 
 &#x20; weight: \['300', '400', '500', '600'],
 
-&#x20; variable: '--font-jakarta',
+&#x20; variable: '--font-inter',
+
+&#x20; display: 'swap',
+
+});
+
+
+
+const ibmPlexMono = IBM\_Plex\_Mono({
+
+&#x20; subsets: \['latin'],
+
+&#x20; weight: \['400', '500'],
+
+&#x20; variable: '--font-ibm-plex-mono',
 
 &#x20; display: 'swap',
 
@@ -212,25 +228,25 @@ const jakarta = Plus\_Jakarta\_Sans({
 
 |---|---|---|---|---|---|
 
-| \*\*Brand Wordmark\*\* | Cormorant Garamond | `20px` | `24px` | `500` Uppercase | `tracking-\[0.22em] leading-none` |
+| \*\*Brand Wordmark\*\* | Newsreader | `20px` | `24px` | `500` Uppercase | `tracking-\[0.22em] leading-none` |
 
-| \*\*Hero Display (`h1`)\*\* | Cormorant Garamond | `38px` (`2.375rem`) | `64px` (`4rem`) | `400` (with \*italic\* accent words) | `tracking-\[-0.02em] leading-\[1.06]` |
+| \*\*Hero Display (`h1`)\*\* | Newsreader | `38px` (`2.375rem`) | `64px` (`4rem`) | `400` (with \*italic\* accent words) | `tracking-\[-0.02em] leading-\[1.06]` |
 
-| \*\*Section Heading (`h2`)\*\* | Cormorant Garamond | `30px` (`1.875rem`) | `44px` (`2.75rem`) | `400` | `tracking-\[-0.015em] leading-\[1.12]` |
+| \*\*Section Heading (`h2`)\*\* | Newsreader | `30px` (`1.875rem`) | `44px` (`2.75rem`) | `400` | `tracking-\[-0.015em] leading-\[1.12]` |
 
-| \*\*PDP Product Title\*\* | Cormorant Garamond | `28px` (`1.75rem`) | `40px` (`2.5rem`) | `400` | `tracking-\[-0.01em] leading-\[1.15]` |
+| \*\*PDP Product Title\*\* | Newsreader | `28px` (`1.75rem`) | `40px` (`2.5rem`) | `400` | `tracking-\[-0.01em] leading-\[1.15]` |
 
-| \*\*Card Title (`h3`)\*\* | Cormorant Garamond | `18px` | `21px` | `500` | `tracking-\[-0.005em] leading-\[1.25]` |
+| \*\*Card Title (`h3`)\*\* | Newsreader | `18px` | `21px` | `500` | `tracking-\[-0.005em] leading-\[1.25]` |
 
-| \*\*Body Editorial\*\* | Plus Jakarta Sans | `14px` | `15px` | `400` | `leading-\[1.65]` |
+| \*\*Body Editorial\*\* | Inter | `14px` | `15px` | `400` | `leading-\[1.65]` |
 
-| \*\*Body Compact / INCI\*\* | Plus Jakarta Sans | `12px` | `13px` | `400` | `leading-\[1.6] text-stone` |
+| \*\*Body Compact / INCI\*\* | Inter | `12px` | `13px` | `400` | `leading-\[1.6] text-stone` |
 
-| \*\*Micro-Label / Eyebrow\*\* | Plus Jakarta Sans | `10px` | `11px` | `500` Uppercase | `tracking-\[0.16em] leading-none` |
+| \*\*Micro-Label / Eyebrow\*\* | Inter | `10px` | `11px` | `500` Uppercase | `tracking-\[0.16em] leading-none` |
 
-| \*\*Clinical Stat Number\*\* | Cormorant Garamond | `40px` | `56px` | `400` `tabular-nums` | `tracking-\[-0.02em] leading-none` |
+| \*\*Clinical Stat Number\*\* | Newsreader | `40px` | `56px` | `400` `tabular-nums` | `tracking-\[-0.02em] leading-none` |
 
-| \*\*Prices \& Percentages\*\* | Plus Jakarta Sans | `13px`–`15px` | `14px`–`16px` | `500` `tabular-nums` | `tracking-\[0.01em]` |
+| \*\*Prices \& Percentages\*\* | Inter | `13px`–`15px` | `14px`–`16px` | `500` `tabular-nums` | `tracking-\[0.01em]` |
 
 
 

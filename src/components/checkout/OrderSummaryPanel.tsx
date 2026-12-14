@@ -6,7 +6,6 @@ import { ChevronDown, ShoppingBag, X } from 'lucide-react';
 import type { AppliedPromo, CartItem } from '@/types/commerce';
 import type { CartSummary } from '@/store/useCartStore';
 import type { PromoValidationResult } from '@/lib/promo';
-import { Button } from '@/components/ui/Button';
 import { Price } from '@/components/ui/Price';
 import { cn } from '@/lib/utils';
 
@@ -53,7 +52,7 @@ export function OrderSummaryPanel({
 
           return (
             <li key={item.lineId} className="flex items-start gap-4 py-4 first:pt-0">
-              <div className="relative aspect-[4/5] w-16 shrink-0 bg-alabaster">
+              <div className="relative aspect-[4/5] w-16 shrink-0 bg-sand">
                 <Image
                   src={item.image.url}
                   alt={item.image.altText}
@@ -61,19 +60,21 @@ export function OrderSummaryPanel({
                   sizes="64px"
                   className="object-cover"
                 />
-                <span className="absolute -right-2 -top-2 flex h-5 min-w-[20px] items-center justify-center rounded-[2px] bg-espresso px-1 font-sans text-[10px] font-medium tabular-nums text-alabaster">
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-[20px] items-center justify-center rounded-[2px] bg-espresso px-1 font-mono text-[10px] font-medium tabular-nums text-alabaster">
                   {item.quantity}
                 </span>
               </div>
 
               <div className="min-w-0 flex-1">
-                <h3 className="line-clamp-2 font-serif text-[16px] font-medium leading-snug text-espresso">
+                <h3 className="line-clamp-2 font-serif text-[16px] font-normal leading-snug text-espresso">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 font-sans text-[11px] text-stone">{item.variantLabel}</p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-stone">
+                  {item.variantLabel}
+                </p>
                 {isSubscribed && (
-                  <p className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-burgundy">
-                    Auto-Replenish -{item.subscriptionDiscountPercent}% · Every{' '}
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-burgundy">
+                    Auto-Replenish -{item.subscriptionDiscountPercent}% ·{' '}
                     {item.deliveryCadenceWeeks ?? 6} wks
                   </p>
                 )}
@@ -90,12 +91,12 @@ export function OrderSummaryPanel({
         })}
       </ul>
 
-      {/* Promo Code Entry */}
+      {/* Bottom-Border Architectural Promo Entry */}
       <div className="border-t border-hairline pt-5">
         {appliedPromo ? (
-          <div className="flex items-center justify-between gap-3 border border-sage/40 bg-crisp px-3.5 py-2.5">
+          <div className="flex items-center justify-between gap-3 border-b border-sage pb-3">
             <div>
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-sage">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-sage">
                 {appliedPromo.code} Applied
               </p>
               <p className="font-sans text-[11px] text-stone">{appliedPromo.label}</p>
@@ -113,11 +114,11 @@ export function OrderSummaryPanel({
           <form onSubmit={handlePromoSubmit} noValidate>
             <label
               htmlFor="checkout-promo-input"
-              className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
+              className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone"
             >
               Privilege Code
             </label>
-            <div className="flex gap-2">
+            <div className="flex items-end gap-4">
               <input
                 id="checkout-promo-input"
                 type="text"
@@ -131,13 +132,17 @@ export function OrderSummaryPanel({
                 placeholder="WELCOME15 or LUXURY10"
                 autoComplete="off"
                 aria-invalid={promoError ? true : undefined}
-                className={`h-11 min-w-0 flex-1 rounded-none border bg-crisp px-3.5 font-sans text-[13px] uppercase tracking-[0.06em] text-espresso placeholder:normal-case placeholder:tracking-normal placeholder:text-stone/60 focus:border-espresso focus:outline-none ${
-                  promoError ? 'border-error' : 'border-hairline'
-                }`}
+                className={cn(
+                  'input-luxury min-w-0 flex-1 font-mono text-[12px] uppercase tracking-[0.08em] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal',
+                  promoError && 'input-luxury-error',
+                )}
               />
-              <Button type="submit" variant="secondary" size="sm" className="shrink-0">
+              <button
+                type="submit"
+                className="shrink-0 border-b border-espresso pb-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+              >
                 Apply
-              </Button>
+              </button>
             </div>
             {promoError && (
               <p role="alert" className="mt-1.5 font-sans text-[11px] text-error">
@@ -179,7 +184,7 @@ export function OrderSummaryPanel({
           <dt>Shipping</dt>
           <dd>
             {summary.freeShippingQualified ? (
-              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-sage">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">
                 Complimentary
               </span>
             ) : (
@@ -190,11 +195,11 @@ export function OrderSummaryPanel({
 
         <div className="flex items-center justify-between text-stone">
           <dt>Estimated Duties &amp; Taxes</dt>
-          <dd className="text-[12px] text-stone">Included in demo</dd>
+          <dd className="text-[12px] text-stone">Calculated at dispatch</dd>
         </div>
 
         <div className="flex items-center justify-between border-t border-hairline pt-4 text-espresso">
-          <dt className="font-serif text-[21px] font-normal">Total</dt>
+          <dt className="font-serif text-[22px] font-normal">Total</dt>
           <dd>
             <Price amountUsd={summary.totalUsd} className="text-[17px] font-medium" />
           </dd>
@@ -205,19 +210,19 @@ export function OrderSummaryPanel({
 
   return (
     <>
-      {/* Mobile Collapsible Order Summary Accordion (< lg) */}
-      <div className="mb-8 border border-hairline bg-sand lg:hidden">
+      {/* Mobile Collapsible Order Summary (< lg) */}
+      <div className="mb-8 border-y border-hairline bg-sand/60 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left"
+          className="flex min-h-[56px] w-full items-center justify-between gap-3 px-2 py-3 text-left"
         >
-          <span className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso">
-            <ShoppingBag size={15} strokeWidth={1.25} aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.13em] text-espresso">
+            <ShoppingBag size={14} strokeWidth={1.25} aria-hidden="true" />
             {mobileOpen ? 'Hide' : 'Show'} Order Summary ({summary.itemCount})
             <ChevronDown
-              size={14}
+              size={13}
               strokeWidth={1.25}
               aria-hidden="true"
               className={cn('transition-transform duration-200', mobileOpen && 'rotate-180')}
@@ -229,17 +234,15 @@ export function OrderSummaryPanel({
           />
         </button>
 
-        {mobileOpen && (
-          <div className="border-t border-hairline bg-sand px-4 py-5">{summaryBody}</div>
-        )}
+        {mobileOpen && <div className="border-t border-hairline px-2 py-5">{summaryBody}</div>}
       </div>
 
-      {/* Desktop Sticky Right Order Summary Panel (lg+) */}
+      {/* Desktop Open-Canvas Hairline Order Summary (lg+) */}
       <aside className="hidden lg:block">
-        <div className="sticky top-[96px] border border-hairline bg-sand p-7 xl:p-8">
-          <p className="mb-5 border-b border-hairline pb-4 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-            Order Summary ({summary.itemCount}{' '}
-            {summary.itemCount === 1 ? 'Item' : 'Items'})
+        <div className="sticky top-[96px] border-l border-hairline pl-10 xl:pl-14">
+          <p className="mb-6 border-b border-hairline pb-4 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+            Order Summary · {summary.itemCount}{' '}
+            {summary.itemCount === 1 ? 'Item' : 'Items'}
           </p>
           {summaryBody}
         </div>

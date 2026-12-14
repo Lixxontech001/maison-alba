@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import type { CurrencyCode, Product } from '@/types/shopify';
 import { CURRENCY_CONFIG, convertUsdAmount } from './currency';
 
-export const SITE_URL = 'https://maison-alba.vercel.app';
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://maison-alba-sooty.vercel.app';
 export const DEFAULT_OG_IMAGE = '/images/og-preview.jpg';
 
 export interface BuildMetadataInput {
@@ -49,7 +50,7 @@ export function buildMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [image],
+      images: ['/images/og-preview.jpg'],
     },
   };
 }

@@ -11,14 +11,9 @@ import { cn } from '@/lib/utils';
 export interface ProductGalleryProps {
   images: ImageNode[];
   productTitle: string;
-  clinicalBadge: string;
 }
 
-export function ProductGallery({
-  images,
-  productTitle,
-  clinicalBadge,
-}: ProductGalleryProps) {
+export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
@@ -65,7 +60,7 @@ export function ProductGallery({
                     'relative aspect-[4/5] w-full overflow-hidden rounded-none border bg-sand transition-colors',
                     selected
                       ? 'border-espresso'
-                      : 'border-hairline opacity-75 hover:border-stone hover:opacity-100',
+                      : 'border-hairline opacity-70 hover:border-stone hover:opacity-100',
                   )}
                 >
                   <Image
@@ -81,7 +76,7 @@ export function ProductGallery({
           </div>
         )}
 
-        {/* Main 4:5 Stage */}
+        {/* Pure Unobstructed 4:5 Main Stage */}
         <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden rounded-none bg-sand">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -102,11 +97,6 @@ export function ProductGallery({
               />
             </motion.div>
           </AnimatePresence>
-
-          {/* Top-left Clinical Badge */}
-          <span className="pointer-events-none absolute left-3 top-3 z-10 max-w-[80%] truncate bg-alabaster/95 px-2.5 py-1 font-sans text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-sage">
-            {clinicalBadge}
-          </span>
 
           {/* Mobile Prev/Next Touch Controls */}
           {total > 1 && (
@@ -162,7 +152,7 @@ export function ProductGallery({
               );
             })}
           </div>
-          <span className="font-sans text-[11px] font-medium tabular-nums tracking-[0.12em] text-stone">
+          <span className="font-mono text-[10px] tabular-nums tracking-[0.12em] text-stone">
             {activeIndex + 1} / {total}
           </span>
         </div>

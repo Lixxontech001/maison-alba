@@ -2,7 +2,7 @@
 
 Clean clinical skincare and botanical hammam rituals engineered for barrier integrity, luminosity, and dermal longevity across Doha, the GCC, Canada, and North America.
 
-**Live Production Deployment:** [https://maison-alba.vercel.app](https://maison-alba.vercel.app)
+**Live Production Deployment:** [https://maison-alba-sooty.vercel.app](https://maison-alba-sooty.vercel.app)
 
 ---
 
@@ -23,7 +23,7 @@ Clean clinical skincare and botanical hammam rituals engineered for barrier inte
 - **Framework:** Next.js 15.5 (App Router, React Server Components, SSG)
 - **Language:** TypeScript 5 (`strict: true`, zero `any`)
 - **UI & Styling:** React 19, Tailwind CSS v4 (`@theme inline` CSS tokens), sharp `0px–2px` geometry
-- **Typography:** `Cormorant Garamond` & `Plus Jakarta Sans` via `next/font/google`
+- **Typography:** `Newsreader`, `Inter` & `IBM Plex Mono` via `next/font/google`
 - **Motion & Icons:** Framer Motion (`[0.22, 1, 0.36, 1]` editorial easing, reduced-motion aware), `lucide-react` (`strokeWidth={1.25}`)
 - **State Management:** Zustand 5 with `persist` middleware (`localStorage`)
 

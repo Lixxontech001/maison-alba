@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Check } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import type { PartnerInquiry } from '@/types/commerce';
 import { generateOrderReference, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
@@ -96,28 +96,31 @@ export function PartnerInquiryForm() {
 
   if (submittedRef) {
     return (
-      <div className="border border-burgundy bg-burgundy-tint p-7 sm:p-10">
-        <div className="inline-flex items-center gap-2 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy">
-          <Check size={14} strokeWidth={1.5} aria-hidden="true" />
+      <div className="border-t border-burgundy pt-8">
+        <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+          <Check size={14} strokeWidth={1.25} aria-hidden="true" />
           Inquiry Logged
         </div>
-        <h3 className="mt-3 font-serif text-[28px] font-normal text-espresso sm:text-[34px]">
+        <h3 className="mt-3 font-serif text-[30px] font-normal text-espresso sm:text-[36px]">
           Thank you, {form.fullName}.
         </h3>
-        <p className="mt-3 font-sans text-[14px] leading-[1.68] text-stone">
+        <p className="mt-3 max-w-xl font-sans text-[14px] leading-[1.7] text-stone">
           Our Hospitality &amp; Retail Partnerships Desk has registered your dossier for{' '}
           <span className="font-medium text-espresso">{form.businessName}</span> (
           {form.region}). Reference:{' '}
-          <span className="font-medium tabular-nums text-espresso">{submittedRef}</span>.
+          <span className="font-mono text-[13px] font-medium tabular-nums text-espresso">
+            {submittedRef}
+          </span>
+          .
         </p>
         {form.requestDiscoveryKit && (
-          <p className="mt-3 font-sans text-[12px] text-sage">
-            Professional Discovery Coffret request noted for dispatch review.
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-sage">
+            Professional Discovery Coffret request noted.
           </p>
         )}
         <Button
           variant="secondary"
-          className="mt-7"
+          className="mt-8"
           onClick={() => {
             setForm(INITIAL_FORM);
             setSubmittedRef(null);
@@ -129,20 +132,15 @@ export function PartnerInquiryForm() {
     );
   }
 
-  const inputClass = (key: string) =>
-    cn(
-      'h-12 w-full rounded-none border bg-crisp px-4 font-sans text-[14px] text-espresso placeholder:text-stone/60 transition-colors focus:border-espresso focus:outline-none',
-      errors[key] ? 'border-error' : 'border-hairline',
-    );
+  const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
+  const labelClass =
+    'mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone';
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className="space-y-7">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="partner-fullName"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-fullName" className={labelClass}>
             Full Name
           </label>
           <input
@@ -158,10 +156,7 @@ export function PartnerInquiryForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="partner-roleTitle"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-roleTitle" className={labelClass}>
             Role / Title
           </label>
           <input
@@ -169,7 +164,7 @@ export function PartnerInquiryForm() {
             type="text"
             value={form.roleTitle}
             onChange={(e) => updateField('roleTitle', e.target.value)}
-            placeholder="Spa Director, Buyer..."
+            placeholder="Spa Director, Buyer"
             className={inputClass('roleTitle')}
           />
           {errors.roleTitle && (
@@ -178,10 +173,7 @@ export function PartnerInquiryForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="partner-businessName"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-businessName" className={labelClass}>
             Property / Business Name
           </label>
           <input
@@ -199,56 +191,63 @@ export function PartnerInquiryForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="partner-businessType"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-businessType" className={labelClass}>
             Partnership Category
           </label>
-          <select
-            id="partner-businessType"
-            value={form.businessType}
-            onChange={(e) =>
-              updateField('businessType', e.target.value as PartnerInquiry['businessType'])
-            }
-            className={inputClass('businessType')}
-          >
-            {BUSINESS_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="partner-businessType"
+              value={form.businessType}
+              onChange={(e) =>
+                updateField('businessType', e.target.value as PartnerInquiry['businessType'])
+              }
+              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+            >
+              {BUSINESS_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={14}
+              strokeWidth={1.25}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+            />
+          </div>
         </div>
 
         <div>
-          <label
-            htmlFor="partner-region"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-region" className={labelClass}>
             Primary Region
           </label>
-          <select
-            id="partner-region"
-            value={form.region}
-            onChange={(e) =>
-              updateField('region', e.target.value as PartnerInquiry['region'])
-            }
-            className={inputClass('region')}
-          >
-            {REGIONS.map((region) => (
-              <option key={region} value={region}>
-                {region}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="partner-region"
+              value={form.region}
+              onChange={(e) =>
+                updateField('region', e.target.value as PartnerInquiry['region'])
+              }
+              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+            >
+              {REGIONS.map((region) => (
+                <option key={region} value={region}>
+                  {region}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={14}
+              strokeWidth={1.25}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+            />
+          </div>
         </div>
 
         <div>
-          <label
-            htmlFor="partner-email"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-email" className={labelClass}>
             Business Email
           </label>
           <input
@@ -264,10 +263,7 @@ export function PartnerInquiryForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="partner-phone"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-phone" className={labelClass}>
             Telephone
           </label>
           <input
@@ -283,10 +279,7 @@ export function PartnerInquiryForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="partner-website"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-website" className={labelClass}>
             Website (Optional)
           </label>
           <input
@@ -300,36 +293,38 @@ export function PartnerInquiryForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="partner-locations"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-locations" className={labelClass}>
             Treatment Rooms / Locations
           </label>
-          <select
-            id="partner-locations"
-            value={form.locationsOrRooms}
-            onChange={(e) =>
-              updateField(
-                'locationsOrRooms',
-                e.target.value as PartnerInquiry['locationsOrRooms'],
-              )
-            }
-            className={inputClass('locationsOrRooms')}
-          >
-            {ROOM_TIERS.map((tier) => (
-              <option key={tier} value={tier}>
-                {tier}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="partner-locations"
+              value={form.locationsOrRooms}
+              onChange={(e) =>
+                updateField(
+                  'locationsOrRooms',
+                  e.target.value as PartnerInquiry['locationsOrRooms'],
+                )
+              }
+              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+            >
+              {ROOM_TIERS.map((tier) => (
+                <option key={tier} value={tier}>
+                  {tier}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={14}
+              strokeWidth={1.25}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+            />
+          </div>
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="partner-notes"
-            className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
-          >
+          <label htmlFor="partner-notes" className={labelClass}>
             Program Goals &amp; Launch Timing
           </label>
           <textarea
@@ -337,11 +332,8 @@ export function PartnerInquiryForm() {
             rows={4}
             value={form.notes}
             onChange={(e) => updateField('notes', e.target.value)}
-            placeholder="Outline your treatment suites, retail assortment needs, or target opening window..."
-            className={cn(
-              'w-full rounded-none border bg-crisp px-4 py-3 font-sans text-[14px] text-espresso placeholder:text-stone/60 transition-colors focus:border-espresso focus:outline-none',
-              errors.notes ? 'border-error' : 'border-hairline',
-            )}
+            placeholder="Outline your treatment suites, retail assortment needs, or target opening window…"
+            className={cn(inputClass('notes'), 'resize-y')}
           />
           {errors.notes && (
             <p className="mt-1.5 font-sans text-[11px] text-error">{errors.notes}</p>
@@ -349,13 +341,25 @@ export function PartnerInquiryForm() {
         </div>
       </div>
 
-      <label className="flex cursor-pointer items-start gap-3 py-2">
+      {/* Custom Architectural 16x16 Burgundy Checkbox */}
+      <label className="group flex cursor-pointer select-none items-start gap-3 py-1">
         <input
           type="checkbox"
           checked={form.requestDiscoveryKit}
           onChange={(e) => updateField('requestDiscoveryKit', e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded-[2px] border border-hairline accent-burgundy"
+          className="peer sr-only"
         />
+        <span
+          aria-hidden="true"
+          className={cn(
+            'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-colors peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso',
+            form.requestDiscoveryKit
+              ? 'border-burgundy bg-burgundy text-alabaster'
+              : 'border-espresso/40 bg-transparent group-hover:border-espresso',
+          )}
+        >
+          {form.requestDiscoveryKit && <Check size={11} strokeWidth={1.5} />}
+        </span>
         <span className="font-sans text-[13px] leading-[1.55] text-espresso">
           Request the Professional Discovery Coffret and wholesale rate sheet.
         </span>

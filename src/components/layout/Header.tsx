@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Heart, Menu, Search, ShoppingBag } from 'lucide-react';
-import { HEADER_NAV_LINKS } from '@/data/navigation';
+import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import { getCartItemCount, useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
 import { useUIStore } from '@/store/useUIStore';
@@ -70,7 +69,7 @@ export function Header() {
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       setMegaMenuOpen(false);
-    }, 120);
+    }, 140);
   };
 
   const openMegaWithFocus = (focus: 'shop' | 'concerns') => {
@@ -81,6 +80,14 @@ export function Header() {
 
   const cartCount = mounted ? getCartItemCount(items) : 0;
   const wishlistCount = mounted ? savedHandles.length : 0;
+
+  const navLinkClass = (active: boolean) =>
+    cn(
+      'relative inline-flex h-10 items-center whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-[1px] after:w-full after:origin-left after:bg-espresso after:transition-transform after:duration-300',
+      active
+        ? 'text-burgundy after:scale-x-100 after:bg-burgundy'
+        : 'text-espresso after:scale-x-0 hover:text-burgundy hover:after:scale-x-100 hover:after:bg-burgundy',
+    );
 
   return (
     <header
@@ -96,13 +103,13 @@ export function Header() {
             aria-label="Open navigation menu"
             className="flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
           >
-            <Menu size={20} strokeWidth={1.25} aria-hidden="true" />
+            <Menu size={19} strokeWidth={1.25} aria-hidden="true" />
           </button>
         </div>
 
         <Link
           href="/"
-          className="whitespace-nowrap font-serif text-[17px] font-medium uppercase leading-none tracking-[0.18em] text-espresso sm:text-[20px] sm:tracking-[0.22em]"
+          className="whitespace-nowrap font-serif text-[18px] font-normal uppercase leading-none tracking-[0.22em] text-espresso sm:text-[21px] sm:tracking-[0.24em]"
         >
           MAISON ALBA
         </Link>
@@ -114,125 +121,8 @@ export function Header() {
             aria-label="Open search"
             className="flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
           >
-            <Search size={19} strokeWidth={1.25} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={openCart}
-            aria-label={`Open shopping bag${cartCount > 0 ? `, ${cartCount} items` : ''}`}
-            className="relative flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
-          >
-            <ShoppingBag size={19} strokeWidth={1.25} aria-hidden="true" />
-            {cartCount > 0 && (
-              <span
-                aria-hidden="true"
-                className="absolute right-1.5 top-2 flex h-[16px] min-w-[16px] items-center justify-center rounded-[2px] bg-burgundy px-1 font-sans text-[9px] font-medium leading-none tabular-nums text-alabaster"
-              >
-                {cartCount}
-              </span>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Desktop Header (lg+) */}
-      <div className="mx-auto hidden h-[72px] max-w-[1440px] items-center justify-between gap-6 px-12 lg:flex">
-        <Link
-          href="/"
-          className="shrink-0 whitespace-nowrap font-serif text-[22px] font-medium uppercase leading-none tracking-[0.22em] text-espresso transition-colors hover:text-burgundy xl:text-[24px]"
-        >
-          MAISON ALBA
-        </Link>
-
-        <nav aria-label="Primary navigation" className="flex items-center gap-7 xl:gap-9">
-          {HEADER_NAV_LINKS.map((link) => {
-            const isActive =
-              pathname === link.href ||
-              (link.megaMenuFocus === 'shop' &&
-                (pathname.startsWith('/shop') || pathname.startsWith('/product')));
-
-            if (link.hasMegaMenu && link.megaMenuFocus) {
-              const focus = link.megaMenuFocus;
-              const isExpanded = megaMenuOpen && megaMenuFocus === focus;
-              return (
-                <button
-                  key={link.label}
-                  type="button"
-                  aria-expanded={isExpanded}
-                  onMouseEnter={() => openMegaWithFocus(focus)}
-                  onClick={() => {
-                    if (isExpanded) {
-                      setMegaMenuOpen(false);
-                    } else {
-                      openMegaWithFocus(focus);
-                    }
-                  }}
-                  className={cn(
-                    'inline-flex h-[72px] items-center gap-1 whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-colors',
-                    isExpanded || isActive
-                      ? 'text-burgundy'
-                      : 'text-espresso hover:text-burgundy',
-                  )}
-                >
-                  <span>{link.label}</span>
-                  <ChevronDown
-                    size={12}
-                    strokeWidth={1.25}
-                    aria-hidden="true"
-                    className={cn(
-                      'transition-transform duration-200',
-                      isExpanded && 'rotate-180',
-                    )}
-                  />
-                </button>
-              );
-            }
-
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                onMouseEnter={() => setMegaMenuOpen(false)}
-                className={cn(
-                  'inline-flex h-[72px] items-center whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-colors',
-                  isActive ? 'text-burgundy' : 'text-espresso hover:text-burgundy',
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-1">
-          <CurrencySwitcher variant="dropdown" className="mr-1" />
-
-          <button
-            type="button"
-            onClick={openSearch}
-            aria-label="Open predictive search"
-            className="flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
-          >
             <Search size={18} strokeWidth={1.25} aria-hidden="true" />
           </button>
-
-          <button
-            type="button"
-            onClick={openWishlist}
-            aria-label={`Open saved rituals${wishlistCount > 0 ? `, ${wishlistCount} saved` : ''}`}
-            className="relative flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
-          >
-            <Heart size={18} strokeWidth={1.25} aria-hidden="true" />
-            {wishlistCount > 0 && (
-              <span
-                aria-hidden="true"
-                className="absolute right-1.5 top-2 flex h-[15px] min-w-[15px] items-center justify-center rounded-[2px] border border-hairline bg-crisp px-0.5 font-sans text-[9px] font-medium leading-none tabular-nums text-burgundy"
-              >
-                {wishlistCount}
-              </span>
-            )}
-          </button>
-
           <button
             type="button"
             onClick={openCart}
@@ -243,12 +133,137 @@ export function Header() {
             {cartCount > 0 && (
               <span
                 aria-hidden="true"
-                className="absolute right-1.5 top-2 flex h-[15px] min-w-[15px] items-center justify-center rounded-[2px] bg-burgundy px-0.5 font-sans text-[9px] font-medium leading-none tabular-nums text-alabaster"
+                className="absolute right-1.5 top-2 flex h-[15px] min-w-[15px] items-center justify-center rounded-[2px] bg-burgundy px-1 font-mono text-[9px] font-medium leading-none tabular-nums text-alabaster"
               >
                 {cartCount}
               </span>
             )}
           </button>
+        </div>
+      </div>
+
+      {/* Desktop 3-Zone Symmetric Luxury Header (lg+) */}
+      <div className="mx-auto hidden h-[72px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 xl:px-12 lg:grid">
+        {/* Left Zone */}
+        <nav aria-label="Primary shop navigation" className="flex items-center justify-start gap-6 xl:gap-8">
+          <button
+            type="button"
+            aria-expanded={megaMenuOpen && megaMenuFocus === 'shop'}
+            onMouseEnter={() => openMegaWithFocus('shop')}
+            onClick={() => {
+              if (megaMenuOpen && megaMenuFocus === 'shop') {
+                setMegaMenuOpen(false);
+              } else {
+                openMegaWithFocus('shop');
+              }
+            }}
+            className={navLinkClass(
+              (megaMenuOpen && megaMenuFocus === 'shop') ||
+                pathname.startsWith('/shop') ||
+                pathname.startsWith('/product'),
+            )}
+          >
+            Shop
+          </button>
+
+          <button
+            type="button"
+            aria-expanded={megaMenuOpen && megaMenuFocus === 'concerns'}
+            onMouseEnter={() => openMegaWithFocus('concerns')}
+            onClick={() => {
+              if (megaMenuOpen && megaMenuFocus === 'concerns') {
+                setMegaMenuOpen(false);
+              } else {
+                openMegaWithFocus('concerns');
+              }
+            }}
+            className={navLinkClass(megaMenuOpen && megaMenuFocus === 'concerns')}
+          >
+            By Concern
+          </button>
+
+          <Link
+            href="/collections/curated-sets-duos"
+            onMouseEnter={() => setMegaMenuOpen(false)}
+            className={navLinkClass(pathname === '/collections/curated-sets-duos')}
+          >
+            Ritual Sets
+          </Link>
+        </nav>
+
+        {/* Center Zone: Wordmark */}
+        <Link
+          href="/"
+          className="whitespace-nowrap font-serif text-[22px] font-normal uppercase leading-none tracking-[0.26em] text-espresso transition-colors hover:text-burgundy lg:text-[25px]"
+        >
+          MAISON ALBA
+        </Link>
+
+        {/* Right Zone: Maison Links + Currency + Utility Icons */}
+        <div className="flex items-center justify-end gap-5 xl:gap-6">
+          <Link
+            href="/our-standard"
+            onMouseEnter={() => setMegaMenuOpen(false)}
+            className={navLinkClass(pathname === '/our-standard')}
+          >
+            Our Standard
+          </Link>
+          <Link
+            href="/partners"
+            onMouseEnter={() => setMegaMenuOpen(false)}
+            className={navLinkClass(pathname === '/partners')}
+          >
+            Partners
+          </Link>
+
+          <div className="h-3.5 w-[1px] bg-hairline" aria-hidden="true" />
+
+          <div className="flex items-center gap-0.5">
+            <CurrencySwitcher variant="dropdown" />
+
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Open predictive search"
+              className="flex h-10 w-10 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
+            >
+              <Search size={17} strokeWidth={1.25} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={openWishlist}
+              aria-label={`Open saved rituals${wishlistCount > 0 ? `, ${wishlistCount} saved` : ''}`}
+              className="relative flex h-10 w-10 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
+            >
+              <Heart size={17} strokeWidth={1.25} aria-hidden="true" />
+              {wishlistCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1 top-1.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-[2px] border border-hairline bg-crisp px-0.5 font-mono text-[8px] font-medium leading-none tabular-nums text-burgundy"
+                >
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Open shopping bag${cartCount > 0 ? `, ${cartCount} items` : ''}`}
+              className="relative flex h-10 w-10 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
+            >
+              <ShoppingBag size={17} strokeWidth={1.25} aria-hidden="true" />
+              {cartCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1 top-1.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-[2px] bg-burgundy px-0.5 font-mono text-[8px] font-medium leading-none tabular-nums text-alabaster"
+                >
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 

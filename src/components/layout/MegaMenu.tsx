@@ -176,24 +176,24 @@ export function MegaMenu({
                       sizes="(min-width: 1024px) 22vw, 30vw"
                       className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
-                    <span className="absolute left-3 top-3 bg-alabaster/95 px-2.5 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-sage">
-                      {featuredProduct.metafields.clinicalBadge}
-                    </span>
                   </div>
                   <div className="mt-3.5 space-y-1.5">
-                    <h3 className="font-serif text-[19px] font-medium leading-snug text-espresso transition-colors group-hover:text-burgundy">
-                      {featuredProduct.title}
-                    </h3>
-                    <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                        {featuredProduct.metafields.clinicalBadge}
+                      </span>
                       <Price
                         amountUsd={featuredProduct.variants[0].price.amount}
-                        className="font-sans text-[13px] font-medium text-espresso"
+                        className="shrink-0 font-sans text-[12px] font-medium text-espresso"
                       />
-                      <span className="inline-flex items-center gap-1.5 border-b border-espresso pb-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors group-hover:border-burgundy group-hover:text-burgundy">
-                        View
-                        <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" />
-                      </span>
                     </div>
+                    <h3 className="font-serif text-[18px] font-normal leading-snug text-espresso transition-colors group-hover:text-burgundy">
+                      {featuredProduct.title}
+                    </h3>
+                    <span className="inline-flex items-center gap-1.5 border-b border-espresso pb-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors group-hover:border-burgundy group-hover:text-burgundy">
+                      View Formulation
+                      <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" />
+                    </span>
                   </div>
                 </Link>
               )}

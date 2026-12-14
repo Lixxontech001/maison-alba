@@ -124,11 +124,11 @@ export function Footer() {
               <div>
                 <label
                   htmlFor="footer-newsletter-email"
-                  className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone"
+                  className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone"
                 >
                   Email Address
                 </label>
-                <div className="flex flex-col gap-3 sm:flex-row">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
                   <input
                     id="footer-newsletter-email"
                     type="email"
@@ -142,8 +142,8 @@ export function Footer() {
                     placeholder="you@domain.com"
                     autoComplete="email"
                     aria-invalid={error ? true : undefined}
-                    className={`h-12 min-w-0 flex-1 rounded-none border bg-crisp px-4 font-sans text-[14px] text-espresso placeholder:text-stone/60 transition-colors focus:border-espresso focus:outline-none ${
-                      error ? 'border-error' : 'border-hairline'
+                    className={`input-luxury min-w-0 flex-1 ${
+                      error ? 'input-luxury-error' : ''
                     }`}
                   />
                   <Button type="submit" className="shrink-0">

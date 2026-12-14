@@ -3,51 +3,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Search, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, X } from 'lucide-react';
 import { CATALOG } from '@/data/catalog';
-import { CONCERN_LABELS } from '@/data/collections';
 import { POPULAR_SEARCH_TERMS, searchProducts } from '@/lib/filters';
 import { useUIStore } from '@/store/useUIStore';
-import { Drawer } from '@/components/ui/Drawer';
-import { Button } from '@/components/ui/Button';
 import { Price } from '@/components/ui/Price';
-import type { Product } from '@/types/shopify';
-
-function getMatchCue(product: Product, query: string): string {
-  const normalized = query.trim().toLowerCase();
-  if (!normalized) {
-    return product.subtitle;
-  }
-
-  const matchedActive = product.metafields.keyActives.find((active) =>
-    active.name.toLowerCase().includes(normalized),
-  );
-  if (matchedActive) {
-    return `Active: ${matchedActive.concentration} ${matchedActive.name}`;
-  }
-
-  const matchedInci = product.metafields.inciList.find((ingredient) =>
-    ingredient.toLowerCase().includes(normalized),
-  );
-  if (matchedInci) {
-    return `Contains: ${matchedInci}`;
-  }
-
-  const matchedConcern = product.metafields.skinConcerns.find(
-    (concern) =>
-      concern.replace(/-/g, ' ').includes(normalized) ||
-      CONCERN_LABELS[concern].toLowerCase().includes(normalized),
-  );
-  if (matchedConcern) {
-    return `Concern: ${CONCERN_LABELS[matchedConcern]}`;
-  }
-
-  return product.subtitle;
-}
+import { EDITORIAL_EASE } from '@/components/ui/Reveal';
 
 export function PredictiveSearchDrawer() {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const searchOpen = useUIStore((state) => state.searchOpen);
   const setSearchOpen = useUIStore((state) => state.setSearchOpen);
@@ -57,181 +24,218 @@ export function PredictiveSearchDrawer() {
       return;
     }
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const focusTimer = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 60);
 
-    return () => window.clearTimeout(focusTimer);
-  }, [searchOpen]);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    };
 
-  const close = () => {
-    setSearchOpen(false);
-  };
+    window.addEventListener('keydown', handleKeyDown);
 
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [searchOpen, setSearchOpen]);
+
+  const close = () => setSearchOpen(false);
   const trimmedQuery = query.trim();
 
   const results = useMemo(
-    () => (trimmedQuery ? searchProducts(CATALOG, trimmedQuery, 8) : []),
+    () => (trimmedQuery ? searchProducts(CATALOG, trimmedQuery, 4) : []),
+    [trimmedQuery],
+  );
+
+  const totalMatchCount = useMemo(
+    () => (trimmedQuery ? searchProducts(CATALOG, trimmedQuery, 20).length : 0),
     [trimmedQuery],
   );
 
   return (
-    <Drawer
-      isOpen={searchOpen}
-      onClose={close}
-      side="right"
-      eyebrow="Catalog Index"
-      title="Search Formulations"
-      footer={
-        <Button href="/shop" variant="secondary" fullWidth onClick={close}>
-          Browse All 20 Formulations
-        </Button>
-      }
-    >
-      {/* Search Input */}
-      <div className="relative">
-        <label htmlFor="predictive-search-input" className="sr-only">
-          Search by product name, active ingredient, INCI, or skin concern
-        </label>
-        <Search
-          size={16}
-          strokeWidth={1.25}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone"
-        />
-        <input
-          ref={inputRef}
-          id="predictive-search-input"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search actives, INCI, or concerns..."
-          autoComplete="off"
-          className="h-12 w-full rounded-none border border-hairline bg-crisp pl-11 pr-12 font-sans text-[14px] text-espresso placeholder:text-stone/60 transition-colors focus:border-espresso focus:outline-none [&::-webkit-search-cancel-button]:hidden"
-        />
-        {query && (
-          <button
+    <AnimatePresence>
+      {searchOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search formulations"
+          className="fixed inset-0 z-50"
+        >
+          {/* Scrim */}
+          <motion.button
             type="button"
-            onClick={() => {
-              setQuery('');
-              inputRef.current?.focus();
-            }}
-            aria-label="Clear search query"
-            className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-stone transition-colors hover:text-espresso"
-          >
-            <X size={15} strokeWidth={1.25} aria-hidden="true" />
-          </button>
-        )}
-      </div>
-
-      {/* Empty Query State: Quick Searches */}
-      {!trimmedQuery && (
-        <div className="mt-8">
-          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-            Popular Clinical Searches
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {POPULAR_SEARCH_TERMS.map((term) => (
-              <button
-                key={term}
-                type="button"
-                onClick={() => {
-                  setQuery(term);
-                  inputRef.current?.focus();
-                }}
-                className="min-h-[44px] rounded-none border border-hairline bg-crisp px-4 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-espresso hover:bg-sand sm:min-h-[38px]"
-              >
-                {term}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-10 border-t border-hairline pt-6">
-            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-              Search Guidance
-            </p>
-            <p className="mt-2 font-sans text-[13px] leading-[1.65] text-stone">
-              Query any clinical concentration or INCI ingredient—such as tranexamic acid,
-              retinaldehyde, ghk-cu, rhassoul clay, or ectoin—to surface matching
-              formulations immediately.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Results State */}
-      {trimmedQuery && results.length > 0 && (
-        <div className="mt-6">
-          <p className="mb-4 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-            {results.length} {results.length === 1 ? 'Result' : 'Results'} for &ldquo;{trimmedQuery}&rdquo;
-          </p>
-          <ul className="divide-y divide-hairline">
-            {results.map((product) => {
-              const startingPrice = product.variants[0]?.price.amount ?? 0;
-              return (
-                <li key={product.id}>
-                  <Link
-                    href={`/product/${product.handle}`}
-                    onClick={close}
-                    className="group flex gap-4 py-4 transition-colors hover:bg-sand/50"
-                  >
-                    <div className="relative aspect-[4/5] w-[68px] shrink-0 overflow-hidden bg-sand">
-                      <Image
-                        src={product.featuredImage.url}
-                        alt={product.featuredImage.altText}
-                        fill
-                        sizes="68px"
-                        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
-                      <div>
-                        <span className="inline-block bg-sand px-2 py-0.5 font-sans text-[9px] font-medium uppercase tracking-[0.14em] text-sage">
-                          {product.metafields.clinicalBadge}
-                        </span>
-                        <h3 className="mt-1.5 line-clamp-2 font-serif text-[17px] font-medium leading-snug text-espresso transition-colors group-hover:text-burgundy">
-                          {product.title}
-                        </h3>
-                        <p className="mt-0.5 line-clamp-1 font-sans text-[12px] text-stone">
-                          {getMatchCue(product, trimmedQuery)}
-                        </p>
-                      </div>
-                      <Price
-                        amountUsd={startingPrice}
-                        className="mt-2 font-sans text-[13px] font-medium text-espresso"
-                      />
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {/* Zero Results State */}
-      {trimmedQuery && results.length === 0 && (
-        <div className="mt-10 border-t border-hairline pt-8">
-          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-            No Direct Matches
-          </p>
-          <p className="mt-3 font-serif text-[24px] font-normal leading-snug text-espresso">
-            We found no formulations matching &ldquo;{trimmedQuery}&rdquo;.
-          </p>
-          <p className="mt-2 font-sans text-[13px] leading-[1.65] text-stone">
-            Try searching by active molecule (Vitamin C, Niacinamide, Ceramides) or explore
-            the complete apothecary collection.
-          </p>
-          <Button
-            href="/shop"
-            variant="editorial"
-            className="mt-6"
+            aria-label="Close search"
             onClick={close}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EDITORIAL_EASE }}
+            className="fixed inset-0 h-full w-full cursor-default bg-espresso/35"
+          />
+
+          {/* Full-Width Top Architectural Panel */}
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 0 } : { y: '-100%', opacity: 0.95 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { y: '-100%', opacity: 0.95 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.36, ease: EDITORIAL_EASE }}
+            className="fixed inset-x-0 top-0 z-10 max-h-[90dvh] overflow-y-auto border-b border-hairline bg-alabaster"
           >
-            View All Formulations
-          </Button>
+            <div className="mx-auto max-w-[1440px] px-5 py-7 sm:px-8 sm:py-10 lg:px-12">
+              {/* Top Label + Close Row */}
+              <div className="mb-4 flex items-center justify-between">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+                  Archive Search
+                </p>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label="Close search panel"
+                  className="-mr-2 flex h-11 w-11 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
+                >
+                  <X size={20} strokeWidth={1.25} aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Large Editorial Bottom-Bordered Search Input */}
+              <div className="relative">
+                <label htmlFor="predictive-search-input" className="sr-only">
+                  Search formulations by title, active molecule, INCI, or concern
+                </label>
+                <input
+                  ref={inputRef}
+                  id="predictive-search-input"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search by molecule, INCI, or concern…"
+                  autoComplete="off"
+                  className="w-full rounded-none border-0 border-b border-espresso/30 bg-transparent pb-3 pr-10 font-serif text-[24px] font-normal leading-tight text-espresso placeholder:text-stone/50 transition-colors focus:border-espresso focus:outline-none sm:text-[32px] [&::-webkit-search-cancel-button]:hidden"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      inputRef.current?.focus();
+                    }}
+                    aria-label="Clear search query"
+                    className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-stone transition-colors hover:text-espresso"
+                  >
+                    <X size={16} strokeWidth={1.25} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+
+              {/* Quiet Inline Quick-Queries */}
+              <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-sans text-[12px] text-stone">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                  Popular:
+                </span>
+                {POPULAR_SEARCH_TERMS.map((term, index) => (
+                  <span key={term} className="inline-flex items-center gap-2">
+                    {index > 0 && (
+                      <span aria-hidden="true" className="text-hairline">
+                        /
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery(term);
+                        inputRef.current?.focus();
+                      }}
+                      className="text-espresso underline-offset-4 transition-colors hover:text-burgundy hover:underline"
+                    >
+                      {term}
+                    </button>
+                  </span>
+                ))}
+              </div>
+
+              {/* 4-Column Horizontal Studio Results Grid */}
+              {trimmedQuery && results.length > 0 && (
+                <div className="mt-8 border-t border-hairline pt-7">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+                    {results.map((product) => {
+                      const startingPrice = product.variants[0]?.price.amount ?? 0;
+                      return (
+                        <Link
+                          key={product.id}
+                          href={`/product/${product.handle}`}
+                          onClick={close}
+                          className="group flex flex-col"
+                        >
+                          <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
+                            <Image
+                              src={product.featuredImage.url}
+                              alt={product.featuredImage.altText}
+                              fill
+                              sizes="(max-width: 1023px) 50vw, 22vw"
+                              className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                            />
+                          </div>
+                          <div className="mt-3 flex items-baseline justify-between gap-2">
+                            <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                              {product.metafields.clinicalBadge}
+                            </span>
+                            <Price
+                              amountUsd={startingPrice}
+                              className="shrink-0 font-sans text-[12px] font-medium text-espresso"
+                            />
+                          </div>
+                          <h3 className="mt-1 line-clamp-2 font-serif text-[17px] font-normal leading-snug text-espresso transition-colors group-hover:text-burgundy">
+                            {product.title}
+                          </h3>
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-8 flex items-center justify-between border-t border-hairline pt-5">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+                      {totalMatchCount} {totalMatchCount === 1 ? 'Match' : 'Matches'} for
+                      &ldquo;{trimmedQuery}&rdquo;
+                    </span>
+                    <Link
+                      href="/shop"
+                      onClick={close}
+                      className="inline-flex items-center gap-1.5 border-b border-espresso pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+                    >
+                      <span>View all matching formulations</span>
+                      <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* Zero Results */}
+              {trimmedQuery && results.length === 0 && (
+                <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-7 sm:flex-row sm:items-center">
+                  <p className="font-serif text-[20px] text-espresso">
+                    No formulations matched &ldquo;{trimmedQuery}&rdquo;.
+                  </p>
+                  <Link
+                    href="/shop"
+                    onClick={close}
+                    className="inline-flex items-center gap-1.5 border-b border-espresso pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+                  >
+                    <span>Browse All 20 Formulations</span>
+                    <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </motion.div>
         </div>
       )}
-    </Drawer>
+    </AnimatePresence>
   );
 }

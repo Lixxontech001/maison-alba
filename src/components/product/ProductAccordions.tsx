@@ -31,20 +31,19 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
     {
       id: 'actives',
       title: 'Key Clinical Actives',
-      meta: `${product.metafields.keyActives.length} disclosed bio-active molecules`,
       content: (
         <ul className="divide-y divide-hairline">
           {product.metafields.keyActives.map((active) => (
             <li key={active.name} className="py-3.5 first:pt-1 last:pb-1">
               <div className="flex items-baseline justify-between gap-4">
-                <span className="font-serif text-[17px] font-medium text-espresso">
+                <span className="font-serif text-[17px] font-normal text-espresso">
                   {active.name}
                 </span>
-                <span className="shrink-0 font-sans text-[12px] font-medium tabular-nums text-burgundy">
+                <span className="shrink-0 font-mono text-[12px] font-medium tabular-nums text-burgundy">
                   {active.concentration}
                 </span>
               </div>
-              <p className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-sage">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sage">
                 {active.origin}
               </p>
               <p className="mt-1.5 font-sans text-[13px] leading-[1.6] text-stone">
@@ -57,8 +56,7 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
     },
     {
       id: 'inci',
-      title: 'Full INCI Ingredient List',
-      meta: `${product.metafields.inciList.length} disclosed ingredients`,
+      title: 'Full INCI List',
       content: (
         <div className="space-y-3">
           <p className="font-sans text-[12px] leading-[1.7] text-stone sm:text-[13px]">
@@ -72,16 +70,19 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
     },
     {
       id: 'apply',
-      title: 'How to Apply (AM / PM)',
-      meta: `${product.metafields.applicationRitual.stepOrder} · ${product.metafields.applicationRitual.timing}`,
+      title: 'Application Ritual',
       content: (
         <div className="space-y-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+            {product.metafields.applicationRitual.stepOrder} ·{' '}
+            {product.metafields.applicationRitual.timing}
+          </p>
           <p className="font-sans text-[13px] leading-[1.7] text-stone">
             {product.metafields.applicationRitual.instructions}
           </p>
           <dl className="grid grid-cols-1 gap-3 border-t border-hairline pt-4 sm:grid-cols-2">
             <div>
-              <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-stone">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
                 Texture
               </dt>
               <dd className="mt-1 font-sans text-[12px] leading-[1.55] text-espresso">
@@ -89,7 +90,7 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
               </dd>
             </div>
             <div>
-              <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-stone">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
                 Scent
               </dt>
               <dd className="mt-1 font-sans text-[12px] leading-[1.55] text-espresso">
@@ -97,7 +98,7 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-stone">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
                 Suited Skin Types
               </dt>
               <dd className="mt-1 font-sans text-[12px] leading-[1.55] text-espresso">
@@ -111,16 +112,15 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
     {
       id: 'clinical',
       title: 'Clinical Results',
-      meta: 'Independent evaluation panel data',
       content: (
         <div className="space-y-4">
-          <p className="font-serif text-[19px] leading-snug text-espresso">
+          <p className="font-serif text-[19px] font-normal leading-snug text-espresso">
             {product.metafields.clinicalHeadline}
           </p>
           <ul className="divide-y divide-hairline border-t border-hairline">
             {product.metafields.clinicalStats.map((stat) => (
               <li key={stat.claim} className="flex items-start gap-4 py-3.5 last:pb-1">
-                <span className="w-16 shrink-0 font-serif text-[34px] font-normal leading-none tabular-nums text-burgundy">
+                <span className="w-16 shrink-0 font-mono text-[24px] font-normal leading-none tabular-nums text-burgundy">
                   {stat.percentage}%
                 </span>
                 <div>
@@ -137,22 +137,27 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
     },
     {
       id: 'shipping',
-      title: 'Shipping & Complimentary Samples',
-      meta: `Complimentary Express over ${thresholdFormatted}`,
+      title: 'Shipping & Samples',
       content: (
         <div className="space-y-3 font-sans text-[13px] leading-[1.65] text-stone">
           <p>
             Complimentary Express Air dispatch (1–2 business days) unlocks on orders above{' '}
-            <span className="font-medium text-espresso">{thresholdFormatted}</span>, and
-            first-time orders above threshold receive our complimentary seasonal Discovery
-            Kit.
+            <span className="font-mono text-[12px] font-medium text-espresso">
+              {thresholdFormatted}
+            </span>
+            , and first-time orders above threshold receive our complimentary seasonal
+            Discovery Kit.
           </p>
           <p>
             Below that threshold, Standard Courier is{' '}
-            <span className="font-medium text-espresso">{standardFormatted}</span> (3–5
-            business days) and Express Air Dispatch is{' '}
-            <span className="font-medium text-espresso">{expressFormatted}</span> (1–2
-            business days).
+            <span className="font-mono text-[12px] font-medium text-espresso">
+              {standardFormatted}
+            </span>{' '}
+            (3–5 business days) and Express Air Dispatch is{' '}
+            <span className="font-mono text-[12px] font-medium text-espresso">
+              {expressFormatted}
+            </span>{' '}
+            (1–2 business days).
           </p>
           <p>
             Climate-protected parcels ship daily across North America, Qatar, and the GCC.
