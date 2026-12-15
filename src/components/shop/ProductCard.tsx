@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, Plus } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Check, Heart, Plus } from 'lucide-react';
 import type { Product } from '@/types/shopify';
 import { useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
 import { useUIStore } from '@/store/useUIStore';
 import { Price } from '@/components/ui/Price';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import { cn } from '@/lib/utils';
 
 export interface ProductCardProps {
@@ -20,6 +22,9 @@ export interface ProductCardProps {
 export function ProductCard({ product, priority = false, className }: ProductCardProps) {
   const [mounted, setMounted] = useState(false);
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useUIStore((state) => state.openCart);
@@ -28,6 +33,11 @@ export function ProductCard({ product, priority = false, className }: ProductCar
 
   useEffect(() => {
     setMounted(true);
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
   }, []);
 
   const activeVariant = product.variants[selectedVariantIndex] ?? product.variants[0];
@@ -51,6 +61,14 @@ export function ProductCard({ product, priority = false, className }: ProductCar
       image: activeVariant.image ?? product.featuredImage,
       purchaseMode: 'one-time',
     });
+
+    setJustAdded(true);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setJustAdded(false);
+    }, 1500);
 
     openCart();
   };
@@ -81,14 +99,14 @@ export function ProductCard({ product, priority = false, className }: ProductCar
           />
         </Link>
 
-        {/* Subtle Hover-Only Wishlist Toggle (remains visible if saved) */}
+        {/* Subtle Hover-Only Wishlist Toggle */}
         <button
           type="button"
           onClick={() => toggleWishlist(product.handle)}
           aria-label={
             isSaved
-              ? `Remove ${product.title} from saved rituals`
-              : `Save ${product.title} to saved rituals`
+              ? `Remove ${product.title} from saved items`
+              : `Save ${product.title}`
           }
           aria-pressed={isSaved}
           className={cn(
@@ -135,34 +153,57 @@ export function ProductCard({ product, priority = false, className }: ProductCar
             <button
               type="button"
               onClick={handleAddToBag}
-              className="inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-none border border-burgundy bg-burgundy px-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-burgundy-dark hover:bg-burgundy-dark"
+              className="inline-flex min-h-[30px] min-w-[66px] shrink-0 items-center justify-center gap-1 rounded-none border border-burgundy bg-burgundy px-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-burgundy-dark hover:bg-burgundy-dark"
             >
-              <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
-              Add
+              <AnimatePresence mode="wait" initial={false}>
+                {justAdded ? (
+                  <motion.span
+                    key="added"
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
+                    className="inline-flex items-center gap-1"
+                  >
+                    Added
+                    <Check size={10} strokeWidth={1.5} aria-hidden="true" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="add"
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
+                    className="inline-flex items-center gap-1"
+                  >
+                    <Plus size={10} strokeWidth={1.25} aria-hidden="true" />
+                    Add
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         )}
       </div>
 
-      {/* Ultra-Clean Editorial Metadata Stack */}
-      <div className="mt-3.5 flex flex-1 flex-col">
-        {/* Top Meta Row: Mono Active Tag (left) + Price (right) */}
+      {/* Editorial Metadata Stack */}
+      <div className="mt-3 flex flex-1 flex-col sm:mt-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+          <span className="truncate font-mono text-[9px] uppercase tracking-[0.09em] text-stone sm:text-[10px] sm:tracking-[0.1em]">
             {product.metafields.clinicalBadge}
           </span>
           {activeVariant && (
             <Price
               amountUsd={activeVariant.price.amount}
               compareAtUsd={activeVariant.compareAtPrice?.amount}
-              className="shrink-0 font-sans text-[13px] font-medium text-espresso"
+              className="shrink-0 whitespace-nowrap font-sans text-[12px] font-medium text-espresso sm:text-[13px]"
               compareClassName="text-[11px]"
             />
           )}
         </div>
 
-        {/* Title */}
-        <h3 className="mt-1.5 line-clamp-2 font-serif text-[18px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso">
+        <h3 className="mt-1.5 line-clamp-2 font-serif text-[15px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso sm:text-[18px]">
           <Link
             href={`/product/${product.handle}`}
             className="transition-colors hover:text-burgundy"
@@ -171,21 +212,29 @@ export function ProductCard({ product, priority = false, className }: ProductCar
           </Link>
         </h3>
 
-        {/* 1-Line Clinical Descriptor */}
-        <p className="mt-1 line-clamp-1 font-sans text-[12px] text-stone">
+        <p className="mt-1 line-clamp-1 font-sans text-[11px] text-stone sm:text-[12px]">
           {product.subtitle}
         </p>
 
-        {/* Mobile Touch Quick-Add */}
+        {/* Mobile Quick-Add (h-9 balanced touch strip) */}
         {activeVariant && (
           <div className="mt-auto pt-3 lg:hidden">
             <button
               type="button"
               onClick={handleAddToBag}
-              className="flex h-10 w-full items-center justify-center gap-1.5 rounded-none border border-hairline bg-transparent px-3 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-espresso"
+              className="flex h-9 w-full items-center justify-center gap-1.5 rounded-none border border-hairline bg-transparent px-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-espresso"
             >
-              <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
-              <span>Add · {activeVariant.volumeShort}</span>
+              {justAdded ? (
+                <>
+                  Added
+                  <Check size={11} strokeWidth={1.5} aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
+                  <span>Add · {activeVariant.volumeShort}</span>
+                </>
+              )}
             </button>
           </div>
         )}

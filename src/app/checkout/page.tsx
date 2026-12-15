@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: 'Checkout',
     description:
-      'Complete your MAISON ALBA order with multi-currency pricing, privilege promo codes, and climate-controlled Express Air dispatch.',
+      'Complete your MAISON ALBA order with multi-currency pricing, promo codes, and Express Air shipping.',
     path: '/checkout',
   }),
   robots: {

@@ -46,19 +46,19 @@ export interface FooterColumn {
 export const ANNOUNCEMENT_SLIDES: AnnouncementSlide[] = [
   {
     id: 'shipping-threshold',
-    text: 'Complimentary Express Air Shipping & Discovery Kit on orders above',
+    text: 'Complimentary Express Shipping on Orders Over',
     includesShippingThreshold: true,
-    href: '/shop',
+    href: '/shipping-and-returns',
   },
   {
-    id: 'welcome-privilege',
-    text: 'First Order Privilege: Enter code WELCOME15 at checkout for 15% courtesy',
+    id: 'welcome-offer',
+    text: '15% Off Your First Order — Use Code WELCOME15',
     href: '/shop?sort=bestselling',
   },
   {
-    id: 'climate-dispatch',
-    text: 'Climate-controlled dispatch across Doha, the GCC, Canada, and the United States',
-    href: '/our-standard',
+    id: 'shipping-regions',
+    text: 'Ships Across North America, Qatar & the GCC',
+    href: '/shipping-and-returns',
   },
 ];
 
@@ -72,7 +72,7 @@ export const HEADER_NAV_LINKS: NavLinkItem[] = [
   },
   { label: 'Ritual Sets', href: '/collections/curated-sets-duos' },
   { label: 'Our Standard', href: '/our-standard' },
-  { label: 'Spa Partners', href: '/partners' },
+  { label: 'Partners', href: '/partners' },
 ];
 
 export const MEGA_MENU_CONFIG: MegaMenuConfig = {
@@ -130,34 +130,34 @@ export const MEGA_MENU_CONFIG: MegaMenuConfig = {
     { handle: 'firming-renewal', label: 'Firming & Renewal' },
   ],
   routines: [
-    { handle: 'am-defense', label: 'AM Defense', timing: 'Morning Protocol' },
-    { handle: 'pm-recovery', label: 'PM Recovery', timing: 'Evening Protocol' },
+    { handle: 'am-defense', label: 'AM Defense', timing: 'Morning Routine' },
+    { handle: 'pm-recovery', label: 'PM Recovery', timing: 'Evening Routine' },
   ],
   curated: [
     {
-      label: 'Shop All 20 Formulations',
+      label: 'Shop All 20 Formulas',
       href: '/shop',
-      description: 'Complete apothecary & clinical line',
+      description: 'Complete clinical skincare line',
     },
     {
       label: 'Bestsellers',
       href: '/shop?sort=bestselling',
-      description: 'Highest-rated dermatological icons',
+      description: 'Highest-rated daily essentials',
     },
     {
       label: 'The Clinical Discovery Edit',
       href: '/product/clinical-discovery-edit',
-      description: '4-piece 14-day travel introduction',
+      description: '4-piece 14-day travel kit',
     },
     {
       label: 'Ingredient Glossary',
-      href: '/our-standard#glossary',
-      description: 'Transparent concentrations & origins',
+      href: '/ingredients',
+      description: 'Active percentages & origins',
     },
     {
       label: 'Spa & Retail Partners',
       href: '/partners',
-      description: 'Back-bar & luxury retail programs',
+      description: 'Wholesale & hospitality programs',
     },
   ],
   featuredProductHandle: '20-vitamin-c-ferulic-radiance-concentrate',
@@ -165,45 +165,32 @@ export const MEGA_MENU_CONFIG: MegaMenuConfig = {
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    heading: 'Formulations',
+    heading: 'Shop',
     links: [
       { label: 'Shop All', href: '/shop' },
       { label: 'Cleansers & Essences', href: '/collections/cleansers-essences' },
-      { label: 'Clinical Serums & Actives', href: '/collections/clinical-serums-actives' },
+      { label: 'Clinical Serums', href: '/collections/clinical-serums-actives' },
       { label: 'Moisturizers & Balms', href: '/collections/moisturizers-barrier-balms' },
-      { label: 'Body & Hammam Rituals', href: '/collections/body-hammam-rituals' },
-      { label: 'Curated Sets & Duos', href: '/collections/curated-sets-duos' },
+      { label: 'Body & Hammam', href: '/collections/body-hammam-rituals' },
+      { label: 'Sets & Duos', href: '/collections/curated-sets-duos' },
     ],
   },
   {
-    heading: 'Skin Concerns',
-    links: [
-      { label: 'Barrier Repair', href: '/collections/barrier-repair' },
-      { label: 'Radiance & Uneven Tone', href: '/collections/radiance-uneven-tone' },
-      { label: 'Deep Hydration', href: '/collections/deep-hydration' },
-      { label: 'Firming & Renewal', href: '/collections/firming-renewal' },
-      { label: 'AM Defense Protocol', href: '/collections/am-defense' },
-      { label: 'PM Recovery Protocol', href: '/collections/pm-recovery' },
-    ],
-  },
-  {
-    heading: 'The Maison',
+    heading: 'About',
     links: [
       { label: 'Our Standard', href: '/our-standard' },
-      { label: 'Ingredient Glossary', href: '/our-standard#glossary' },
-      { label: 'Clinical Testing', href: '/our-standard#testing' },
+      { label: 'Ingredient Glossary', href: '/ingredients' },
       { label: 'Spa & Retail Partners', href: '/partners' },
-      { label: 'Discovery Edit', href: '/product/clinical-discovery-edit' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
     heading: 'Client Care',
     links: [
-      { label: 'Shipping & Cold-Chain', href: '/our-standard#shipping' },
-      { label: 'Auto-Replenish Program', href: '/shop?sort=bestselling' },
-      { label: 'Checkout', href: '/checkout' },
-      { label: 'Doha — Msheireb Atelier', href: '/partners' },
-      { label: 'Toronto — Yorkville Office', href: '/partners' },
+      { label: 'Shipping & Returns', href: '/shipping-and-returns' },
+      { label: 'FAQ', href: '/faq' },
+      { label: 'Privacy Policy', href: '/privacy' },
+      { label: 'Terms of Service', href: '/terms' },
     ],
   },
 ];

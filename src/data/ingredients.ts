@@ -74,7 +74,7 @@ export const INGREDIENT_GLOSSARY: GlossaryIngredient[] = [
     summary:
       'A dermatologist-favored brightening amino acid derivative that disrupts plasmin-mediated melanocyte activation to diminish stubborn dark spots, melasma appearance, and post-blemish marks.',
     clinicalNote:
-      'Non-photosensitizing and well-tolerated on reactive and melanin-rich skin tones across both morning and evening protocols.',
+      'Non-photosensitizing and well-tolerated on reactive and melanin-rich skin tones across both morning and evening routines.',
     concerns: ['radiance-uneven-tone', 'barrier-repair'],
     featuredProductHandles: ['tranexamic-niacinamide-tone-corrector'],
   },

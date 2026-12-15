@@ -4,13 +4,12 @@ import { BestsellersSection } from '@/components/home/BestsellersSection';
 import { SkinConcernGrid } from '@/components/home/SkinConcernGrid';
 import { PhilosophySplit } from '@/components/home/PhilosophySplit';
 import { CuratedSetsSection } from '@/components/home/CuratedSetsSection';
-import { PartnerBanner } from '@/components/home/PartnerBanner';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Clean Clinical Skincare & Botanical Rituals',
+  title: 'Clinical Skincare, Pared Back',
   description:
-    'Dermatological precision meets apothecary botanical rituals. Explore stabilized vitamin C, encapsulated retinaldehyde, physiological ceramides, and Maghrebi hammam care.',
+    'Proven active percentages paired with cold-pressed botanicals. Shop vitamin C, encapsulated retinaldehyde, ceramides, and body care.',
   path: '/',
 });
 
@@ -23,7 +22,6 @@ export default function HomePage() {
       <SkinConcernGrid />
       <PhilosophySplit />
       <CuratedSetsSection />
-      <PartnerBanner />
     </>
   );
 }

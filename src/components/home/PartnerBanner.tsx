@@ -36,7 +36,7 @@ export function PartnerBanner() {
             <p className="mt-4 font-sans text-[14px] leading-[1.7] text-stone">
               Designed for five-star hotel spas, modern hammams, dermatology clinics, and
               luxury department stores across Qatar, the GCC, and North America. Request our
-              back-bar treatment dossiers and private discovery coffret.
+              professional treatment guides and sample kit.
             </p>
             <div className="mt-7">
               <Button href="/partners" variant="primary">

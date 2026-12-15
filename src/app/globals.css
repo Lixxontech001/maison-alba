@@ -52,9 +52,14 @@
     overflow-x: clip;
   }
 
-  *:focus-visible {
-    outline: 1px solid var(--ink-primary);
-    outline-offset: 2px;
+  /* Clean focus governance: suppress outlines on mouse click, crisp burgundy ring on keyboard */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 1px solid #4A121C;
+    outline-offset: 4px;
   }
 }
 
@@ -67,10 +72,16 @@
     border-radius: 0px;
     padding: 0.5rem 0 0.625rem 0;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     color: var(--ink-primary);
     transition: border-color 0.25s ease;
+  }
+
+  @media (min-width: 640px) {
+    .input-luxury {
+      font-size: 14px;
+    }
   }
 
   .input-luxury::placeholder {
@@ -88,6 +99,39 @@
 
   .input-luxury-error:focus {
     border-bottom-color: var(--status-error);
+  }
+
+  .link-editorial {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-bottom: 2px;
+  }
+
+  .link-editorial::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-editorial:hover::after,
+  .link-editorial:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Check, Heart } from 'lucide-react';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import type { Product } from '@/types/shopify';
 import type { DeliveryCadenceWeeks, PurchaseMode } from '@/types/commerce';
 import { CATEGORY_LABELS } from '@/data/collections';
@@ -34,6 +36,9 @@ export function ProductDetailClient({
   const [purchaseMode, setPurchaseMode] = useState<PurchaseMode>('one-time');
   const [cadenceWeeks, setCadenceWeeks] = useState<DeliveryCadenceWeeks>(6);
   const [stickyVisible, setStickyVisible] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
+  const addedTimerRef = useRef<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const primaryCtaRef = useRef<HTMLDivElement>(null);
 
@@ -44,6 +49,11 @@ export function ProductDetailClient({
 
   useEffect(() => {
     setMounted(true);
+    return () => {
+      if (addedTimerRef.current !== null) {
+        window.clearTimeout(addedTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -102,6 +112,14 @@ export function ProductDetailClient({
       purchaseMode: product.metafields.autoReplenishEligible ? purchaseMode : 'one-time',
       deliveryCadenceWeeks: isSubscribeActive ? cadenceWeeks : undefined,
     });
+
+    setJustAdded(true);
+    if (addedTimerRef.current !== null) {
+      window.clearTimeout(addedTimerRef.current);
+    }
+    addedTimerRef.current = window.setTimeout(() => {
+      setJustAdded(false);
+    }, 1500);
 
     openCart();
   };
@@ -236,7 +254,31 @@ export function ProductDetailClient({
                 onClick={handleAddToBag}
                 className="flex-1"
               >
-                Add to Bag
+                <AnimatePresence mode="wait" initial={false}>
+                  {justAdded ? (
+                    <motion.span
+                      key="added"
+                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      Added
+                      <Check size={13} strokeWidth={1.5} aria-hidden="true" />
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="add"
+                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
+                    >
+                      Add to Bag
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </Button>
 
               <button

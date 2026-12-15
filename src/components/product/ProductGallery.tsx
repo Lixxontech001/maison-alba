@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -13,8 +13,11 @@ export interface ProductGalleryProps {
   productTitle: string;
 }
 
+const SWIPE_THRESHOLD_PX = 40;
+
 export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartXRef = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -34,6 +37,27 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
 
   const goNext = () => {
     setActiveIndex((current) => (current === total - 1 ? 0 : current + 1));
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartXRef.current;
+    const endX = event.changedTouches[0]?.clientX;
+    touchStartXRef.current = null;
+
+    if (startX === null || typeof endX !== 'number' || total <= 1) {
+      return;
+    }
+
+    const deltaX = endX - startX;
+    if (deltaX <= -SWIPE_THRESHOLD_PX) {
+      goNext();
+    } else if (deltaX >= SWIPE_THRESHOLD_PX) {
+      goPrev();
+    }
   };
 
   return (
@@ -76,8 +100,12 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
           </div>
         )}
 
-        {/* Pure Unobstructed 4:5 Main Stage */}
-        <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden rounded-none bg-sand">
+        {/* Pure Unobstructed Touch-Swipeable 4:5 Main Stage */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative aspect-[4/5] w-full flex-1 overflow-hidden rounded-none bg-sand select-none"
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${activeImage.url}-${activeIndex}`}
@@ -92,6 +120,7 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
                 alt={activeImage.altText}
                 fill
                 priority
+                draggable={false}
                 sizes="(min-width: 1024px) 48vw, 100vw"
                 className="object-cover"
               />

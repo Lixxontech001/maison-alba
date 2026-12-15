@@ -28,7 +28,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const SITE_TITLE = 'MAISON ALBA — Clean Clinical Skincare & Botanical Rituals';
 const SITE_DESCRIPTION =
-  'Dermatological precision meets apothecary botanical rituals. High-potency clean clinical formulations crafted for barrier integrity, luminosity, and dermal longevity.';
+  'Clinical skincare made with disclosed active percentages and cold-pressed botanicals. Formulated for calm, resilient skin barriers.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

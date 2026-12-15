@@ -161,8 +161,8 @@ export function CartDrawer() {
 
           {/* Promo Code Box */}
           <div className="mt-6 border-t border-hairline pt-5">
-            <p className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-              Privilege Code
+            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+              Promo Code
             </p>
 
             {safePromo ? (

@@ -804,7 +804,7 @@ export const CATALOG: Product[] = [
           verifiedBuyer: true,
           rating: 5,
           skinType: 'Mature',
-          title: 'Immediate staple in my morning protocol',
+          title: 'Immediate staple in my morning routine',
           body: 'By my second 50ml bottle my skin tone reads more unified even without concealer. Truly disciplined formulation.',
           date: '2026-11-16',
         },
@@ -2610,7 +2610,7 @@ export const CATALOG: Product[] = [
     categoryHandle: 'curated-sets-duos',
     subcategoryHandle: 'discovery-kits',
     description:
-      'An engineered 14-day introduction to MAISON ALBA’s core dermatological philosophy. Housed in recyclable linen-wrapped travel vessels, this edit unites four complementary icons: Micro-Enzyme Gel Cleanser (30ml), 20% L-Ascorbic + Ferulic Concentrate (10ml), Bio-Identical Ceramide Daily Emulsion (15ml), and Cellular Lipid Night Recovery Balm (15ml).',
+      'A 14-day introduction to MAISON ALBA’s core skincare formulas. Housed in recyclable linen-wrapped travel bottles, this set unites four complementary essentials: Micro-Enzyme Gel Cleanser (30ml), 20% L-Ascorbic + Ferulic Concentrate (10ml), Bio-Identical Ceramide Daily Emulsion (15ml), and Cellular Lipid Night Recovery Balm (15ml).',
     tags: ['set', 'discovery-kit', 'travel', 'gift', 'bestseller', 'vitamin-c', 'ceramides'],
     featuredImage: IMG.ritualSet,
     hoverImage: IMG.editorialPhilosophy,
@@ -2761,9 +2761,9 @@ export const CATALOG: Product[] = [
     description:
       'Our highest-conviction dermatological triad built around proven circadian synergy: antioxidant 20% L-Ascorbic + Ferulic Radiance Concentrate for daytime luminosity, 0.1% Encapsulated Retinaldehyde Night Serum for rapid nocturnal remodeling, and Bio-Identical Ceramide Daily Barrier Emulsion to lock cohesion across both morning and evening cycles.',
     tags: ['set', 'regimen', 'vitamin-c', 'retinal', 'ceramides', 'trio', 'am-pm', 'save'],
-    featuredImage: IMG.ritualSet,
-    hoverImage: IMG.serumDropper,
-    images: [IMG.ritualSet, IMG.serumDropper, IMG.creamJar],
+    featuredImage: IMG.serumDropper,
+    hoverImage: IMG.ritualSet,
+    images: [IMG.serumDropper, IMG.ritualSet, IMG.creamJar],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-019-std',
@@ -2848,12 +2848,12 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Complete Circadian Protocol',
+        stepOrder: 'Complete AM & PM Routine',
         instructions:
           'Morning: Press 20% Vitamin C onto clean dry skin, wait 60 seconds, seal with Ceramide Emulsion (follow with SPF 40). Evening: Apply a pea-sized dose of 0.1% Retinaldehyde, then buffer generously with Ceramide Emulsion.',
       },
       textureProfile: 'Seamless progression from featherlight morning serum to cushiony lipid emulsion.',
-      scentProfile: 'Fragrance-free across all three vessels.',
+      scentProfile: 'Fragrance-free across all three bottles.',
       pairedProductHandles: [
         'sheer-mineral-defense-fluid-spf40',
         'micro-enzyme-purifying-gel-cleanser',
@@ -2897,22 +2897,22 @@ export const CATALOG: Product[] = [
     },
   },
 
-  // 20. The Maison Hammam Sanctuary Coffret
+  // 20. The Maison Hammam Gift Set
   {
     id: 'gid://shopify/Product/ma-020',
     handle: 'maison-hammam-sanctuary-coffret',
-    title: 'The Maison Hammam Sanctuary Coffret',
+    title: 'The Maison Hammam Gift Set',
     subtitle: 'Black Soap + Rhassoul Clay + Argan Oil + Kessa Linen',
     vendor: 'MAISON ALBA',
     productType: 'Gift Coffret',
     categoryHandle: 'curated-sets-duos',
     subcategoryHandle: 'gift-editions',
     description:
-      'Presented inside our signature burgundy linen-wrapped collector box embossed in muted blind-foil typography, this sanctuary gift edition translates the restorative sequence of a private Moroccan bathhouse to the home ritual. Includes Atlas Cedar Black Soap Paste, Rhassoul & Damask Rose Clay Mask, Cold-Pressed Argan & Neroli Dry Body Oil, and a hand-loomed kessa linen mitt.',
+      'Presented inside our signature burgundy linen-wrapped collector box embossed in muted blind-foil typography, this gift set brings the restorative sequence of a private Moroccan bathhouse home. Includes Atlas Cedar Black Soap Paste, Rhassoul & Damask Rose Clay Mask, Cold-Pressed Argan & Neroli Dry Body Oil, and a hand-loomed kessa linen mitt.',
     tags: ['gift', 'coffret', 'hammam', 'luxury', 'argan', 'rhassoul', 'black-soap', 'body'],
-    featuredImage: IMG.ritualSet,
+    featuredImage: IMG.hammamJar,
     hoverImage: IMG.editorialPartners,
-    images: [IMG.ritualSet, IMG.editorialPartners, IMG.hammamJar],
+    images: [IMG.hammamJar, IMG.editorialPartners, IMG.ritualSet],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-020-col',
@@ -2999,7 +2999,7 @@ export const CATALOG: Product[] = [
         instructions:
           '1. Soften damp skin in warm steam with Black Soap Paste, wait five minutes, rinse, and polish with the woven Kessa Linen. 2. Apply Rhassoul & Damask Rose Clay for eight minutes and rinse. 3. Finish damp limbs with Argan & Neroli Dry Body Oil.',
       },
-      textureProfile: 'Complete sensorial progression: glossy olive paste, plush mineral clay, and golden dry oil.',
+      textureProfile: 'Complete three-step progression: glossy olive paste, plush mineral clay, and golden dry oil.',
       scentProfile: 'Layered apothecary trail of Atlas cedar, eucalyptus steam, Damask rose, and warm neroli.',
       pairedProductHandles: [
         'aha-squalane-resurfacing-body-serum',
@@ -3018,7 +3018,7 @@ export const CATALOG: Product[] = [
           rating: 5,
           skinType: 'All Skin Types',
           title: 'Unmatched gift presentation',
-          body: 'Gifted the Grand Salon Edition to my sister for her new home—the burgundy linen box feels museum-grade before you even open a single vessel.',
+          body: 'Gifted the Grand Salon Edition to my sister for her new home—the burgundy linen box feels museum-grade before you even open a single bottle.',
           date: '2026-10-05',
         },
         {
@@ -3038,7 +3038,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 18,
     seo: {
-      title: 'The Maison Hammam Sanctuary Coffret',
+      title: 'The Maison Hammam Gift Set',
       description:
         'Luxury burgundy linen hammam gift coffret containing Atlas Black Soap, Rhassoul Rose Clay, Argan Neroli Body Oil, and woven Kessa linen.',
     },

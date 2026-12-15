@@ -105,7 +105,7 @@ export function PartnerInquiryForm() {
           Thank you, {form.fullName}.
         </h3>
         <p className="mt-3 max-w-xl font-sans text-[14px] leading-[1.7] text-stone">
-          Our Hospitality &amp; Retail Partnerships Desk has registered your dossier for{' '}
+          Our Partnerships team has recorded your inquiry for{' '}
           <span className="font-medium text-espresso">{form.businessName}</span> (
           {form.region}). Reference:{' '}
           <span className="font-mono text-[13px] font-medium tabular-nums text-espresso">

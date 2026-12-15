@@ -116,7 +116,7 @@ export function OrderSummaryPanel({
               htmlFor="checkout-promo-input"
               className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone"
             >
-              Privilege Code
+              Promo Code
             </label>
             <div className="flex items-end gap-4">
               <input

@@ -4,14 +4,14 @@ export const PROMO_CODES: Record<PromoCodeDefinition['code'], PromoCodeDefinitio
   WELCOME15: {
     code: 'WELCOME15',
     discountPercent: 15,
-    label: 'Welcome 15% Privilege',
-    description: '15% courtesy applied to your merchandise subtotal.',
+    label: '15% Off First Order',
+    description: '15% off applied to your subtotal.',
   },
   LUXURY10: {
     code: 'LUXURY10',
     discountPercent: 10,
-    label: 'Maison 10% Courtesy',
-    description: '10% courtesy applied to your merchandise subtotal.',
+    label: '10% Off Offer',
+    description: '10% off applied to your subtotal.',
   },
 };
 

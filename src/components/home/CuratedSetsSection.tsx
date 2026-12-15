@@ -1,13 +1,18 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Check, Plus } from 'lucide-react';
 import { getProductsByHandles } from '@/data/catalog';
 import { useCartStore } from '@/store/useCartStore';
 import { useUIStore } from '@/store/useUIStore';
-import { Button } from '@/components/ui/Button';
+import { useCurrencyStore } from '@/store/useCurrencyStore';
+import { formatPrice } from '@/lib/currency';
 import { Price } from '@/components/ui/Price';
-import { Reveal } from '@/components/ui/Reveal';
+import { Button } from '@/components/ui/Button';
+import { EDITORIAL_EASE, StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
 import type { Product } from '@/types/shopify';
 
 const SET_HANDLES = [
@@ -16,46 +21,42 @@ const SET_HANDLES = [
   'maison-hammam-sanctuary-coffret',
 ] as const;
 
-const SET_MEDIA_AND_CONTENTS: Record<
-  string,
-  { primary: string; secondary: string; alt: string; contents: string[] }
-> = {
+const SET_SUMMARIES: Record<string, { label: string; includes: string }> = {
   'clinical-discovery-edit': {
-    primary: '/images/prod-ritual-set.jpg',
-    secondary: '/images/editorial-philosophy.jpg',
-    alt: 'Burgundy linen coffret presenting The Clinical Discovery Edit',
-    contents: [
-      'Micro-Enzyme Cleanser 30ml',
-      '20% L-Ascorbic + Ferulic 10ml',
-      'Ceramide Emulsion 15ml & Night Balm 15ml',
-    ],
+    label: '4-PIECE KIT',
+    includes: 'Cleanser, Vitamin C, Ceramide Emulsion & Night Balm',
   },
   'complete-cellular-renewal-regimen': {
-    primary: '/images/prod-serum-dropper.jpg',
-    secondary: '/images/prod-ritual-set.jpg',
-    alt: '20% Vitamin C amber dropper from The Complete Cellular Renewal Regimen',
-    contents: [
-      '20% L-Ascorbic + Ferulic 30ml',
-      '0.1% Encapsulated Retinal 30ml',
-      'Bio-Identical Ceramide Emulsion 50ml',
-    ],
+    label: '3-PIECE TRIO',
+    includes: '20% Vitamin C, 0.1% Retinal & Ceramide Emulsion',
   },
   'maison-hammam-sanctuary-coffret': {
-    primary: '/images/prod-hammam-jar.jpg',
-    secondary: '/images/editorial-partners.jpg',
-    alt: 'Stone-capped apothecary vessel from The Maison Hammam Sanctuary Coffret',
-    contents: [
-      'Atlas Cedar Black Soap 200ml',
-      'Rhassoul & Damask Rose Clay 150ml',
-      'Argan Neroli Oil 100ml & Kessa Linen',
-    ],
+    label: 'GIFT SET',
+    includes: 'Black Soap, Rhassoul Clay, Argan Oil & Kessa Linen',
   },
 };
 
 export function CuratedSetsSection() {
+  const [mounted, setMounted] = useState(false);
+  const [addedHandle, setAddedHandle] = useState<string | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useUIStore((state) => state.openCart);
+  const storeCurrency = useCurrencyStore((state) => state.currency);
   const sets = getProductsByHandles(SET_HANDLES);
+
+  useEffect(() => {
+    setMounted(true);
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const activeCurrency = mounted ? storeCurrency : 'USD';
 
   const handleAddSet = (product: Product) => {
     const defaultVariant = product.variants[0];
@@ -77,25 +78,30 @@ export function CuratedSetsSection() {
       purchaseMode: 'one-time',
     });
 
+    setAddedHandle(product.handle);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setAddedHandle(null);
+    }, 1500);
+
     openCart();
   };
 
   return (
-    <section
-      aria-labelledby="sets-heading"
-      className="bg-alabaster"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
-        <Reveal className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <section aria-labelledby="sets-heading" className="bg-alabaster">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy sm:text-[11px]">
-              Curated Sets &amp; Duos
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+              Sets &amp; Duos
             </p>
             <h2
               id="sets-heading"
-              className="mt-2.5 font-serif text-[30px] font-normal leading-[1.12] tracking-[-0.015em] text-espresso sm:text-[40px] lg:text-[44px]"
+              className="mt-2 font-serif text-[30px] font-normal leading-[1.1] tracking-[-0.02em] text-espresso sm:text-[42px]"
             >
-              Synergistic <em className="italic">Regimens</em>
+              Complete <em className="italic">Routines</em>
             </h2>
           </div>
 
@@ -106,55 +112,104 @@ export function CuratedSetsSection() {
           >
             View All Sets
           </Button>
-        </Reveal>
+        </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {sets.map((product, index) => {
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:mt-10 md:grid-cols-3 lg:gap-x-8">
+          {sets.map((product) => {
             const defaultVariant = product.variants[0];
             if (!defaultVariant) {
               return null;
             }
-            const meta = SET_MEDIA_AND_CONTENTS[product.handle];
+            const meta = SET_SUMMARIES[product.handle];
             const savingsUsd =
-              product.metafields.bundleSavingsUsd ??
-              (defaultVariant.compareAtPrice
+              defaultVariant.compareAtPrice &&
+              defaultVariant.compareAtPrice.amount > defaultVariant.price.amount
                 ? defaultVariant.compareAtPrice.amount - defaultVariant.price.amount
-                : 0);
+                : product.metafields.bundleSavingsUsd ?? 0;
+            const isAdded = addedHandle === product.handle;
 
             return (
-              <Reveal key={product.id} delay={index * 0.06} className="h-full">
-                <article className="group flex h-full flex-col border border-hairline bg-crisp">
-                  <Link
-                    href={`/product/${product.handle}`}
-                    className="relative block aspect-[4/5] w-full overflow-hidden bg-sand"
-                  >
-                    <Image
-                      src={meta?.primary ?? product.featuredImage.url}
-                      alt={meta?.alt ?? product.featuredImage.altText}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                    />
-                    <Image
-                      src={meta?.secondary ?? product.hoverImage.url}
-                      alt={product.hoverImage.altText}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 33vw"
-                      className="object-cover opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
-                    />
-                    {savingsUsd > 0 && (
-                      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 bg-burgundy px-2.5 py-1 font-mono text-[10px] font-normal uppercase leading-none tracking-[0.1em] text-alabaster">
-                        <span>Save</span>
-                        <Price amountUsd={savingsUsd} />
-                      </span>
-                    )}
-                  </Link>
+              <StaggerItem key={product.id} className="h-full">
+                <article className="group flex h-full flex-col">
+                  {/* Pure Unobstructed Studio Photo */}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
+                    <Link
+                      href={`/product/${product.handle}`}
+                      aria-label={`View ${product.title}`}
+                      className="relative block h-full w-full"
+                    >
+                      <Image
+                        src={product.featuredImage.url}
+                        alt={product.featuredImage.altText}
+                        fill
+                        sizes="(max-width: 767px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      />
+                      <Image
+                        src={product.hoverImage.url}
+                        alt={product.hoverImage.altText}
+                        fill
+                        sizes="(max-width: 767px) 100vw, 33vw"
+                        className="object-cover opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
+                      />
+                    </Link>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
-                      {defaultVariant.title}
-                    </p>
-                    <h3 className="mt-2 font-serif text-[22px] font-medium leading-[1.2] text-espresso">
+                    {/* Desktop Hover Single Add to Bag Action */}
+                    <div className="absolute inset-x-0 bottom-0 z-10 hidden translate-y-full border-t border-hairline bg-alabaster/95 p-3 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:translate-y-0 group-hover:translate-y-0 lg:block">
+                      <button
+                        type="button"
+                        onClick={() => handleAddSet(product)}
+                        className="flex h-10 w-full items-center justify-center gap-1.5 rounded-none bg-burgundy font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-alabaster transition-colors hover:bg-burgundy-dark"
+                      >
+                        <AnimatePresence mode="wait" initial={false}>
+                          {isAdded ? (
+                            <motion.span
+                              key="added"
+                              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                              className="inline-flex items-center gap-1.5"
+                            >
+                              Added
+                              <Check size={12} strokeWidth={1.5} aria-hidden="true" />
+                            </motion.span>
+                          ) : (
+                            <motion.span
+                              key="add"
+                              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                              className="inline-flex items-center gap-1.5"
+                            >
+                              <Plus size={12} strokeWidth={1.25} aria-hidden="true" />
+                              Add to Bag
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Open-Canvas Minimal Metadata */}
+                  <div className="mt-3.5 flex flex-1 flex-col">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                        {meta?.label ?? 'SET'}
+                        {savingsUsd > 0
+                          ? ` · SAVE ${formatPrice(savingsUsd, activeCurrency)}`
+                          : ''}
+                      </span>
+                      <Price
+                        amountUsd={defaultVariant.price.amount}
+                        compareAtUsd={defaultVariant.compareAtPrice?.amount}
+                        className="shrink-0 font-sans text-[13px] font-medium text-espresso"
+                        compareClassName="text-[11px]"
+                      />
+                    </div>
+
+                    <h3 className="mt-1.5 font-serif text-[19px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso">
                       <Link
                         href={`/product/${product.handle}`}
                         className="transition-colors hover:text-burgundy"
@@ -163,55 +218,36 @@ export function CuratedSetsSection() {
                       </Link>
                     </h3>
 
-                    {meta?.contents && (
-                      <div className="mt-4 border-t border-hairline pt-4">
-                        <p className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-sage">
-                          What&apos;s Inside
-                        </p>
-                        <ul className="space-y-1 font-sans text-[12px] leading-[1.5] text-stone">
-                          {meta.contents.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    <p className="mt-1 line-clamp-1 font-sans text-[12px] text-stone">
+                      {meta?.includes ?? product.subtitle}
+                    </p>
 
-                    <div className="mt-auto pt-6">
-                      <div className="mb-4 flex items-center justify-between border-t border-hairline pt-4">
-                        <span className="font-sans text-[10px] uppercase tracking-[0.15em] text-stone">
-                          Set Price
-                        </span>
-                        <Price
-                          amountUsd={defaultVariant.price.amount}
-                          compareAtUsd={defaultVariant.compareAtPrice?.amount}
-                          className="font-sans text-[15px] font-medium text-espresso"
-                          compareClassName="text-[12px]"
-                        />
-                      </div>
-
-                      <div className="flex flex-col gap-2.5">
-                        <Button
-                          variant="primary"
-                          fullWidth
-                          onClick={() => handleAddSet(product)}
-                        >
-                          Add Set to Bag
-                        </Button>
-                        <Button
-                          href={`/product/${product.handle}`}
-                          variant="editorial"
-                          className="mt-1 self-center"
-                        >
-                          Explore Regimen
-                        </Button>
-                      </div>
+                    {/* Mobile Hairline Add Button */}
+                    <div className="mt-auto pt-3 lg:hidden">
+                      <button
+                        type="button"
+                        onClick={() => handleAddSet(product)}
+                        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-none border border-hairline bg-transparent px-3 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-espresso"
+                      >
+                        {isAdded ? (
+                          <>
+                            Added
+                            <Check size={11} strokeWidth={1.5} aria-hidden="true" />
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
+                            Add to Bag
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
                 </article>
-              </Reveal>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

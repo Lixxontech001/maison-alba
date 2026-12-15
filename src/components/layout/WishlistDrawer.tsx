@@ -75,7 +75,7 @@ export function WishlistDrawer() {
             Archive Empty
           </p>
           <p className="mt-3 font-serif text-[26px] font-normal leading-snug text-espresso">
-            Save formulations to curate your daily protocol.
+            Save formulas to build your daily routine.
           </p>
           <p className="mt-3 font-sans text-[13px] leading-[1.65] text-stone">
             Tap the heart icon on any clinical serum, barrier balm, or hammam ritual to keep

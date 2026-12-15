@@ -144,23 +144,44 @@ export function MobileNavDrawer() {
           <Link
             href="/collections/curated-sets-duos"
             onClick={close}
-            className="flex min-h-[56px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
+            className="flex min-h-[52px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
           >
-            Curated Sets &amp; Duos
+            Sets &amp; Duos
           </Link>
           <Link
             href="/our-standard"
             onClick={close}
-            className="flex min-h-[56px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
+            className="flex min-h-[52px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
           >
             Our Standard
           </Link>
           <Link
+            href="/ingredients"
+            onClick={close}
+            className="flex min-h-[52px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
+          >
+            Ingredient Glossary
+          </Link>
+          <Link
             href="/partners"
             onClick={close}
-            className="flex min-h-[56px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
+            className="flex min-h-[52px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
           >
-            Spa Partners
+            Partners
+          </Link>
+          <Link
+            href="/faq"
+            onClick={close}
+            className="flex min-h-[52px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
+          >
+            FAQ &amp; Care
+          </Link>
+          <Link
+            href="/contact"
+            onClick={close}
+            className="flex min-h-[52px] items-center font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso transition-colors hover:text-burgundy"
+          >
+            Contact
           </Link>
         </div>
       </nav>

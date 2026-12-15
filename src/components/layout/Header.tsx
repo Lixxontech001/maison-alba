@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import { getCartItemCount, useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
@@ -95,7 +96,7 @@ export function Header() {
       onMouseLeave={scheduleMegaClose}
     >
       {/* Mobile Header (< lg) */}
-      <div className="mx-auto grid h-[60px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-8 lg:hidden">
+      <div className="mx-auto grid h-[56px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-8 lg:hidden">
         <div className="flex items-center justify-start">
           <button
             type="button"
@@ -131,12 +132,16 @@ export function Header() {
           >
             <ShoppingBag size={18} strokeWidth={1.25} aria-hidden="true" />
             {cartCount > 0 && (
-              <span
+              <motion.span
+                key={`m-${cartCount}`}
+                initial={{ scale: 0.85 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 aria-hidden="true"
                 className="absolute right-1.5 top-2 flex h-[15px] min-w-[15px] items-center justify-center rounded-[2px] bg-burgundy px-1 font-mono text-[9px] font-medium leading-none tabular-nums text-alabaster"
               >
                 {cartCount}
-              </span>
+              </motion.span>
             )}
           </button>
         </div>
@@ -255,12 +260,16 @@ export function Header() {
             >
               <ShoppingBag size={17} strokeWidth={1.25} aria-hidden="true" />
               {cartCount > 0 && (
-                <span
+                <motion.span
+                  key={`d-${cartCount}`}
+                  initial={{ scale: 0.85 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   aria-hidden="true"
                   className="absolute right-1 top-1.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-[2px] bg-burgundy px-0.5 font-mono text-[8px] font-medium leading-none tabular-nums text-alabaster"
                 >
                   {cartCount}
-                </span>
+                </motion.span>
               )}
             </button>
           </div>

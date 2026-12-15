@@ -13,18 +13,18 @@ export const metadata = buildMetadata({
 const PROGRAMS = [
   {
     num: '01',
-    title: 'Back-Bar Clinical Suites',
+    title: 'Professional Treatment Suites',
     copy: 'High-volume professional formats for facialists and dermatology clinics featuring stabilized L-ascorbic acid, enzymatic resurfacers, and barrier recovery masks.',
   },
   {
     num: '02',
-    title: 'Hammam Sanctuary Protocol',
-    copy: 'Signature Maghrebi bathhouse sequences pairing copper-kettle black soap, Atlas mountain rhassoul clay, cold-pressed argan oil, and hand-loomed kessa linen.',
+    title: 'Hammam Body Treatments',
+    copy: 'Signature Moroccan bathhouse sequences pairing copper-kettle black soap, Atlas mountain rhassoul clay, cold-pressed argan oil, and hand-loomed kessa linen.',
   },
   {
     num: '03',
     title: 'Flagship Retail Merchandising',
-    copy: 'Travertine plinth display systems, staff clinical education led by our Doha & Toronto desks, and bespoke burgundy linen coffret gifting.',
+    copy: 'Travertine display systems, staff clinical training led by our Doha & Toronto offices, and gift box assortments.',
   },
 ] as const;
 
@@ -53,7 +53,7 @@ export default function PartnersPage() {
         <div className="relative min-h-[420px] w-full overflow-hidden bg-alabaster lg:min-h-[620px]">
           <Image
             src="/images/editorial-partners.jpg"
-            alt="Architectural travertine hotel spa sanctuary featuring MAISON ALBA apothecary vessels"
+            alt="Architectural travertine hotel spa displaying MAISON ALBA skincare bottles"
             fill
             priority
             sizes="(max-width: 1023px) 100vw, 50vw"
@@ -90,12 +90,12 @@ export default function PartnersPage() {
                 Private Intake
               </p>
               <h2 className="mt-2.5 font-serif text-[30px] font-normal leading-[1.12] tracking-[-0.02em] text-espresso sm:text-[38px]">
-                Request Trade Dossier
+                Wholesale &amp; Spa Inquiries
               </h2>
               <p className="mt-4 font-sans text-[13px] leading-[1.7] text-stone">
-                Complete the intake ledger and our regional partnerships desk will respond
-                within two business days with program terms, protocol training calendars,
-                and sample coffret logistics.
+                Complete the form below and our regional partnerships team will respond
+                within two business days with wholesale terms, staff training schedules,
+                and sample kit shipping details.
               </p>
               <div className="mt-8 space-y-2.5 border-t border-hairline pt-6 font-sans text-[12px] text-stone">
                 <p>

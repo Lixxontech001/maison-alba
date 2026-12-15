@@ -46,12 +46,12 @@ export function AnnouncementBar() {
 
   const renderMobileText = () => {
     if (currentSlide.id === 'shipping-threshold') {
-      return `Free Express Air over ${thresholdLabel}`;
+      return `Free Express Shipping Over ${thresholdLabel}`;
     }
-    if (currentSlide.id === 'welcome-privilege') {
-      return 'Code WELCOME15 — 15% First Order';
+    if (currentSlide.id === 'welcome-offer') {
+      return '15% Off First Order — WELCOME15';
     }
-    return 'Dispatch: Doha, GCC, Canada & US';
+    return 'Ships to North America, Qatar & GCC';
   };
 
   return (
@@ -62,7 +62,7 @@ export function AnnouncementBar() {
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
       role="region"
-      aria-label="Maison announcements"
+      aria-label="Store announcements"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

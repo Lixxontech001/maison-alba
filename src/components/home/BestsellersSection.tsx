@@ -1,7 +1,7 @@
 import { getBestsellers } from '@/data/catalog';
 import { ProductCard } from '@/components/shop/ProductCard';
 import { Button } from '@/components/ui/Button';
-import { Reveal } from '@/components/ui/Reveal';
+import { StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 export function BestsellersSection() {
   const bestsellers = getBestsellers(4);
@@ -9,33 +9,33 @@ export function BestsellersSection() {
   return (
     <section
       aria-labelledby="bestsellers-heading"
-      className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-22 lg:px-12 lg:py-28"
+      className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      <Reveal className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-stone">
-            Index 01–04 · Most Requested
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+            01–04 · Bestsellers
           </p>
           <h2
             id="bestsellers-heading"
-            className="mt-2 font-serif text-[32px] font-normal leading-[1.1] tracking-[-0.02em] text-espresso sm:text-[42px]"
+            className="mt-2 font-serif text-[30px] font-normal leading-[1.1] tracking-[-0.02em] text-espresso sm:text-[42px]"
           >
-            Signature <em className="italic">Formulations</em>
+            Most Requested <em className="italic">Formulas</em>
           </h2>
         </div>
 
         <Button href="/shop" variant="editorial" className="self-start sm:self-auto">
-          View All 20 Formulations
+          Shop All 20
         </Button>
-      </Reveal>
-
-      <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:mt-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
-        {bestsellers.map((product, index) => (
-          <Reveal key={product.id} delay={index * 0.05} className="h-full">
-            <ProductCard product={product} />
-          </Reveal>
-        ))}
       </div>
+
+      <StaggerGrid className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:mt-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+        {bestsellers.map((product) => (
+          <StaggerItem key={product.id} className="h-full">
+            <ProductCard product={product} />
+          </StaggerItem>
+        ))}
+      </StaggerGrid>
     </section>
   );
 }

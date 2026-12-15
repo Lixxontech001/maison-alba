@@ -109,7 +109,7 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
     title: 'Moisturizers & Barrier Balms',
     eyebrow: 'Step 03 — Seal & Defend',
     description:
-      'Biomimetic ceramide emulsions, sheer non-nano mineral UV shields, nocturnal lipid balms, and targeted eye concentrates calibrated for arid climates and sensitized barriers alike.',
+      'Biomimetic ceramide emulsions, sheer non-nano mineral UV shields, night recovery balms, and targeted eye concentrates formulated for arid climates and sensitive barriers.',
     type: 'category',
     image: {
       url: '/images/prod-cream-jar.jpg',
@@ -132,7 +132,7 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
     id: 'gid://shopify/Collection/cat-body-hammam-rituals',
     handle: 'body-hammam-rituals',
     title: 'Body & Hammam Rituals',
-    eyebrow: 'Atelier Corps — Sensorial Restoration',
+    eyebrow: 'Body & Bath — Mineral Restoration',
     description:
       'Modernized Maghrebi hammam apothecary meets clinical body resurfacing. Cold-pressed Atlas argan, mineral-rich rhassoul clays, olive black soap, and acid-buffered body serums.',
     type: 'category',
@@ -268,7 +268,7 @@ export const ROUTINE_COLLECTIONS: Collection[] = [
     id: 'gid://shopify/Collection/routine-am-defense',
     handle: 'am-defense',
     title: 'AM Defense',
-    eyebrow: 'Morning Protocol — Antioxidant & UV Shield',
+    eyebrow: 'Morning Routine — Antioxidant & UV Shield',
     description:
       'Formulations designed to neutralize daytime oxidative stress, brighten surface tone, fortify lipid balance beneath makeup, and protect against broad-spectrum solar exposure.',
     type: 'routine',
@@ -288,9 +288,9 @@ export const ROUTINE_COLLECTIONS: Collection[] = [
     id: 'gid://shopify/Collection/routine-pm-recovery',
     handle: 'pm-recovery',
     title: 'PM Recovery',
-    eyebrow: 'Evening Protocol — Cellular Repair & Ritual',
+    eyebrow: 'Evening Routine — Overnight Repair',
     description:
-      'Nocturnal treatments calibrated for circadian skin repair, combining melting cleansers, encapsulated retinaldehyde, gentle resurfacing acids, lipid balms, and restorative hammam rituals.',
+      'Overnight treatments formulated for evening skin repair, combining melting cleansers, encapsulated retinaldehyde, gentle resurfacing acids, lipid balms, and hammam body care.',
     type: 'routine',
     image: {
       url: '/images/editorial-philosophy.jpg',
