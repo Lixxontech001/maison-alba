@@ -7,7 +7,7 @@ export const metadata = buildMetadata({
   description:
     'Partner with MAISON ALBA for five-star hotel spas, modern hammams, dermatology clinics, and luxury department stores across Qatar, the GCC, Canada, and the US.',
   path: '/partners',
-  image: '/images/editorial-partners.jpg',
+  image: '/images/pexels/pexels-15528970.jpg',
 });
 
 const PROGRAMS = [
@@ -52,7 +52,7 @@ export default function PartnersPage() {
 
         <div className="relative min-h-[420px] w-full overflow-hidden bg-alabaster lg:min-h-[620px]">
           <Image
-            src="/images/editorial-partners.jpg"
+            src="/images/pexels/pexels-15528970.jpg"
             alt="Architectural travertine hotel spa displaying MAISON ALBA skincare bottles"
             fill
             priority

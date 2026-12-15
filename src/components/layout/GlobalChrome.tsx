@@ -10,6 +10,10 @@ import { Footer } from './Footer';
 import { PredictiveSearchDrawer } from '@/components/search/PredictiveSearchDrawer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { PageTransition } from '@/components/ui/PageTransition';
+import { NewsletterPopup } from '@/components/overlays/NewsletterPopup';
+import { PromoOfferPopup } from '@/components/overlays/PromoOfferPopup';
+import { CookieConsentBanner } from '@/components/overlays/CookieConsentBanner';
+import { BackToTopButton } from '@/components/overlays/BackToTopButton';
 
 export interface GlobalChromeProps {
   children: ReactNode;
@@ -27,6 +31,11 @@ export function GlobalChrome({ children }: GlobalChromeProps) {
       <PredictiveSearchDrawer />
       <WishlistDrawer />
       <CartDrawer />
+
+      <NewsletterPopup />
+      <PromoOfferPopup />
+      <CookieConsentBanner />
+      <BackToTopButton />
     </MotionConfig>
   );
 }

@@ -209,6 +209,7 @@ export function PartnerInquiryForm() {
           type="email"
           value={form.email}
           onChange={(e) => updateField('email', e.target.value)}
+          showValid={EMAIL_PATTERN.test(form.email.trim())}
           error={errors.email}
           wrapperClassName="col-span-2 sm:col-span-1"
         />

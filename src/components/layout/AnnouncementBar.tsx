@@ -49,9 +49,9 @@ export function AnnouncementBar() {
       return `Free Express Shipping Over ${thresholdLabel}`;
     }
     if (currentSlide.id === 'welcome-offer') {
-      return '15% Off First Order — WELCOME15';
+      return '15% Off + Free Mini — WELCOME15';
     }
-    return 'Ships to North America, Qatar & GCC';
+    return 'Fast Delivery: Doha, GCC & North America';
   };
 
   return (

@@ -5,12 +5,13 @@ import { SkinConcernGrid } from '@/components/home/SkinConcernGrid';
 import { PhilosophySplit } from '@/components/home/PhilosophySplit';
 import { CuratedSetsSection } from '@/components/home/CuratedSetsSection';
 import { MaisonExperienceSection } from '@/components/home/MaisonExperienceSection';
+import { ClientPromisesStrip } from '@/components/home/ClientPromisesStrip';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Clinical Skincare, Elevated',
+  title: 'Skincare That Feels Like Luxury',
   description:
-    'Proven active percentages paired with cold-pressed botanicals. Shop vitamin C, encapsulated retinaldehyde, ceramides, and modern hammam rituals.',
+    'Proven skincare blended with Moroccan botanicals. Shop Vitamin C serums, gentle overnight retinal, ceramide creams, and home hammam gifts.',
   path: '/',
 });
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <PhilosophySplit />
       <CuratedSetsSection />
       <MaisonExperienceSection />
+      <ClientPromisesStrip />
     </>
   );
 }

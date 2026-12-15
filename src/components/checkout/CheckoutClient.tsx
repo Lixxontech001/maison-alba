@@ -300,6 +300,7 @@ export function CheckoutClient() {
                   onChange={(e) => updateAddressField('email', e.target.value)}
                   hint="you@domain.com"
                   autoComplete="email"
+                  showValid={EMAIL_PATTERN.test(address.email.trim())}
                   error={errors.email}
                   wrapperClassName="col-span-2"
                 />
@@ -311,6 +312,7 @@ export function CheckoutClient() {
                   value={address.firstName}
                   onChange={(e) => updateAddressField('firstName', e.target.value)}
                   autoComplete="given-name"
+                  showValid={address.firstName.trim().length > 1}
                   error={errors.firstName}
                 />
 
@@ -321,6 +323,7 @@ export function CheckoutClient() {
                   value={address.lastName}
                   onChange={(e) => updateAddressField('lastName', e.target.value)}
                   autoComplete="family-name"
+                  showValid={address.lastName.trim().length > 1}
                   error={errors.lastName}
                 />
 

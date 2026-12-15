@@ -3,7 +3,6 @@ import type { CategoryHandle, RoutineStep, SkinConcernHandle, SubcategoryHandle 
 export interface AnnouncementSlide {
   id: string;
   text: string;
-  /** When true, the component renders the live converted $120 USD threshold. */
   includesShippingThreshold?: boolean;
   href?: string;
 }
@@ -46,18 +45,18 @@ export interface FooterColumn {
 export const ANNOUNCEMENT_SLIDES: AnnouncementSlide[] = [
   {
     id: 'shipping-threshold',
-    text: 'Complimentary Express Shipping on Orders Over',
+    text: 'Free Express Shipping on Orders Over',
     includesShippingThreshold: true,
     href: '/shipping-and-returns',
   },
   {
     id: 'welcome-offer',
-    text: '15% Off Your First Order — Use Code WELCOME15',
+    text: '15% Off + Free Mini Serum — Use Code WELCOME15',
     href: '/shop?sort=bestselling',
   },
   {
     id: 'shipping-regions',
-    text: 'Ships Across North America, Qatar & the GCC',
+    text: 'Express Delivery Across Doha, GCC & North America',
     href: '/shipping-and-returns',
   },
 ];
@@ -65,13 +64,13 @@ export const ANNOUNCEMENT_SLIDES: AnnouncementSlide[] = [
 export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: 'Shop', href: '/shop', hasMegaMenu: true, megaMenuFocus: 'shop' },
   {
-    label: 'By Concern',
+    label: 'Shop by Goal',
     href: '/collections/barrier-repair',
     hasMegaMenu: true,
     megaMenuFocus: 'concerns',
   },
-  { label: 'Ritual Sets', href: '/collections/curated-sets-duos' },
-  { label: 'Our Standard', href: '/our-standard' },
+  { label: 'Gift Sets', href: '/collections/curated-sets-duos' },
+  { label: 'Our Story', href: '/our-standard' },
   { label: 'Partners', href: '/partners' },
 ];
 
@@ -79,85 +78,85 @@ export const MEGA_MENU_CONFIG: MegaMenuConfig = {
   categories: [
     {
       handle: 'cleansers-essences',
-      label: 'Cleansers & Essences',
+      label: 'Cleansers & Toners',
       subcategories: [
-        { handle: 'gel-cleansers', label: 'Gel Cleansers' },
+        { handle: 'gel-cleansers', label: 'Gel & Cream Cleansers' },
         { handle: 'exfoliating-toners', label: 'Exfoliating Toners' },
-        { handle: 'micellar-oils', label: 'Micellar Oils' },
+        { handle: 'micellar-oils', label: 'Cleansing Oils' },
       ],
     },
     {
       handle: 'clinical-serums-actives',
-      label: 'Clinical Serums & Actives',
+      label: 'Face Serums',
       subcategories: [
         { handle: 'vitamin-c-brightening', label: 'Vitamin C & Brightening' },
-        { handle: 'retinoids-renewal', label: 'Retinoids & Renewal' },
-        { handle: 'peptides-barrier', label: 'Peptides & Barrier' },
+        { handle: 'retinoids-renewal', label: 'Overnight Retinal' },
+        { handle: 'peptides-barrier', label: 'Peptides & Hydration' },
       ],
     },
     {
       handle: 'moisturizers-barrier-balms',
-      label: 'Moisturizers & Barrier Balms',
+      label: 'Moisturizers & Eye Care',
       subcategories: [
-        { handle: 'daily-emulsions', label: 'Daily Emulsions' },
-        { handle: 'night-recovery-creams', label: 'Night Recovery Creams' },
-        { handle: 'eye-lip-care', label: 'Eye & Lip Care' },
+        { handle: 'daily-emulsions', label: 'Daily Moisturizers & SPF' },
+        { handle: 'night-recovery-creams', label: 'Night Creams' },
+        { handle: 'eye-lip-care', label: 'Eye Care' },
       ],
     },
     {
       handle: 'body-hammam-rituals',
-      label: 'Body & Hammam Rituals',
+      label: 'Body & Hammam',
       subcategories: [
-        { handle: 'botanical-exfoliants', label: 'Botanical Exfoliants' },
-        { handle: 'nourishing-body-oils', label: 'Nourishing Body Oils' },
-        { handle: 'mineral-clays', label: 'Mineral Clays' },
+        { handle: 'botanical-exfoliants', label: 'Body Scrubs' },
+        { handle: 'nourishing-body-oils', label: 'Body Oils & Serums' },
+        { handle: 'mineral-clays', label: 'Clay Masks' },
       ],
     },
     {
       handle: 'curated-sets-duos',
-      label: 'Curated Sets & Duos',
+      label: 'Gift Sets & Kits',
       subcategories: [
         { handle: 'discovery-kits', label: 'Discovery Kits' },
-        { handle: 'am-pm-regimens', label: 'AM / PM Regimens' },
+        { handle: 'am-pm-regimens', label: 'Day & Night Sets' },
         { handle: 'gift-editions', label: 'Gift Editions' },
       ],
     },
   ],
   concerns: [
-    { handle: 'barrier-repair', label: 'Barrier Repair' },
-    { handle: 'radiance-uneven-tone', label: 'Radiance & Uneven Tone' },
-    { handle: 'deep-hydration', label: 'Deep Hydration' },
-    { handle: 'firming-renewal', label: 'Firming & Renewal' },
+    { handle: 'barrier-repair', label: 'Calm & Repair' },
+    { handle: 'radiance-uneven-tone', label: 'Glow & Even Tone' },
+    { handle: 'deep-hydration', label: 'Deep Moisture' },
+    { handle: 'firming-renewal', label: 'Smooth & Firm' },
   ],
   routines: [
-    { handle: 'am-defense', label: 'AM Defense', timing: 'Morning Routine' },
-    { handle: 'pm-recovery', label: 'PM Recovery', timing: 'Evening Routine' },
+    { handle: 'am-defense', label: 'Morning Routine', timing: 'Brighten & Protect' },
+    { handle: 'pm-recovery', label: 'Night Routine', timing: 'Rest & Renew' },
   ],
   curated: [
     {
-      label: 'Shop All 20 Formulas',
+      label: 'Shop All 20 Products',
       href: '/shop',
-      description: 'Complete clinical skincare line',
+      description: 'Browse the full collection',
     },
     {
       label: 'Bestsellers',
       href: '/shop?sort=bestselling',
-      description: 'Highest-rated daily essentials',
+      description: 'Our most-loved daily picks',
     },
     {
-      label: 'The Clinical Discovery Edit',
+      label: 'The Starter Discovery Kit',
       href: '/product/clinical-discovery-edit',
-      description: '4-piece 14-day travel kit',
+      description: '4-piece travel starter set',
     },
     {
-      label: 'Ingredient Glossary',
+      label: 'Ingredient Guide',
       href: '/ingredients',
-      description: 'Active percentages & origins',
+      description: 'Plain-English ingredient lookup',
     },
     {
       label: 'Spa & Retail Partners',
       href: '/partners',
-      description: 'Wholesale & hospitality programs',
+      description: 'Hotels, hammams & boutiques',
     },
   ],
   featuredProductHandle: '20-vitamin-c-ferulic-radiance-concentrate',
@@ -168,18 +167,18 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     heading: 'Shop',
     links: [
       { label: 'Shop All', href: '/shop' },
-      { label: 'Cleansers & Essences', href: '/collections/cleansers-essences' },
-      { label: 'Clinical Serums', href: '/collections/clinical-serums-actives' },
-      { label: 'Moisturizers & Balms', href: '/collections/moisturizers-barrier-balms' },
+      { label: 'Cleansers & Toners', href: '/collections/cleansers-essences' },
+      { label: 'Face Serums', href: '/collections/clinical-serums-actives' },
+      { label: 'Moisturizers & Eye Care', href: '/collections/moisturizers-barrier-balms' },
       { label: 'Body & Hammam', href: '/collections/body-hammam-rituals' },
-      { label: 'Sets & Duos', href: '/collections/curated-sets-duos' },
+      { label: 'Gift Sets & Kits', href: '/collections/curated-sets-duos' },
     ],
   },
   {
     heading: 'About',
     links: [
-      { label: 'Our Standard', href: '/our-standard' },
-      { label: 'Ingredient Glossary', href: '/ingredients' },
+      { label: 'Our Story & Standards', href: '/our-standard' },
+      { label: 'Ingredient Guide', href: '/ingredients' },
       { label: 'Spa & Retail Partners', href: '/partners' },
       { label: 'Contact', href: '/contact' },
     ],

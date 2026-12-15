@@ -21,17 +21,23 @@ export function SkinConcernGrid() {
         <div className="flex flex-col gap-3 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-              Targeted Care
+              Shop by Goal
             </p>
             <h2
               id="concerns-heading"
               className="mt-2 font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
             >
-              <MaskReveal lines={['Shop by Skin Concern']} />
+              <MaskReveal
+                lines={[
+                  <>
+                    What Does Your Skin <em className="italic">Need?</em>
+                  </>,
+                ]}
+              />
             </h2>
           </div>
           <p className="max-w-sm font-sans text-[13px] leading-[1.6] text-stone">
-            Formulas matched to arid heat, high UV exposure, and dry winter climates.
+            Pick your main focus and we&apos;ll show you the gentle, proven picks made for it.
           </p>
         </div>
 

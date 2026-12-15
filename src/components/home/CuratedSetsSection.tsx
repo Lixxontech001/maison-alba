@@ -29,15 +29,15 @@ const SET_HANDLES = [
 const SET_SUMMARIES: Record<string, { label: string; includes: string }> = {
   'clinical-discovery-edit': {
     label: '4-PIECE KIT',
-    includes: 'Cleanser, Vitamin C, Ceramide Emulsion & Night Balm',
+    includes: 'Cleanser, Vitamin C, Everyday Moisturizer & Night Cream',
   },
   'complete-cellular-renewal-regimen': {
-    label: '3-PIECE TRIO',
-    includes: '20% Vitamin C, 0.1% Retinal & Ceramide Emulsion',
+    label: '3-PIECE SET',
+    includes: 'Vitamin C Serum, Overnight Retinal & Everyday Moisturizer',
   },
   'maison-hammam-sanctuary-coffret': {
-    label: 'GIFT SET',
-    includes: 'Black Soap, Rhassoul Clay, Argan Oil & Kessa Linen',
+    label: 'GIFT BOX',
+    includes: 'Black Soap Scrub, Rose Clay Mask, Argan Oil & Linen Cloth',
   },
 };
 
@@ -100,7 +100,7 @@ export function CuratedSetsSection() {
         <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-              Sets &amp; Duos
+              Gift Sets &amp; Kits
             </p>
             <h2
               id="sets-heading"

@@ -9,12 +9,12 @@ import {
   type ReactNode,
 } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 import { cn } from '@/lib/utils';
 
 function FieldError({ error, id }: { error?: string; id: string }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
 
   return (
     <AnimatePresence initial={false}>
@@ -26,11 +26,52 @@ function FieldError({ error, id }: { error?: string; id: string }) {
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: EDITORIAL_EASE }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EDITORIAL_EASE }}
           className="mt-1.5 font-sans text-[11px] text-error"
         >
           {error}
         </motion.p>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function FocusSheen({ focused }: { focused: boolean }) {
+  const prefersReducedMotion = useReducedMotion() === true;
+
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] overflow-hidden">
+      <motion.span
+        initial={false}
+        animate={
+          focused
+            ? { x: ['-100%', '100%'], opacity: [0, 1, 0] }
+            : { x: '-100%', opacity: 0 }
+        }
+        transition={{ duration: prefersReducedMotion ? 0 : 0.85, ease: EDITORIAL_EASE }}
+        className="block h-full w-full bg-gradient-to-r from-transparent via-champagne-light to-transparent"
+      />
+    </span>
+  );
+}
+
+function ValidBadge({ visible }: { visible: boolean }) {
+  const prefersReducedMotion = useReducedMotion() === true;
+
+  return (
+    <AnimatePresence initial={false}>
+      {visible && (
+        <motion.span
+          key="valid-check"
+          aria-hidden="true"
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.65 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EDITORIAL_EASE }}
+          className="pointer-events-none absolute right-3.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center border border-sage/35 bg-sage/10 text-sage"
+        >
+          <Check size={11} strokeWidth={1.75} />
+        </motion.span>
       )}
     </AnimatePresence>
   );
@@ -42,6 +83,7 @@ export interface LuxuryInputProps
   label: string;
   error?: string;
   hint?: string;
+  showValid?: boolean;
   wrapperClassName?: string;
 }
 
@@ -50,6 +92,7 @@ export function LuxuryInput({
   label,
   error,
   hint,
+  showValid = false,
   value,
   defaultValue,
   onFocus,
@@ -59,6 +102,7 @@ export function LuxuryInput({
   ...props
 }: LuxuryInputProps) {
   const [focused, setFocused] = useState(false);
+  const prefersReducedMotion = useReducedMotion() === true;
 
   const hasValue =
     value !== undefined
@@ -67,6 +111,7 @@ export function LuxuryInput({
         ? String(defaultValue).length > 0
         : false;
   const isFloated = focused || hasValue;
+  const isValidShown = showValid && hasValue && !error;
 
   const handleFocus = (event: FocusEvent<HTMLInputElement>) => {
     setFocused(true);
@@ -82,14 +127,16 @@ export function LuxuryInput({
     <div className={wrapperClassName}>
       <div
         className={cn(
-          'relative h-[56px] rounded-none border transition-colors duration-200',
+          'relative h-[58px] overflow-hidden rounded-none border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
           error
             ? 'border-error bg-crisp'
             : focused
-              ? 'border-burgundy bg-crisp'
-              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne/70',
+              ? 'border-burgundy bg-crisp shadow-[0_10px_28px_-18px_rgba(62,14,24,0.35)]'
+              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne',
         )}
       >
+        <FocusSheen focused={focused} />
+
         <input
           id={id}
           value={value}
@@ -100,31 +147,48 @@ export function LuxuryInput({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            'h-full w-full rounded-none bg-transparent px-4 pt-5 pb-1.5 font-sans text-[16px] leading-snug text-espresso placeholder:text-stone/45 focus:outline-none sm:text-[14px]',
+            'h-full w-full rounded-none bg-transparent pl-4 pt-5 pb-1.5 font-sans text-[16px] leading-snug text-espresso placeholder:text-stone/45 focus:outline-none sm:text-[14px]',
+            isValidShown ? 'pr-11' : 'pr-4',
             className,
           )}
           {...props}
         />
 
-        <label
+        <motion.label
           htmlFor={id}
-          className={cn(
-            'pointer-events-none absolute left-4 origin-left truncate pr-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          initial={false}
+          animate={
             isFloated
-              ? 'top-2 font-mono text-[9.5px] uppercase tracking-[0.14em]'
-              : 'top-1/2 -translate-y-1/2 font-sans text-[14px] tracking-normal text-stone',
-            isFloated && (error ? 'text-error' : focused ? 'text-burgundy' : 'text-stone'),
+              ? { y: -12, scale: 0.72 }
+              : { y: 0, scale: 1 }
+          }
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EDITORIAL_EASE }}
+          className={cn(
+            'pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 origin-left truncate pr-4 font-sans text-[14px] tracking-[0.01em] transition-colors duration-200',
+            isFloated && 'font-mono uppercase tracking-[0.16em]',
+            isFloated
+              ? error
+                ? 'text-error'
+                : focused
+                  ? 'text-burgundy'
+                  : 'text-stone'
+              : 'text-stone',
           )}
         >
           {label}
-        </label>
+        </motion.label>
 
-        {/* Champagne Gold / Burgundy bottom focus sweep */}
-        <span
+        <ValidBadge visible={isValidShown} />
+
+        {/* Champagne Gold / Error animated bottom rule */}
+        <motion.span
           aria-hidden="true"
+          initial={false}
+          animate={{ scaleX: error || focused ? 1 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EDITORIAL_EASE }}
           className={cn(
-            'pointer-events-none absolute inset-x-0 -bottom-[1px] h-[1.5px] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            error ? 'scale-x-100 bg-error' : focused ? 'scale-x-100 bg-champagne' : 'scale-x-0 bg-champagne',
+            'pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left',
+            error ? 'bg-error' : 'bg-gradient-to-r from-burgundy via-champagne to-champagne-light',
           )}
         />
       </div>
@@ -155,6 +219,7 @@ export function LuxurySelect({
   ...props
 }: LuxurySelectProps) {
   const [focused, setFocused] = useState(false);
+  const prefersReducedMotion = useReducedMotion() === true;
 
   const handleFocus = (event: FocusEvent<HTMLSelectElement>) => {
     setFocused(true);
@@ -170,18 +235,20 @@ export function LuxurySelect({
     <div className={wrapperClassName}>
       <div
         className={cn(
-          'relative h-[56px] rounded-none border transition-colors duration-200',
+          'relative h-[58px] overflow-hidden rounded-none border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
           error
             ? 'border-error bg-crisp'
             : focused
-              ? 'border-burgundy bg-crisp'
-              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne/70',
+              ? 'border-burgundy bg-crisp shadow-[0_10px_28px_-18px_rgba(62,14,24,0.35)]'
+              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne',
         )}
       >
+        <FocusSheen focused={focused} />
+
         <label
           htmlFor={id}
           className={cn(
-            'pointer-events-none absolute left-4 top-2 font-mono text-[9.5px] uppercase tracking-[0.14em] transition-colors duration-200',
+            'pointer-events-none absolute left-4 top-2 font-mono text-[9.5px] uppercase tracking-[0.15em] transition-colors duration-200',
             error ? 'text-error' : focused ? 'text-burgundy' : 'text-stone',
           )}
         >
@@ -208,16 +275,19 @@ export function LuxurySelect({
           strokeWidth={1.25}
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors',
-            focused ? 'text-burgundy' : 'text-stone',
+            'pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-300',
+            focused ? 'rotate-180 text-burgundy' : 'text-stone',
           )}
         />
 
-        <span
+        <motion.span
           aria-hidden="true"
+          initial={false}
+          animate={{ scaleX: error || focused ? 1 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EDITORIAL_EASE }}
           className={cn(
-            'pointer-events-none absolute inset-x-0 -bottom-[1px] h-[1.5px] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            error ? 'scale-x-100 bg-error' : focused ? 'scale-x-100 bg-champagne' : 'scale-x-0 bg-champagne',
+            'pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left',
+            error ? 'bg-error' : 'bg-gradient-to-r from-burgundy via-champagne to-champagne-light',
           )}
         />
       </div>
@@ -251,6 +321,7 @@ export function LuxuryTextarea({
   ...props
 }: LuxuryTextareaProps) {
   const [focused, setFocused] = useState(false);
+  const prefersReducedMotion = useReducedMotion() === true;
 
   const hasValue =
     value !== undefined
@@ -274,14 +345,16 @@ export function LuxuryTextarea({
     <div className={wrapperClassName}>
       <div
         className={cn(
-          'relative rounded-none border transition-colors duration-200',
+          'relative overflow-hidden rounded-none border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
           error
             ? 'border-error bg-crisp'
             : focused
-              ? 'border-burgundy bg-crisp'
-              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne/70',
+              ? 'border-burgundy bg-crisp shadow-[0_10px_28px_-18px_rgba(62,14,24,0.35)]'
+              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne',
         )}
       >
+        <FocusSheen focused={focused} />
+
         <textarea
           id={id}
           rows={rows}
@@ -293,30 +366,44 @@ export function LuxuryTextarea({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            'block w-full resize-y rounded-none bg-transparent px-4 pt-6 pb-3 font-sans text-[16px] leading-[1.6] text-espresso placeholder:text-stone/45 focus:outline-none sm:text-[14px]',
+            'block w-full resize-y rounded-none bg-transparent px-4 pt-7 pb-3 font-sans text-[16px] leading-[1.6] text-espresso placeholder:text-stone/45 focus:outline-none sm:text-[14px]',
             className,
           )}
           {...props}
         />
 
-        <label
+        <motion.label
           htmlFor={id}
-          className={cn(
-            'pointer-events-none absolute left-4 origin-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          initial={false}
+          animate={
             isFloated
-              ? 'top-2 font-mono text-[9.5px] uppercase tracking-[0.14em]'
-              : 'top-4 font-sans text-[14px] tracking-normal text-stone',
-            isFloated && (error ? 'text-error' : focused ? 'text-burgundy' : 'text-stone'),
+              ? { y: -8, scale: 0.72 }
+              : { y: 0, scale: 1 }
+          }
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EDITORIAL_EASE }}
+          className={cn(
+            'pointer-events-none absolute left-4 top-4 origin-left font-sans text-[14px] transition-colors duration-200',
+            isFloated && 'font-mono uppercase tracking-[0.16em]',
+            isFloated
+              ? error
+                ? 'text-error'
+                : focused
+                  ? 'text-burgundy'
+                  : 'text-stone'
+              : 'text-stone',
           )}
         >
           {label}
-        </label>
+        </motion.label>
 
-        <span
+        <motion.span
           aria-hidden="true"
+          initial={false}
+          animate={{ scaleX: error || focused ? 1 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EDITORIAL_EASE }}
           className={cn(
-            'pointer-events-none absolute inset-x-0 -bottom-[1px] h-[1.5px] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            error ? 'scale-x-100 bg-error' : focused ? 'scale-x-100 bg-champagne' : 'scale-x-0 bg-champagne',
+            'pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left',
+            error ? 'bg-error' : 'bg-gradient-to-r from-burgundy via-champagne to-champagne-light',
           )}
         />
       </div>

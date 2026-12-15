@@ -24,39 +24,39 @@ interface ExperiencePillar {
 const PILLARS: ExperiencePillar[] = [
   {
     number: '01',
-    label: 'Climate Stability',
-    title: 'Engineered for Arid Heat & Dry Winters',
+    label: 'Made for Real Weather',
+    title: 'Stays Fresh From Desert Heat to Winter Cold',
     description:
-      'Every emulsion and oil-free serum is stability-tested across rapid humidity shifts—performing effortlessly from coastal Doha heat to heated North American winters.',
-    image: '/images/swatch-serum-texture.jpg',
-    alt: 'Macro study of golden vitamin C serum droplet resting on warm honed stone',
-    caption: 'Thermal-stabilized L-ascorbic & ectoin complex',
+      'Every cream and serum is tested through rapid heat, humidity, and air-conditioning shifts—so it absorbs cleanly whether you live in Doha or Toronto.',
+    image: '/images/pexels/pexels-4465831.jpg',
+    alt: 'Golden Vitamin C serum texture swatch resting on crisp white surface',
+    caption: 'Lightweight textures, zero stickiness',
   },
   {
     number: '02',
-    label: 'Botanical Provenance',
-    title: 'Single-Origin Pressed Oils & Mineral Clays',
+    label: 'Honest Ingredients',
+    title: 'Pure Botanical Oils & Mineral Clays',
     description:
-      'Cold-pressed Moroccan argan, Atlas rhassoul clay, and Damask rose hydrosol are sourced at full concentration with zero synthetic fragrance or fillers.',
-    image: '/images/prod-hammam-jar.jpg',
-    alt: 'Frosted glass jar of Atlas rhassoul and Damask rose clay mask on travertine',
-    caption: 'Atlas mineral clay & first-press Moroccan argan',
+      'First-press Moroccan argan, Atlas mineral clay, and Damask rose water—listed plainly right next to every active percentage, with zero synthetic fragrance.',
+    image: '/images/pexels/pexels-6621467.jpg',
+    alt: 'Row of natural handcrafted botanical soap bars on white marble',
+    caption: 'Moroccan argan & Atlas mineral clay',
   },
   {
     number: '03',
-    label: 'Regional Presentation',
-    title: 'UV-Protective Glass & Express Air Dispatch',
+    label: 'Gift-Ready Arrival',
+    title: 'Heavy Glass & Express Doorstep Delivery',
     description:
-      'Rigid presentation boxes, heavy apothecary glass, and temperature-monitored courier dispatch serving luxury residences, spas, and boutiques across Qatar, the GCC, and Canada.',
-    image: '/images/editorial-partners.jpg',
-    alt: 'MAISON ALBA bottles and coffrets displayed inside a sunlit travertine spa suite',
-    caption: 'Doha · Dubai · Toronto · Montreal · New York',
+      'Packed in rigid linen-feel boxes with UV-protective glass and temperature-safe couriers delivering quickly across Qatar, the GCC, Canada, and the US.',
+    image: '/images/pexels/pexels-3808910.jpg',
+    alt: 'Woman wrapped in fresh white spa linen towel beside sunlit sheer curtains',
+    caption: 'Doha · Dubai · Toronto · New York',
   },
 ];
 
 export function MaisonExperienceSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const activePillar = PILLARS[activeIndex] ?? PILLARS[0];
 
   return (
@@ -78,8 +78,8 @@ export function MaisonExperienceSection() {
               <MaskReveal
                 lines={[
                   <>
-                    Crafted for Climate,{' '}
-                    <em className="italic">Form &amp; Presentation.</em>
+                    Made for Warm Climates{' '}
+                    <em className="italic">&amp; Real Life.</em>
                   </>,
                 ]}
               />
@@ -87,15 +87,14 @@ export function MaisonExperienceSection() {
           </div>
 
           <p className="max-w-sm font-sans text-[13px] leading-[1.6] text-stone">
-            Built to the expectations of flagship beauty counters, private residences, and
-            five-star spas across Qatar and North America.
+            Thoughtful skincare designed for luxury homes, boutique counters, and five-star
+            spas across Qatar and North America.
           </p>
         </div>
 
         <SilkDivider className="mt-8" />
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
-          {/* Left 5 Columns: Interactive 3-Pillar Selector */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div className="divide-y divide-hairline border-y border-hairline">
               {PILLARS.map((pillar, index) => {
@@ -119,7 +118,12 @@ export function MaisonExperienceSection() {
                         isActive ? 'scale-y-100' : 'scale-y-0',
                       )}
                     />
-                    <div className={cn('w-full transition-[padding] duration-300', isActive ? 'pl-5' : 'pl-0')}>
+                    <div
+                      className={cn(
+                        'w-full transition-[padding] duration-300',
+                        isActive ? 'pl-5' : 'pl-0',
+                      )}
+                    >
                       <div className="flex items-center gap-3">
                         <span
                           className={cn(
@@ -154,15 +158,14 @@ export function MaisonExperienceSection() {
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Button href="/partners" variant="primary">
-                Hospitality &amp; Retail Partners
+                Spa &amp; Retail Partners
               </Button>
               <Button href="/contact" variant="editorial">
-                Speak With Doha or Toronto
+                Chat With Us
               </Button>
             </div>
           </div>
 
-          {/* Right 7 Columns: Crossfading Studio Vignette */}
           <div className="lg:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand lg:h-full lg:aspect-auto lg:min-h-[480px]">
               <AnimatePresence mode="sync" initial={false}>
@@ -191,7 +194,6 @@ export function MaisonExperienceSection() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Refined Bottom-Left Caption Plate */}
               <div className="absolute bottom-5 left-5 right-5 z-10 flex items-center justify-between gap-4 border border-hairline bg-alabaster px-4 py-3 sm:right-auto sm:min-w-[300px] sm:px-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-espresso">
                   {activePillar.caption}

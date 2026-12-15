@@ -17,6 +17,8 @@ export function CartDrawer() {
   const [mounted, setMounted] = useState(false);
   const [promoInput, setPromoInput] = useState('');
   const [promoError, setPromoError] = useState<string | null>(null);
+  const [giftNoteOpen, setGiftNoteOpen] = useState(false);
+  const [giftNote, setGiftNote] = useState('');
 
   const cartOpen = useUIStore((state) => state.cartOpen);
   const setCartOpen = useUIStore((state) => state.setCartOpen);
@@ -215,6 +217,40 @@ export function CartDrawer() {
                   </p>
                 )}
               </form>
+            )}
+          </div>
+
+          {/* Complimentary Gift Wrapping Note */}
+          <div className="mt-5 border-t border-hairline pt-4">
+            <button
+              type="button"
+              onClick={() => setGiftNoteOpen((prev) => !prev)}
+              aria-expanded={giftNoteOpen}
+              className="flex w-full items-center justify-between py-1 text-left font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/80 transition-colors hover:text-burgundy"
+            >
+              <span>Add a Free Gift Note &amp; Ribbon</span>
+              <span className="font-mono text-[10px] text-champagne">
+                {giftNoteOpen ? 'Hide' : giftNote.trim() ? 'Added' : '+ Add'}
+              </span>
+            </button>
+            {giftNoteOpen && (
+              <div className="mt-3">
+                <label htmlFor="cart-gift-note" className="sr-only">
+                  Complimentary gift note
+                </label>
+                <textarea
+                  id="cart-gift-note"
+                  rows={2}
+                  maxLength={180}
+                  value={giftNote}
+                  onChange={(e) => setGiftNote(e.target.value)}
+                  placeholder="Write a personal message to include on our linen card…"
+                  className="input-luxury input-luxury-textarea w-full resize-none text-[13px]"
+                />
+                <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-stone">
+                  Complimentary wrapping · {giftNote.length}/180
+                </p>
+              </div>
             )}
           </div>
 

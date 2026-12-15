@@ -1,77 +1,187 @@
 import type { ImageNode, Product } from '@/types/shopify';
 
 const IMG = {
-  cleanser: {
-    url: '/images/prod-cleanser-bottle.jpg',
-    altText: 'MAISON ALBA matte apothecary cleanser bottle on travertine plinth',
-    width: 1817,
-    height: 2272,
+  // 20 Unique Pexels Product Featured Images
+  p01EnzymeCleanser: {
+    url: '/images/pexels/pexels-8217403.jpg',
+    altText: 'Hand pressing amber glass pump cleanser bottle over white marble',
+    width: 1200,
+    height: 1800,
   },
-  essence: {
-    url: '/images/prod-essence-bottle.jpg',
-    altText: 'MAISON ALBA frosted glass resurfacing essence bottle in soft light',
-    width: 1817,
-    height: 2272,
+  p02AminoWash: {
+    url: '/images/pexels/pexels-7303922.jpg',
+    altText: 'Minimalist frosted white pump cleanser bottles in calm studio light',
+    width: 1200,
+    height: 1800,
   },
-  serumDropper: {
-    url: '/images/prod-serum-dropper.jpg',
-    altText: 'MAISON ALBA amber glass clinical serum dropper bottle',
-    width: 1817,
-    height: 2272,
+  p03GlowToner: {
+    url: '/images/pexels/pexels-8015796.jpg',
+    altText: 'Frosted minimalist toner and essence bottles on pale neutral backdrop',
+    width: 1200,
+    height: 800,
   },
-  serumPeptide: {
-    url: '/images/prod-serum-peptide.jpg',
-    altText: 'MAISON ALBA clinical peptide serum glass bottle against neutral linen',
-    width: 1817,
-    height: 2272,
+  p04CleansingOil: {
+    url: '/images/pexels/pexels-6168343.jpg',
+    altText: 'Hands holding unlabelled amber botanical cleansing oil bottle above marble',
+    width: 1200,
+    height: 1800,
   },
-  creamJar: {
-    url: '/images/prod-cream-jar.jpg',
-    altText: 'MAISON ALBA minimalist ceramic barrier cream jar in warm studio lighting',
-    width: 1817,
-    height: 2272,
+  p05VitaminC: {
+    url: '/images/pexels/pexels-40557468.jpg',
+    altText: 'Amber glass Vitamin C serum dropper bottle resting on warm sunlit stone',
+    width: 1200,
+    height: 1800,
   },
-  eyeTube: {
-    url: '/images/prod-eye-tube.jpg',
-    altText: 'MAISON ALBA precision apothecary eye concentrate tube',
-    width: 1817,
-    height: 2272,
+  p06DarkSpotSerum: {
+    url: '/images/pexels/pexels-16378451.jpg',
+    altText: 'Golden brightening serum bottle draped over cream silk with marble pedestal',
+    width: 1200,
+    height: 1800,
   },
-  bodyOil: {
-    url: '/images/prod-body-oil.jpg',
-    altText: 'MAISON ALBA glass bottle of golden cold-pressed argan body oil',
-    width: 1817,
-    height: 2272,
+  p07RetinalSerum: {
+    url: '/images/pexels/pexels-11560700.jpg',
+    altText: 'Warm amber night renewal serum bottles catching evening sunlight',
+    width: 1200,
+    height: 1800,
   },
-  hammamJar: {
-    url: '/images/prod-hammam-jar.jpg',
-    altText: 'MAISON ALBA architectural stone hammam ritual jar',
-    width: 1817,
-    height: 2272,
+  p08PeptideSerum: {
+    url: '/images/pexels/pexels-35899861.jpg',
+    altText: 'Amber glass firming peptide serum dropper bottle on reflective glass',
+    width: 1200,
+    height: 795,
   },
-  ritualSet: {
-    url: '/images/prod-ritual-set.jpg',
-    altText: 'MAISON ALBA curated skincare ritual coffret styled on warm stone',
-    width: 1817,
-    height: 2272,
+  p09HyaluronicSerum: {
+    url: '/images/pexels/pexels-6914554.jpg',
+    altText: 'Close-up glass pipette dispensing clear hydrating hyaluronic serum',
+    width: 1200,
+    height: 1800,
+  },
+  p10CeramideCream: {
+    url: '/images/pexels/pexels-4735904.jpg',
+    altText: 'Ivory daily ceramide moisturizer pump and jar styled on marble',
+    width: 1200,
+    height: 1800,
+  },
+  p11MineralSpf: {
+    url: '/images/pexels/pexels-8015900.jpg',
+    altText: 'Minimal white daily sunscreen fluid tubes in dappled morning light',
+    width: 1200,
+    height: 1799,
+  },
+  p12NightCream: {
+    url: '/images/pexels/pexels-34544440.jpg',
+    altText: 'Heavy glass night barrier cream jar with brushed gold lid',
+    width: 1200,
+    height: 1799,
+  },
+  p13EyeCream: {
+    url: '/images/pexels/pexels-4465124.jpg',
+    altText: 'Minimal white peptide eye cream tube resting on botanical leaves',
+    width: 1200,
+    height: 1800,
+  },
+  p14BlackSoap: {
+    url: '/images/pexels/pexels-6621464.jpg',
+    altText: 'Stacked natural olive and cedar mineral soap bars on light marble',
+    width: 1200,
+    height: 1800,
+  },
+  p15BodyOil: {
+    url: '/images/pexels/pexels-6560283.jpg',
+    altText: 'Hand dispensing golden Moroccan argan body oil from amber pump bottle',
+    width: 1200,
+    height: 1800,
+  },
+  p16BodySerum: {
+    url: '/images/pexels/pexels-9775326.jpg',
+    altText: 'Hand holding frosted white smoothing body serum pump on warm beige',
+    width: 1200,
+    height: 800,
+  },
+  p17ClayMask: {
+    url: '/images/pexels/pexels-4041392.jpg',
+    altText: 'Amber botanical mask vessel surrounded by soft blush Damask rose petals',
+    width: 1200,
+    height: 800,
+  },
+  p18DiscoveryKit: {
+    url: '/images/pexels/pexels-8015895.jpg',
+    altText: 'Minimal kraft starter discovery kit box with linen pouch and frosted bottle',
+    width: 1200,
+    height: 800,
+  },
+  p19RenewalSet: {
+    url: '/images/pexels/pexels-7670680.jpg',
+    altText: 'Three-piece white and brushed gold skincare renewal set on warm stone',
+    width: 1200,
+    height: 1800,
+  },
+  p20HammamSet: {
+    url: '/images/pexels/pexels-6188050.jpg',
+    altText: 'Plush folded spa linen towels and warm candlelit bath gift setup',
+    width: 1200,
+    height: 800,
+  },
+  // Secondary Hover & PDP Gallery Images (Unique Pexels + Bespoke Editorial)
+  hoverCleanser: {
+    url: '/images/pexels/pexels-433624.jpg',
+    altText: 'Glass soap dispenser pump resting beside a sunlit porcelain basin',
+    width: 1200,
+    height: 757,
+  },
+  hoverSerum: {
+    url: '/images/pexels/pexels-9628834.jpg',
+    altText: 'Amber apothecary bottles neatly arranged on bright laboratory shelf',
+    width: 1200,
+    height: 800,
+  },
+  hoverCream: {
+    url: '/images/pexels/pexels-12024942.jpg',
+    altText: 'Minimalist white moisturizer tube and pump bottle overhead flatlay',
+    width: 1200,
+    height: 800,
+  },
+  hoverBody: {
+    url: '/images/pexels/pexels-6629555.jpg',
+    altText: 'Warm spa body oil massage application',
+    width: 1200,
+    height: 800,
+  },
+  hoverSet: {
+    url: '/images/pexels/pexels-4465829.jpg',
+    altText: 'Botanical skincare tube and natural bamboo brush on green leaves',
+    width: 1200,
+    height: 800,
+  },
+  galleryClayFace: {
+    url: '/images/pexels/pexels-6763615.jpg',
+    altText: 'Close-up application of mineral clay mask on skin',
+    width: 1200,
+    height: 800,
+  },
+  gallerySpaMask: {
+    url: '/images/pexels/pexels-37229301.jpg',
+    altText: 'Gentle spa facial mask brushed onto skin in calm lighting',
+    width: 1200,
+    height: 1800,
   },
   textureSwatch: {
-    url: '/images/swatch-serum-texture.jpg',
-    altText: 'Close-up editorial texture swatch of silky translucent clinical serum',
-    width: 1817,
-    height: 2272,
+    url: '/images/pexels/pexels-4465831.jpg',
+    altText: 'Macro study of golden serum swatch on crisp white surface',
+    width: 1200,
+    height: 800,
   },
   editorialPhilosophy: {
-    url: '/images/editorial-philosophy.jpg',
-    altText: 'Editorial composition of clinical glassware and raw botanical specimens',
-    width: 1817,
-    height: 2272,
+    url: '/images/editorial/our-standard-bespoke.jpg',
+    altText: 'Editorial formulation still life with pipette, beaker, rose bud, and velvet burgundy linen',
+    width: 1200,
+    height: 1600,
   },
   editorialPartners: {
-    url: '/images/editorial-partners.jpg',
-    altText: 'Serene luxury spa sanctuary interior featuring travertine stone and warm linen',
-    width: 2720,
-    height: 1530,
+    url: '/images/pexels/pexels-15528970.jpg',
+    altText: 'Opulent marble hammam spa interior with soft natural skylight',
+    width: 1200,
+    height: 1200,
   },
 } as const satisfies Record<string, ImageNode>;
 
@@ -80,7 +190,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-001',
     handle: 'micro-enzyme-purifying-gel-cleanser',
-    title: 'Micro-Enzyme Purifying Gel Cleanser',
+    title: 'Daily Enzyme Gel Cleanser',
     subtitle: '2% Gluconolactone PHA + Papain Enzyme',
     vendor: 'MAISON ALBA',
     productType: 'Gel Cleanser',
@@ -89,9 +199,9 @@ export const CATALOG: Product[] = [
     description:
       'Calibrated precisely to pH 5.2, this sulfate-free apothecary gel lifts excess sebum, urban particulate matter, and daily mineral residue without stripping physiological skin lipids. Two percent gluconolactone polyhydroxy acid pairs with stabilized papain enzymes to dissolve dull surface corneocytes gently while D-panthenol preserves supple comfort after rinsing.',
     tags: ['cleanser', 'pha', 'enzyme', 'pH-balanced', 'pores', 'barrier-safe', 'daily'],
-    featuredImage: IMG.cleanser,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.cleanser, IMG.textureSwatch, IMG.editorialPhilosophy],
+    featuredImage: IMG.p01EnzymeCleanser,
+    hoverImage: IMG.hoverCleanser,
+    images: [IMG.p01EnzymeCleanser, IMG.hoverCleanser, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-001-100',
@@ -102,7 +212,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 64,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.cleanser,
+        image: IMG.p01EnzymeCleanser,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-001-200',
@@ -113,7 +223,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 42,
         selectedOptions: [{ name: 'Size', value: '200ml / 6.7 fl oz' }],
-        image: IMG.cleanser,
+        image: IMG.p01EnzymeCleanser,
       },
     ],
     metafields: {
@@ -227,7 +337,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 6,
     seo: {
-      title: 'Micro-Enzyme Purifying Gel Cleanser',
+      title: 'Daily Enzyme Gel Cleanser',
       description:
         'pH 5.2 sulfate-free gel cleanser formulated with 2% gluconolactone PHA, papain enzyme, and panthenol for refined pores and barrier comfort.',
     },
@@ -237,7 +347,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-002',
     handle: 'silk-amino-barrier-wash',
-    title: 'Silk Amino Barrier Wash',
+    title: 'Gentle Amino Cream Wash',
     subtitle: '5% Silk Amino Acids + 1% Ectoin',
     vendor: 'MAISON ALBA',
     productType: 'Barrier Cleanser',
@@ -246,9 +356,9 @@ export const CATALOG: Product[] = [
     description:
       'Designed specifically for sensitized, dry, and post-treatment complexions, this cushiony cream-gel suspends 5% silk amino acids with extremolyte ectoin and colloidal oat lipid fractions. It clears daily impurities while reinforcing intercorneocyte moisture bonds so reactive skin remains calm, supple, and visibly settled.',
     tags: ['cleanser', 'ectoin', 'sensitive', 'barrier', 'amino-acids', 'hydrating', 'oat'],
-    featuredImage: IMG.cleanser,
-    hoverImage: IMG.editorialPhilosophy,
-    images: [IMG.cleanser, IMG.editorialPhilosophy, IMG.textureSwatch],
+    featuredImage: IMG.p02AminoWash,
+    hoverImage: IMG.hoverCleanser,
+    images: [IMG.p02AminoWash, IMG.hoverCleanser, IMG.editorialPhilosophy],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-002-100',
@@ -259,7 +369,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 58,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.cleanser,
+        image: IMG.p02AminoWash,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-002-200',
@@ -270,7 +380,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 39,
         selectedOptions: [{ name: 'Size', value: '200ml / 6.7 fl oz' }],
-        image: IMG.cleanser,
+        image: IMG.p02AminoWash,
       },
     ],
     metafields: {
@@ -372,7 +482,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 11,
     seo: {
-      title: 'Silk Amino Barrier Wash',
+      title: 'Gentle Amino Cream Wash',
       description:
         'Ultra-gentle barrier cleanser with 5% silk amino acids, 1% ectoin, and colloidal oat lipids for dry and sensitive skin.',
     },
@@ -382,7 +492,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-003',
     handle: 'glycolic-pha-resurfacing-essence',
-    title: '7% Glycolic & PHA Resurfacing Essence',
+    title: 'Smooth Glow Exfoliating Toner',
     subtitle: '5% Glycolic + 2% Gluconolactone + Centella',
     vendor: 'MAISON ALBA',
     productType: 'Exfoliating Essence',
@@ -391,9 +501,9 @@ export const CATALOG: Product[] = [
     description:
       'A buffered liquid resurfacer marrying 5% small-molecule glycolic acid with 2% moisture-binding gluconolactone at an optimal pH of 3.8. Elevated with standardized Centella asiatica fractions, it refines uneven keratin buildup, illuminates fatigued skin tone, and primes the epidermis for heightened evening serum absorption.',
     tags: ['essence', 'toner', 'glycolic', 'pha', 'exfoliant', 'centella', 'glow'],
-    featuredImage: IMG.essence,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.essence, IMG.textureSwatch, IMG.editorialPhilosophy],
+    featuredImage: IMG.p03GlowToner,
+    hoverImage: IMG.hoverCleanser,
+    images: [IMG.p03GlowToner, IMG.textureSwatch, IMG.hoverCleanser],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-003-100',
@@ -404,7 +514,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 52,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.essence,
+        image: IMG.p03GlowToner,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-003-200',
@@ -415,7 +525,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 31,
         selectedOptions: [{ name: 'Size', value: '200ml / 6.7 fl oz' }],
-        image: IMG.essence,
+        image: IMG.p03GlowToner,
       },
     ],
     metafields: {
@@ -516,7 +626,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 9,
     seo: {
-      title: '7% Glycolic & PHA Resurfacing Essence',
+      title: 'Smooth Glow Exfoliating Toner',
       description:
         'Buffered evening exfoliating essence combining 5% glycolic acid, 2% gluconolactone PHA, and Centella asiatica for luminous texture.',
     },
@@ -526,7 +636,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-004',
     handle: 'camellia-squalane-micellar-oil',
-    title: 'Camellia & Squalane Micellar Melting Oil',
+    title: 'Camellia Cleansing Oil',
     subtitle: '15% Sugarcane Squalane + Japanese Camellia',
     vendor: 'MAISON ALBA',
     productType: 'Cleansing Oil',
@@ -535,9 +645,9 @@ export const CATALOG: Product[] = [
     description:
       'Formulated as an effortless first-step ritual, this featherlight oil marries 15% bio-fermented sugarcane squalane with cold-pressed Japanese Camellia japonica oil and soothing alpha-bisabolol. On contact with warm water, gentle micellar esters transform it into a fine white milk that releases mineral zinc SPF and long-wear pigments cleanly with zero cloudy eye film.',
     tags: ['cleansing-oil', 'micellar', 'squalane', 'camellia', 'makeup-remover', 'spf'],
-    featuredImage: IMG.essence,
-    hoverImage: IMG.bodyOil,
-    images: [IMG.essence, IMG.bodyOil, IMG.textureSwatch],
+    featuredImage: IMG.p04CleansingOil,
+    hoverImage: IMG.textureSwatch,
+    images: [IMG.p04CleansingOil, IMG.textureSwatch, IMG.hoverCleanser],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-004-100',
@@ -548,7 +658,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 49,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.essence,
+        image: IMG.p04CleansingOil,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-004-200',
@@ -559,7 +669,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 28,
         selectedOptions: [{ name: 'Size', value: '200ml / 6.7 fl oz' }],
-        image: IMG.essence,
+        image: IMG.p04CleansingOil,
       },
     ],
     metafields: {
@@ -658,7 +768,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 12,
     seo: {
-      title: 'Camellia & Squalane Micellar Melting Oil',
+      title: 'Camellia Cleansing Oil',
       description:
         'Emulsifying cleansing oil with 15% sugarcane squalane, Japanese camellia seed oil, and bisabolol to dissolve mineral SPF without residue.',
     },
@@ -668,7 +778,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-005',
     handle: '20-vitamin-c-ferulic-radiance-concentrate',
-    title: '20% L-Ascorbic + Ferulic Radiance Concentrate',
+    title: 'Vitamin C Brightening Serum',
     subtitle: '20% Pure Vitamin C + 0.5% Ferulic + 1% Vit E',
     vendor: 'MAISON ALBA',
     productType: 'Vitamin C Serum',
@@ -677,9 +787,9 @@ export const CATALOG: Product[] = [
     description:
       'Our flagship morning antioxidant concentrate stabilizes benchmark 20% pure L-ascorbic acid alongside 0.5% ferulic acid and 1% alpha-tocopherol inside nitrogen-flushed amber glass. Engineered for intense UV environments from Doha to Toronto summers, it intercepts oxidative free radicals, brightens uneven pigmentation, and fortifies dermal firmness beneath daily mineral SPF.',
     tags: ['vitamin-c', 'l-ascorbic', 'ferulic', 'antioxidant', 'brightening', 'bestseller', 'am'],
-    featuredImage: IMG.serumDropper,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.serumDropper, IMG.textureSwatch, IMG.editorialPhilosophy],
+    featuredImage: IMG.p05VitaminC,
+    hoverImage: IMG.hoverSerum,
+    images: [IMG.p05VitaminC, IMG.textureSwatch, IMG.editorialPhilosophy],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-005-30',
@@ -690,7 +800,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 76,
         selectedOptions: [{ name: 'Size', value: '30ml / 1.0 fl oz' }],
-        image: IMG.serumDropper,
+        image: IMG.p05VitaminC,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-005-50',
@@ -701,7 +811,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 44,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.serumDropper,
+        image: IMG.p05VitaminC,
       },
     ],
     metafields: {
@@ -814,7 +924,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 1,
     seo: {
-      title: '20% L-Ascorbic + Ferulic Radiance Concentrate',
+      title: 'Vitamin C Brightening Serum',
       description:
         'Stabilized 20% pure vitamin C serum with 0.5% ferulic acid and 1% vitamin E. 94% saw visibly firmer, brighter skin in 28 days.',
     },
@@ -824,7 +934,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-006',
     handle: 'tranexamic-niacinamide-tone-corrector',
-    title: '10% Tranexamic + Niacinamide Tone Corrector',
+    title: 'Dark Spot & Even Tone Serum',
     subtitle: '5% Tranexamic Acid + 5% Niacinamide + 2% Alpha Arbutin',
     vendor: 'MAISON ALBA',
     productType: 'Brightening Serum',
@@ -833,9 +943,9 @@ export const CATALOG: Product[] = [
     description:
       'A multi-pathway pigment corrective engineered without hydroquinone or photosensitizing acids. By pairing 5% tranexamic acid with 5% purified niacinamide and 2% alpha arbutin, it interrupts both UV-triggered melanin cascade signaling and surface melanosome transfer—bringing quiet clarity to stubborn dark spots, post-blemish marks, and uneven shadowing across every skin tone.',
     tags: ['tranexamic', 'niacinamide', 'arbutin', 'hyperpigmentation', 'dark-spots', 'brightening'],
-    featuredImage: IMG.serumPeptide,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.serumPeptide, IMG.textureSwatch, IMG.serumDropper],
+    featuredImage: IMG.p06DarkSpotSerum,
+    hoverImage: IMG.hoverSerum,
+    images: [IMG.p06DarkSpotSerum, IMG.hoverSerum, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-006-30',
@@ -846,7 +956,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 63,
         selectedOptions: [{ name: 'Size', value: '30ml / 1.0 fl oz' }],
-        image: IMG.serumPeptide,
+        image: IMG.p06DarkSpotSerum,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-006-50',
@@ -857,7 +967,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 35,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.serumPeptide,
+        image: IMG.p06DarkSpotSerum,
       },
     ],
     metafields: {
@@ -961,7 +1071,7 @@ export const CATALOG: Product[] = [
     bestsellerRank: 7,
     isNewArrival: true,
     seo: {
-      title: '10% Tranexamic + Niacinamide Tone Corrector',
+      title: 'Dark Spot & Even Tone Serum',
       description:
         'Multi-pathway brightening serum with 5% tranexamic acid, 5% niacinamide, and 2% alpha arbutin for stubborn dark spots.',
     },
@@ -971,7 +1081,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-007',
     handle: 'encapsulated-retinaldehyde-night-serum',
-    title: '0.1% Encapsulated Retinaldehyde Night Serum',
+    title: 'Overnight Renewal Retinal Serum',
     subtitle: '0.1% Encapsulated Retinal + 2% Bakuchiol',
     vendor: 'MAISON ALBA',
     productType: 'Retinoid Serum',
@@ -980,9 +1090,9 @@ export const CATALOG: Product[] = [
     description:
       'One enzymatic conversion step from retinoic acid, retinaldehyde works up to eleven times faster than conventional retinol to smooth fine lines, firm dermal density, and refine congestion. Micro-encapsulated inside slow-release lipid spheres alongside 2% soothing bakuchiol and ceramide NP, it delivers decisive overnight renewal with exceptional barrier tolerance.',
     tags: ['retinal', 'retinaldehyde', 'retinoid', 'bakuchiol', 'night', 'anti-aging', 'bestseller'],
-    featuredImage: IMG.serumDropper,
-    hoverImage: IMG.editorialPhilosophy,
-    images: [IMG.serumDropper, IMG.editorialPhilosophy, IMG.textureSwatch],
+    featuredImage: IMG.p07RetinalSerum,
+    hoverImage: IMG.hoverSerum,
+    images: [IMG.p07RetinalSerum, IMG.editorialPhilosophy, IMG.hoverSerum],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-007-30',
@@ -993,7 +1103,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 54,
         selectedOptions: [{ name: 'Size', value: '30ml / 1.0 fl oz' }],
-        image: IMG.serumDropper,
+        image: IMG.p07RetinalSerum,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-007-50',
@@ -1004,7 +1114,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 31,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.serumDropper,
+        image: IMG.p07RetinalSerum,
       },
     ],
     metafields: {
@@ -1119,7 +1229,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 5,
     seo: {
-      title: '0.1% Encapsulated Retinaldehyde Night Serum',
+      title: 'Overnight Renewal Retinal Serum',
       description:
         'Encapsulated 0.1% retinaldehyde serum buffered with 2% bakuchiol and ceramide NP. 92% recorded visibly reduced fine lines with zero flaking.',
     },
@@ -1129,7 +1239,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-008',
     handle: 'multi-peptide-copper-firming-serum',
-    title: 'Multi-Peptide & Copper Tripeptide Firming Serum',
+    title: 'Firming Peptide Serum',
     subtitle: '12% Signal Peptide Complex + 1% Copper Tripeptide-1',
     vendor: 'MAISON ALBA',
     productType: 'Peptide Serum',
@@ -1138,9 +1248,9 @@ export const CATALOG: Product[] = [
     description:
       'Formulated at physiological neutral pH to protect delicate metal-chelated amino chains, this architectural treatment unites a 12% multi-peptide matrix (Matrixyl 3000, Matrixyl Synthe-6, and Acetyl Hexapeptide-8) with 1% pure GHK-Cu copper tripeptide-1. It supports visible elasticity, reinforces stressed dermal structure, and complements retinoid regimens effortlessly.',
     tags: ['peptides', 'copper', 'ghk-cu', 'firming', 'elasticity', 'bestseller', 'barrier'],
-    featuredImage: IMG.serumPeptide,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.serumPeptide, IMG.textureSwatch, IMG.editorialPhilosophy],
+    featuredImage: IMG.p08PeptideSerum,
+    hoverImage: IMG.hoverSerum,
+    images: [IMG.p08PeptideSerum, IMG.hoverSerum, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-008-30',
@@ -1151,7 +1261,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 47,
         selectedOptions: [{ name: 'Size', value: '30ml / 1.0 fl oz' }],
-        image: IMG.serumPeptide,
+        image: IMG.p08PeptideSerum,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-008-50',
@@ -1162,7 +1272,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 26,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.serumPeptide,
+        image: IMG.p08PeptideSerum,
       },
     ],
     metafields: {
@@ -1266,7 +1376,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 3,
     seo: {
-      title: 'Multi-Peptide & Copper Tripeptide Firming Serum',
+      title: 'Firming Peptide Serum',
       description:
         'Firming clinical serum featuring 12% signal peptides and 1% Copper Tripeptide-1 (GHK-Cu) for improved elasticity and dermal bounce.',
     },
@@ -1276,7 +1386,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-009',
     handle: 'panthenol-triple-hyaluronic-serum',
-    title: '5% Panthenol + Triple Molecular Hyaluronic Serum',
+    title: 'Deep Hydration Hyaluronic Serum',
     subtitle: '5% D-Panthenol + 2% Multi-Weight HA + Madecassoside',
     vendor: 'MAISON ALBA',
     productType: 'Hydrating Serum',
@@ -1285,9 +1395,9 @@ export const CATALOG: Product[] = [
     description:
       'A deeply restorative humectant architecture crafted for arid Gulf climates and sub-zero Canadian heating. Combining 5% provitamin D-panthenol with high-, medium-, and low-molecular hyaluronic acid fractions plus 1% purified madecassoside, it draws moisture across multiple epidermal depths and immediately quenches taut, dehydrated skin.',
     tags: ['hyaluronic', 'panthenol', 'hydration', 'madecassoside', 'barrier', 'soothing'],
-    featuredImage: IMG.serumPeptide,
-    hoverImage: IMG.editorialPhilosophy,
-    images: [IMG.serumPeptide, IMG.editorialPhilosophy, IMG.textureSwatch],
+    featuredImage: IMG.p09HyaluronicSerum,
+    hoverImage: IMG.textureSwatch,
+    images: [IMG.p09HyaluronicSerum, IMG.textureSwatch, IMG.hoverSerum],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-009-30',
@@ -1298,7 +1408,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 71,
         selectedOptions: [{ name: 'Size', value: '30ml / 1.0 fl oz' }],
-        image: IMG.serumPeptide,
+        image: IMG.p09HyaluronicSerum,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-009-50',
@@ -1309,7 +1419,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 43,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.serumPeptide,
+        image: IMG.p09HyaluronicSerum,
       },
     ],
     metafields: {
@@ -1412,7 +1522,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 8,
     seo: {
-      title: '5% Panthenol + Triple Molecular Hyaluronic Serum',
+      title: 'Deep Hydration Hyaluronic Serum',
       description:
         'Deep hydration serum with 5% D-panthenol, 2% triple-weight hyaluronic acid, and 1% madecassoside for sustained 24-hour moisture.',
     },
@@ -1422,7 +1532,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-010',
     handle: 'bio-identical-ceramide-daily-emulsion',
-    title: 'Bio-Identical Ceramide Daily Barrier Emulsion',
+    title: 'Everyday Ceramide Moisturizer',
     subtitle: '3% Ceramides (NP, AP, EOP) + 2% Cholesterol',
     vendor: 'MAISON ALBA',
     productType: 'Barrier Moisturizer',
@@ -1431,9 +1541,9 @@ export const CATALOG: Product[] = [
     description:
       'Engineered to mirror the exact physiological 3:1:1 molar ratio of native stratum corneum lipids, this silky daily emulsion unites 3% bio-identical ceramides (NP, AP, and EOP) with 2% cholesterol and essential free fatty acids. Breathable beneath sunscreen yet deeply shielding in arid environments, it visibly restores calm cohesion within a single week.',
     tags: ['ceramides', 'cholesterol', 'barrier', 'moisturizer', 'daily', 'bestseller', 'sensitive'],
-    featuredImage: IMG.creamJar,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.creamJar, IMG.textureSwatch, IMG.editorialPhilosophy],
+    featuredImage: IMG.p10CeramideCream,
+    hoverImage: IMG.hoverCream,
+    images: [IMG.p10CeramideCream, IMG.hoverCream, IMG.editorialPhilosophy],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-010-50',
@@ -1444,7 +1554,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 68,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.creamJar,
+        image: IMG.p10CeramideCream,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-010-100',
@@ -1455,7 +1565,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 41,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.creamJar,
+        image: IMG.p10CeramideCream,
       },
     ],
     metafields: {
@@ -1573,7 +1683,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 2,
     seo: {
-      title: 'Bio-Identical Ceramide Daily Barrier Emulsion',
+      title: 'Everyday Ceramide Moisturizer',
       description:
         'Physiological 3:1:1 barrier moisturizer with 3% ceramides (NP, AP, EOP), 2% cholesterol, and fatty acids. 97% reduced TEWL in 7 days.',
     },
@@ -1583,7 +1693,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-011',
     handle: 'sheer-mineral-defense-fluid-spf40',
-    title: 'Sheer Mineral Defense Fluid SPF 40',
+    title: 'Invisible Daily Sunscreen SPF 40',
     subtitle: '18% Non-Nano Zinc Oxide + 2% Ectoin',
     vendor: 'MAISON ALBA',
     productType: 'Mineral Sunscreen',
@@ -1592,9 +1702,9 @@ export const CATALOG: Product[] = [
     description:
       'High-UV urban photoprotection engineered with 18% pharmaceutical-grade non-nano zinc oxide dispersed inside an ultra-fluid squalane-ester emulsion. Fortified with 2% extremolyte ectoin and microalgae astaxanthin to counter infrared oxidative fatigue, it sets to a breathable satin veil with zero chalky cast across deep and light undertones alike.',
     tags: ['spf', 'sunscreen', 'zinc-oxide', 'mineral', 'ectoin', 'astaxanthin', 'am'],
-    featuredImage: IMG.cleanser,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.cleanser, IMG.textureSwatch, IMG.serumDropper],
+    featuredImage: IMG.p11MineralSpf,
+    hoverImage: IMG.hoverCream,
+    images: [IMG.p11MineralSpf, IMG.hoverCream, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-011-50',
@@ -1605,7 +1715,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 82,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.cleanser,
+        image: IMG.p11MineralSpf,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-011-100',
@@ -1616,7 +1726,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 44,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.cleanser,
+        image: IMG.p11MineralSpf,
       },
     ],
     metafields: {
@@ -1720,7 +1830,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 6,
     seo: {
-      title: 'Sheer Mineral Defense Fluid SPF 40',
+      title: 'Invisible Daily Sunscreen SPF 40',
       description:
         'Invisible mineral sunscreen fluid with 18% non-nano zinc oxide, 2% ectoin, and astaxanthin. Zero white cast across skin tones.',
     },
@@ -1730,7 +1840,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-012',
     handle: 'cellular-lipid-night-recovery-balm',
-    title: 'Cellular Lipid Night Recovery Balm',
+    title: 'Rich Barrier Night Cream',
     subtitle: '4% Shea Sterols + 2% Niacinamide + Peptides',
     vendor: 'MAISON ALBA',
     productType: 'Night Recovery Balm',
@@ -1739,9 +1849,9 @@ export const CATALOG: Product[] = [
     description:
       'A cocooning nocturnal salve-cream formulated to synchronize with the skin’s overnight peak repair window. Four percent refined shea phytosterols combine with 2% purified niacinamide and biomimetic matrix peptides to form a breathable lipid blanket—minimizing moisture evaporation while calming stressed, windburned, or retinized complexions before morning.',
     tags: ['night-cream', 'balm', 'shea-sterols', 'niacinamide', 'peptides', 'barrier', 'pm'],
-    featuredImage: IMG.creamJar,
-    hoverImage: IMG.editorialPhilosophy,
-    images: [IMG.creamJar, IMG.editorialPhilosophy, IMG.textureSwatch],
+    featuredImage: IMG.p12NightCream,
+    hoverImage: IMG.hoverCream,
+    images: [IMG.p12NightCream, IMG.hoverCream, IMG.editorialPhilosophy],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-012-50',
@@ -1752,7 +1862,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 46,
         selectedOptions: [{ name: 'Size', value: '50ml / 1.7 fl oz' }],
-        image: IMG.creamJar,
+        image: IMG.p12NightCream,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-012-100',
@@ -1763,7 +1873,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 24,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.creamJar,
+        image: IMG.p12NightCream,
       },
     ],
     metafields: {
@@ -1869,7 +1979,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 10,
     seo: {
-      title: 'Cellular Lipid Night Recovery Balm',
+      title: 'Rich Barrier Night Cream',
       description:
         'Overnight recovery balm with 4% shea phytosterols, 2% niacinamide, and biomimetic peptides for visibly calmer, plumper morning skin.',
     },
@@ -1879,7 +1989,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-013',
     handle: 'peptide-caffeine-contour-eye-concentrate',
-    title: 'Peptide & Caffeine Contour Eye Concentrate',
+    title: 'Brightening Peptide Eye Cream',
     subtitle: '5% Matrixyl 3000 + 2% Liposomal Caffeine',
     vendor: 'MAISON ALBA',
     productType: 'Eye Concentrate',
@@ -1888,9 +1998,9 @@ export const CATALOG: Product[] = [
     description:
       'Tailored for the thin, capillary-dense periorbital zone, this cool-tipped apothecary concentrate delivers 5% Matrixyl 3000 alongside 2% liposomal caffeine and 0.5% phytonadione (vitamin K1). It visibly reduces morning puffiness, softens fine crow’s feet, and illuminates muted under-eye shadowing without migrating or irritating contact-lens wearers.',
     tags: ['eye-cream', 'peptide', 'matrixyl', 'caffeine', 'dark-circles', 'depuffing', 'vitamin-k'],
-    featuredImage: IMG.eyeTube,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.eyeTube, IMG.textureSwatch, IMG.creamJar],
+    featuredImage: IMG.p13EyeCream,
+    hoverImage: IMG.hoverCream,
+    images: [IMG.p13EyeCream, IMG.hoverCream, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-013-15',
@@ -1901,7 +2011,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 67,
         selectedOptions: [{ name: 'Size', value: '15ml / 0.5 fl oz' }],
-        image: IMG.eyeTube,
+        image: IMG.p13EyeCream,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-013-30',
@@ -1912,7 +2022,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 33,
         selectedOptions: [{ name: 'Size', value: '30ml / 1.0 fl oz' }],
-        image: IMG.eyeTube,
+        image: IMG.p13EyeCream,
       },
     ],
     metafields: {
@@ -2017,7 +2127,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 13,
     seo: {
-      title: 'Peptide & Caffeine Contour Eye Concentrate',
+      title: 'Brightening Peptide Eye Cream',
       description:
         'Ophthalmologist-tested eye concentrate with 5% Matrixyl 3000, 2% liposomal caffeine, and 0.5% vitamin K1 for depuffed, smoother contours.',
     },
@@ -2027,7 +2137,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-014',
     handle: 'atlas-cedar-black-soap-polishing-paste',
-    title: 'Atlas Cedar & Black Soap Polishing Paste',
+    title: 'Cedar & Olive Black Soap Scrub',
     subtitle: 'Saponified Olive Paste + Atlas Cedarwood + Eucalyptus',
     vendor: 'MAISON ALBA',
     productType: 'Hammam Exfoliant',
@@ -2036,9 +2146,9 @@ export const CATALOG: Product[] = [
     description:
       'Rooted in centuries-old Maghrebi hammam stewardship and elevated with modern laboratory purity testing. Macerated black Moroccan olives are slowly saponified in copper kettles with cold-pressed olive oil, infused sparingly with wild Atlas cedarwood and crisp eucalyptus globulus steam distillates to soften surface skin before gentle kessa linen polishing.',
     tags: ['hammam', 'body', 'black-soap', 'atlas-cedar', 'eucalyptus', 'exfoliant', 'olive'],
-    featuredImage: IMG.hammamJar,
-    hoverImage: IMG.editorialPartners,
-    images: [IMG.hammamJar, IMG.editorialPartners, IMG.bodyOil],
+    featuredImage: IMG.p14BlackSoap,
+    hoverImage: IMG.hoverBody,
+    images: [IMG.p14BlackSoap, IMG.hoverBody, IMG.editorialPartners],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-014-200',
@@ -2049,7 +2159,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 53,
         selectedOptions: [{ name: 'Size', value: '200ml / 6.7 fl oz' }],
-        image: IMG.hammamJar,
+        image: IMG.p14BlackSoap,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-014-400',
@@ -2060,7 +2170,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 29,
         selectedOptions: [{ name: 'Size', value: '400ml / 13.5 fl oz' }],
-        image: IMG.hammamJar,
+        image: IMG.p14BlackSoap,
       },
     ],
     metafields: {
@@ -2159,7 +2269,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 14,
     seo: {
-      title: 'Atlas Cedar & Black Soap Polishing Paste',
+      title: 'Cedar & Olive Black Soap Scrub',
       description:
         'Traditional Moroccan saponified olive black soap infused with Atlas cedarwood and eucalyptus for velvety hammam body resurfacing.',
     },
@@ -2169,7 +2279,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-015',
     handle: 'argan-neroli-dry-body-oil',
-    title: 'Cold-Pressed Argan & Neroli Dry Body Oil',
+    title: 'Moroccan Argan & Neroli Body Oil',
     subtitle: '60% Cold-Pressed Moroccan Argan + Bitter Orange Neroli',
     vendor: 'MAISON ALBA',
     productType: 'Dry Body Oil',
@@ -2178,9 +2288,9 @@ export const CATALOG: Product[] = [
     description:
       'Pressing first-harvest Essaouira argan kernels below 35 degrees Celsius locks in peak gamma-tocopherol and omega lipids. Sixty percent cold-pressed argan is suspended with ultra-light botanical hemisqualane esters and genuine bitter orange blossom neroli distillate—imparting immediate satin luminosity that dresses beneath fine silk or linen within sixty seconds.',
     tags: ['argan', 'neroli', 'body-oil', 'dry-oil', 'hammam', 'hydration', 'bestseller'],
-    featuredImage: IMG.bodyOil,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.bodyOil, IMG.textureSwatch, IMG.editorialPartners],
+    featuredImage: IMG.p15BodyOil,
+    hoverImage: IMG.hoverBody,
+    images: [IMG.p15BodyOil, IMG.hoverBody, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-015-100',
@@ -2191,7 +2301,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 61,
         selectedOptions: [{ name: 'Size', value: '100ml / 3.4 fl oz' }],
-        image: IMG.bodyOil,
+        image: IMG.p15BodyOil,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-015-200',
@@ -2202,7 +2312,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 34,
         selectedOptions: [{ name: 'Size', value: '200ml / 6.7 fl oz' }],
-        image: IMG.bodyOil,
+        image: IMG.p15BodyOil,
       },
     ],
     metafields: {
@@ -2301,7 +2411,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 4,
     seo: {
-      title: 'Cold-Pressed Argan & Neroli Dry Body Oil',
+      title: 'Moroccan Argan & Neroli Body Oil',
       description:
         'Fast-absorbing dry body oil crafted with 60% cold-pressed Moroccan argan, vitamin E, and bitter orange neroli distillate.',
     },
@@ -2311,7 +2421,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-016',
     handle: 'aha-squalane-resurfacing-body-serum',
-    title: '10% AHA & Squalane Resurfacing Body Serum',
+    title: 'Smoothing Body Serum',
     subtitle: '8% Lactic Acid + 2% Mandelic Acid + 5% Squalane',
     vendor: 'MAISON ALBA',
     productType: 'Body Serum',
@@ -2320,9 +2430,9 @@ export const CATALOG: Product[] = [
     description:
       'Clinical facial-grade resurfacing brought thoughtfully to the body. Buffered 8% lactic acid works in tandem with lipid-soluble 2% mandelic acid to smooth keratosis-prone arms, soften stubborn elbow and shoulder texture, and brighten body tone—cushioned with 5% olive-derived squalane so skin finishes plumped rather than parched.',
     tags: ['aha', 'body-serum', 'lactic', 'mandelic', 'squalane', 'kp', 'resurfacing'],
-    featuredImage: IMG.essence,
-    hoverImage: IMG.textureSwatch,
-    images: [IMG.essence, IMG.textureSwatch, IMG.bodyOil],
+    featuredImage: IMG.p16BodySerum,
+    hoverImage: IMG.hoverBody,
+    images: [IMG.p16BodySerum, IMG.hoverBody, IMG.textureSwatch],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-016-150',
@@ -2333,7 +2443,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 48,
         selectedOptions: [{ name: 'Size', value: '150ml / 5.0 fl oz' }],
-        image: IMG.essence,
+        image: IMG.p16BodySerum,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-016-300',
@@ -2344,7 +2454,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 27,
         selectedOptions: [{ name: 'Size', value: '300ml / 10.1 fl oz' }],
-        image: IMG.essence,
+        image: IMG.p16BodySerum,
       },
     ],
     metafields: {
@@ -2448,7 +2558,7 @@ export const CATALOG: Product[] = [
     bestsellerRank: 15,
     isNewArrival: true,
     seo: {
-      title: '10% AHA & Squalane Resurfacing Body Serum',
+      title: 'Smoothing Body Serum',
       description:
         'Resurfacing body serum with 8% lactic acid, 2% mandelic acid, and 5% olive squalane for smooth, luminous skin texture.',
     },
@@ -2458,7 +2568,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-017',
     handle: 'rhassoul-damask-rose-clay-mask',
-    title: 'Rhassoul & Damask Rose Detoxifying Clay Mask',
+    title: 'Damask Rose & Clay Mask',
     subtitle: '45% Atlas Rhassoul Clay + Damask Rose Hydrosol',
     vendor: 'MAISON ALBA',
     productType: 'Mineral Clay Mask',
@@ -2467,9 +2577,9 @@ export const CATALOG: Product[] = [
     description:
       'Mined from single-origin stevensite deposits in Morocco’s Middle Atlas Mountains, mineral-rich rhassoul clay draws away surface impurities and excess sebum via natural ionic exchange without rigid cracking. Suspended in 38% steam-distilled Rosa damascena petal hydrosol and soothing colloidal oat, it leaves both face and body calm, clarified, and luminous.',
     tags: ['rhassoul', 'clay-mask', 'damask-rose', 'hammam', 'detox', 'mineral', 'calm'],
-    featuredImage: IMG.hammamJar,
-    hoverImage: IMG.editorialPhilosophy,
-    images: [IMG.hammamJar, IMG.editorialPhilosophy, IMG.editorialPartners],
+    featuredImage: IMG.p17ClayMask,
+    hoverImage: IMG.galleryClayFace,
+    images: [IMG.p17ClayMask, IMG.galleryClayFace, IMG.gallerySpaMask],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-017-150',
@@ -2480,7 +2590,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 55,
         selectedOptions: [{ name: 'Size', value: '150ml / 5.0 fl oz' }],
-        image: IMG.hammamJar,
+        image: IMG.p17ClayMask,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-017-300',
@@ -2491,7 +2601,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 31,
         selectedOptions: [{ name: 'Size', value: '300ml / 10.1 fl oz' }],
-        image: IMG.hammamJar,
+        image: IMG.p17ClayMask,
       },
     ],
     metafields: {
@@ -2593,7 +2703,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 16,
     seo: {
-      title: 'Rhassoul & Damask Rose Detoxifying Clay Mask',
+      title: 'Damask Rose & Clay Mask',
       description:
         'Non-drying mineral clay mask blending 45% Atlas rhassoul clay with Damask rose hydrosol and colloidal oat for calm, refined skin.',
     },
@@ -2603,7 +2713,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-018',
     handle: 'clinical-discovery-edit',
-    title: 'The Clinical Discovery Edit',
+    title: 'The Starter Discovery Kit',
     subtitle: '4-Piece 14-Day Introduction — Save 18%',
     vendor: 'MAISON ALBA',
     productType: 'Discovery Kit',
@@ -2612,9 +2722,9 @@ export const CATALOG: Product[] = [
     description:
       'A 14-day introduction to MAISON ALBA’s core skincare formulas. Housed in recyclable linen-wrapped travel bottles, this set unites four complementary essentials: Micro-Enzyme Gel Cleanser (30ml), 20% L-Ascorbic + Ferulic Concentrate (10ml), Bio-Identical Ceramide Daily Emulsion (15ml), and Cellular Lipid Night Recovery Balm (15ml).',
     tags: ['set', 'discovery-kit', 'travel', 'gift', 'bestseller', 'vitamin-c', 'ceramides'],
-    featuredImage: IMG.ritualSet,
-    hoverImage: IMG.editorialPhilosophy,
-    images: [IMG.ritualSet, IMG.editorialPhilosophy, IMG.serumDropper],
+    featuredImage: IMG.p18DiscoveryKit,
+    hoverImage: IMG.hoverSet,
+    images: [IMG.p18DiscoveryKit, IMG.hoverSet, IMG.editorialPhilosophy],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-018-trv',
@@ -2626,7 +2736,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 74,
         selectedOptions: [{ name: 'Edition', value: '4-Piece Travel Edit' }],
-        image: IMG.ritualSet,
+        image: IMG.p18DiscoveryKit,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-018-dlx',
@@ -2638,7 +2748,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 38,
         selectedOptions: [{ name: 'Edition', value: 'Deluxe Travel + Linen Bag' }],
-        image: IMG.ritualSet,
+        image: IMG.p18DiscoveryKit,
       },
     ],
     metafields: {
@@ -2742,7 +2852,7 @@ export const CATALOG: Product[] = [
     isBestseller: true,
     bestsellerRank: 7,
     seo: {
-      title: 'The Clinical Discovery Edit',
+      title: 'The Starter Discovery Kit',
       description:
         'Complete 4-piece 14-day clinical skincare introduction featuring Vitamin C, Ceramides, Enzyme Cleanser, and Night Balm. Save 18%.',
     },
@@ -2752,7 +2862,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-019',
     handle: 'complete-cellular-renewal-regimen',
-    title: 'The Complete Cellular Renewal Regimen',
+    title: 'The Day & Night Renewal Set',
     subtitle: '20% Vit C + 0.1% Retinal + Ceramide Emulsion',
     vendor: 'MAISON ALBA',
     productType: 'AM/PM Regimen Set',
@@ -2761,9 +2871,9 @@ export const CATALOG: Product[] = [
     description:
       'Our highest-conviction dermatological triad built around proven circadian synergy: antioxidant 20% L-Ascorbic + Ferulic Radiance Concentrate for daytime luminosity, 0.1% Encapsulated Retinaldehyde Night Serum for rapid nocturnal remodeling, and Bio-Identical Ceramide Daily Barrier Emulsion to lock cohesion across both morning and evening cycles.',
     tags: ['set', 'regimen', 'vitamin-c', 'retinal', 'ceramides', 'trio', 'am-pm', 'save'],
-    featuredImage: IMG.serumDropper,
-    hoverImage: IMG.ritualSet,
-    images: [IMG.serumDropper, IMG.ritualSet, IMG.creamJar],
+    featuredImage: IMG.p19RenewalSet,
+    hoverImage: IMG.hoverSet,
+    images: [IMG.p19RenewalSet, IMG.hoverSet, IMG.editorialPhilosophy],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-019-std',
@@ -2775,7 +2885,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 36,
         selectedOptions: [{ name: 'Edition', value: 'Full Size Trio (30 / 30 / 50ml)' }],
-        image: IMG.ritualSet,
+        image: IMG.p19RenewalSet,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-019-lrg',
@@ -2787,7 +2897,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 19,
         selectedOptions: [{ name: 'Edition', value: 'Apothecary Trio (50 / 50 / 100ml)' }],
-        image: IMG.ritualSet,
+        image: IMG.p19RenewalSet,
       },
     ],
     metafields: {
@@ -2891,7 +3001,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 17,
     seo: {
-      title: 'The Complete Cellular Renewal Regimen',
+      title: 'The Day & Night Renewal Set',
       description:
         'Full-size AM/PM clinical trio pairing 20% Vitamin C, 0.1% Encapsulated Retinaldehyde, and Bio-Identical Ceramide Emulsion. Save $51.',
     },
@@ -2901,7 +3011,7 @@ export const CATALOG: Product[] = [
   {
     id: 'gid://shopify/Product/ma-020',
     handle: 'maison-hammam-sanctuary-coffret',
-    title: 'The Maison Hammam Gift Set',
+    title: 'The Home Hammam Gift Set',
     subtitle: 'Black Soap + Rhassoul Clay + Argan Oil + Kessa Linen',
     vendor: 'MAISON ALBA',
     productType: 'Gift Coffret',
@@ -2910,9 +3020,9 @@ export const CATALOG: Product[] = [
     description:
       'Presented inside our signature burgundy linen-wrapped collector box embossed in muted blind-foil typography, this gift set brings the restorative sequence of a private Moroccan bathhouse home. Includes Atlas Cedar Black Soap Paste, Rhassoul & Damask Rose Clay Mask, Cold-Pressed Argan & Neroli Dry Body Oil, and a hand-loomed kessa linen mitt.',
     tags: ['gift', 'coffret', 'hammam', 'luxury', 'argan', 'rhassoul', 'black-soap', 'body'],
-    featuredImage: IMG.hammamJar,
+    featuredImage: IMG.p20HammamSet,
     hoverImage: IMG.editorialPartners,
-    images: [IMG.hammamJar, IMG.editorialPartners, IMG.ritualSet],
+    images: [IMG.p20HammamSet, IMG.editorialPartners, IMG.hoverBody],
     variants: [
       {
         id: 'gid://shopify/ProductVariant/ma-020-col',
@@ -2924,7 +3034,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 28,
         selectedOptions: [{ name: 'Edition', value: "Collector's Edition" }],
-        image: IMG.ritualSet,
+        image: IMG.p20HammamSet,
       },
       {
         id: 'gid://shopify/ProductVariant/ma-020-grd',
@@ -2936,7 +3046,7 @@ export const CATALOG: Product[] = [
         availableForSale: true,
         quantityAvailable: 14,
         selectedOptions: [{ name: 'Edition', value: 'Grand Salon Edition' }],
-        image: IMG.ritualSet,
+        image: IMG.p20HammamSet,
       },
     ],
     metafields: {
@@ -3038,7 +3148,7 @@ export const CATALOG: Product[] = [
     isBestseller: false,
     bestsellerRank: 18,
     seo: {
-      title: 'The Maison Hammam Gift Set',
+      title: 'The Home Hammam Gift Set',
       description:
         'Luxury burgundy linen hammam gift coffret containing Atlas Black Soap, Rhassoul Rose Clay, Argan Neroli Body Oil, and woven Kessa linen.',
     },

@@ -50,8 +50,8 @@ export function PhilosophySplit() {
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <ParallaxFrame className="min-h-[380px] w-full bg-sand lg:min-h-[620px]">
           <Image
-            src="/images/editorial-philosophy.jpg"
-            alt="Golden clinical serum suspended from a glass pipette above a beaker and botanical sprig on travertine"
+            src="/images/editorial/our-standard-bespoke.jpg"
+            alt="Golden clinical serum suspended from a glass pipette above a beaker beside cream, dried rose bud, and velvet burgundy linen"
             fill
             sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover"
@@ -61,7 +61,7 @@ export function PhilosophySplit() {
         <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20 lg:py-24">
           <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-light">
             <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne-light" />
-            Formulation Standard
+            How We Make It
           </p>
 
           <h2
@@ -70,18 +70,18 @@ export function PhilosophySplit() {
           >
             <MaskReveal
               lines={[
-                'Clinical Efficacy Without',
+                'Strong Results.',
                 <em key="barrier" className="italic text-champagne-sheen">
-                  Barrier Compromise
+                  Gentle on Skin.
                 </em>,
               ]}
             />
           </h2>
 
           <p className="mt-5 max-w-lg font-sans text-[14px] leading-[1.7] text-alabaster/80">
-            High-strength actives work best on a calm, intact skin barrier. Every formula
-            balances disclosed active percentages with ceramides, ectoin, and cold-pressed
-            botanical oils.
+            Powerful ingredients only work well when your skin feels calm. Every bottle
+            pairs clear, proven percentages with soothing ceramides and cold-pressed oils—no
+            added perfume, no harsh fillers.
           </p>
 
           <div className="mt-9 max-w-lg space-y-5 border-t border-burgundy-border pt-7">

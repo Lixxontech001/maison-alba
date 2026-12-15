@@ -4,7 +4,7 @@ import { CURRENCY_CONFIG, convertUsdAmount } from './currency';
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://maison-alba-sooty.vercel.app';
-export const DEFAULT_OG_IMAGE = '/images/og-preview.jpg';
+export const DEFAULT_OG_IMAGE = '/images/editorial/hero-campaign-bespoke.jpg';
 
 export interface BuildMetadataInput {
   title: string;
@@ -50,7 +50,7 @@ export function buildMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: ['/images/og-preview.jpg'],
+      images: [image],
     },
   };
 }

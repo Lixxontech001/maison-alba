@@ -35,15 +35,14 @@ export default function ShopPage() {
         <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
           <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
             <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne" />
-            All Formulations
+            Shop All
           </p>
           <h1 className="mt-3 font-serif text-[36px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[50px] lg:text-[56px]">
-            All Clinical <em className="italic">Formulations</em>
+            Every <em className="italic">Product</em>
           </h1>
           <p className="mt-4 max-w-xl font-sans text-[14px] leading-[1.65] text-stone sm:text-[15px]">
-            Twenty targeted treatments spanning barrier-safe cleansing, stabilized vitamin C,
-            encapsulated retinaldehyde, physiological ceramides, and Maghrebi hammam body
-            rituals.
+            Twenty everyday essentials—gentle cleansers, fresh Vitamin C, overnight retinal,
+            barrier creams, and spa-worthy Moroccan hammam favorites.
           </p>
         </div>
       </section>

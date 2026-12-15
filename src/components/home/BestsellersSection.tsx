@@ -14,7 +14,7 @@ export function BestsellersSection() {
       <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-            01–04 · Bestsellers
+            Our Favorites
           </p>
           <h2
             id="bestsellers-heading"
@@ -23,7 +23,7 @@ export function BestsellersSection() {
             <MaskReveal
               lines={[
                 <>
-                  Most Requested <em className="italic">Formulas</em>
+                  Customer <em className="italic">Bestsellers</em>
                 </>,
               ]}
             />

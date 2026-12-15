@@ -113,6 +113,7 @@ export function ContactForm() {
             setName(e.target.value);
             clearError('name');
           }}
+          showValid={name.trim().length > 1}
           error={errors.name}
           wrapperClassName="col-span-2 sm:col-span-1"
         />
@@ -126,6 +127,7 @@ export function ContactForm() {
             setEmail(e.target.value);
             clearError('email');
           }}
+          showValid={EMAIL_PATTERN.test(email.trim())}
           error={errors.email}
           wrapperClassName="col-span-2 sm:col-span-1"
         />

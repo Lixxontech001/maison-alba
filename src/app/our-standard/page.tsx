@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
   description:
     'Why MAISON ALBA formulates this way: independent clinical testing standards, full concentration transparency, and our permanently excluded ingredients list.',
   path: '/our-standard',
-  image: '/images/editorial-philosophy.jpg',
+  image: '/images/editorial/our-standard-bespoke.jpg',
 });
 
 const EXCLUDED_LIST = [
@@ -53,7 +53,7 @@ export default function OurStandardPage() {
 
         <ImageReveal className="relative min-h-[400px] w-full overflow-hidden bg-alabaster lg:min-h-[620px]">
           <Image
-            src="/images/editorial-philosophy.jpg"
+            src="/images/editorial/our-standard-bespoke.jpg"
             alt="Golden clinical oil suspended from a glass pipette above a beaker and eucalyptus sprig"
             fill
             priority
