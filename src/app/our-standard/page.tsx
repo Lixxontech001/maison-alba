@@ -30,15 +30,12 @@ export default function OurStandardPage() {
       {/* Full-Bleed 50/50 Brand Philosophy Hero */}
       <section className="grid grid-cols-1 border-b border-hairline bg-sand lg:grid-cols-2">
         <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20 lg:py-24">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+          <h1 className="max-w-lg font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.02em] text-espresso sm:text-[52px]">
             Our Standard
-          </p>
-          <h1 className="mt-3 max-w-lg font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.02em] text-espresso sm:text-[52px]">
-            Why We Formulate <em className="italic">This Way.</em>
           </h1>
           <p className="mt-5 max-w-lg font-sans text-[14px] leading-[1.7] text-stone">
             Every formula discloses its exact active percentage, optimal pH range, and raw
-            ingredient origin—built to perform reliably in desert heat shifts and northern
+            ingredient origin. Built to perform reliably in desert heat shifts and northern
             winters without irritating sensitive skin barriers.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag, User } from 'lucide-react';
 import { getCartItemCount, useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
 import { useUIStore } from '@/store/useUIStore';
@@ -244,6 +244,14 @@ export function Header() {
             >
               <Search size={17} strokeWidth={1.25} aria-hidden="true" />
             </button>
+
+            <Link
+              href="/account"
+              aria-label="Account and orders"
+              className="flex h-10 w-10 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
+            >
+              <User size={17} strokeWidth={1.25} aria-hidden="true" />
+            </Link>
 
             <button
               type="button"

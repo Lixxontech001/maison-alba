@@ -104,7 +104,7 @@ export function MobileFilterDrawer({
         </div>
       }
     >
-      {/* Sort — Single Horizontal Underlined Tab Row */}
+      {/* Sort: Single Horizontal Underlined Tab Row */}
       <div className="border-b border-hairline pb-5">
         <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
           Sort By
@@ -136,7 +136,7 @@ export function MobileFilterDrawer({
         </div>
       </div>
 
-      {/* Category & Subcategory — Open-Canvas Hairline Rows */}
+      {/* Category & Subcategory: Open-Canvas Hairline Rows */}
       {isCategoryLocked &&
       lockedCollection.subcategories &&
       lockedCollection.subcategories.length > 0 ? (

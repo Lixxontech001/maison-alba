@@ -35,15 +35,15 @@ const CHAPTERS: CampaignChapter[] = [
   {
     index: '01',
     shortLabel: 'Essentials',
-    eyebrow: 'DAILY ESSENTIALS',
-    titleLines: ['Skincare That', 'Feels Like Luxury.'],
+    eyebrow: 'Daily Essentials',
+    titleLines: ['Skincare, Pared', 'Back to What Works.'],
     subtitle:
-      'Proven ingredients blended with botanical oils—made for glowing, calm skin.',
+      'Proven clinical ingredients blended with cold-pressed oils for calm, radiant skin.',
     ctaLabel: 'Shop All',
     ctaHref: '/shop',
     desktopImage: '/images/editorial/hero-campaign-bespoke.jpg',
     desktopPositionClass: 'object-[78%_50%]',
-    mobileImage: '/images/pexels/pexels-4857813.jpg',
+    mobileImage: '/images/hero-mobile.jpg',
     mobilePositionClass: 'object-center',
     alt: 'Amber dropper serum, frosted cream jar, and essence bottle on warm sunlit travertine',
     featuredHandle: '20-vitamin-c-ferulic-radiance-concentrate',
@@ -52,34 +52,34 @@ const CHAPTERS: CampaignChapter[] = [
   {
     index: '02',
     shortLabel: 'Serums',
-    eyebrow: 'TARGETED SERUMS',
+    eyebrow: 'Face Serums',
     titleLines: ['Brighter Skin,', 'Without Irritation.'],
     subtitle:
       'Fresh Vitamin C and gentle overnight retinal that leave your skin smooth and balanced.',
     ctaLabel: 'Shop Face Serums',
     ctaHref: '/collections/clinical-serums-actives',
-    desktopImage: '/images/pexels/pexels-7019497.jpg',
+    desktopImage: '/images/editorial/our-standard-bespoke.jpg',
     desktopPositionClass: 'object-center',
-    mobileImage: '/images/pexels/pexels-7019497.jpg',
+    mobileImage: '/images/editorial/our-standard-bespoke.jpg',
     mobilePositionClass: 'object-center',
-    alt: 'Hands arranging amber glass serum bottles on neutral stone',
+    alt: 'Golden serum pipette over glass beaker beside velvet burgundy linen',
     featuredHandle: 'encapsulated-retinaldehyde-night-serum',
     featuredLabel: 'Overnight Renewal Retinal Serum',
   },
   {
     index: '03',
-    shortLabel: 'Hammam',
-    eyebrow: 'BODY & HAMMAM',
-    titleLines: ['Bring the Spa', 'Home.'],
+    shortLabel: 'Boutiques',
+    eyebrow: 'Doha & Toronto',
+    titleLines: ['Visit Our', 'Skin Studios.'],
     subtitle:
-      'Moroccan argan oil, mineral clay, and warm rose scents made to help you unwind.',
-    ctaLabel: 'Shop Body & Hammam',
-    ctaHref: '/collections/body-hammam-rituals',
-    desktopImage: '/images/pexels/pexels-6811707.jpg',
+      'Private consultations, glass bottle refills, and signature linen gift wrapping.',
+    ctaLabel: 'Explore Boutiques',
+    ctaHref: '/boutiques',
+    desktopImage: '/images/editorial-partners.jpg',
     desktopPositionClass: 'object-center',
-    mobileImage: '/images/pexels/pexels-6811707.jpg',
+    mobileImage: '/images/editorial-partners.jpg',
     mobilePositionClass: 'object-center',
-    alt: 'Hands resting beside a warm botanical bath infused with dried rose petals',
+    alt: 'Architectural travertine spa sanctuary displaying skincare bottles in a lit alcove',
     featuredHandle: 'argan-neroli-dry-body-oil',
     featuredLabel: 'Moroccan Argan & Neroli Body Oil',
   },
@@ -249,25 +249,17 @@ export function HeroSection() {
                     isActive ? 'relative z-10' : 'absolute inset-x-0 top-0 z-0',
                   )}
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-                      <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne" />
-                      {chapter.eyebrow}
-                    </p>
-                    <span className="font-mono text-[10px] tabular-nums tracking-[0.12em] text-stone">
-                      {chapter.index} / 03
-                    </span>
-                  </div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
+                    {chapter.eyebrow}
+                  </p>
 
                   {isActive ? (
                     <h1 className="mt-3 font-serif text-[34px] font-normal leading-[1.08] tracking-[-0.025em] text-espresso">
-                      {chapter.titleLines[0]}{' '}
-                      <em className="italic">{chapter.titleLines[1]}</em>
+                      {chapter.titleLines[0]} {chapter.titleLines[1]}
                     </h1>
                   ) : (
                     <p className="mt-3 font-serif text-[34px] font-normal leading-[1.08] tracking-[-0.025em] text-espresso">
-                      {chapter.titleLines[0]}{' '}
-                      <em className="italic">{chapter.titleLines[1]}</em>
+                      {chapter.titleLines[0]} {chapter.titleLines[1]}
                     </p>
                   )}
 
@@ -384,14 +376,14 @@ export function HeroSection() {
                   </p>
 
                   {isActive ? (
-                    <h1 className="mt-4 font-serif text-[48px] font-normal leading-[1.04] tracking-[-0.025em] text-espresso xl:text-[62px]">
+                    <h1 className="mt-4 font-serif text-[46px] font-normal leading-[1.05] tracking-[-0.025em] text-espresso xl:text-[58px]">
                       <span className="block">{chapter.titleLines[0]}</span>
-                      <em className="block italic">{chapter.titleLines[1]}</em>
+                      <span className="block">{chapter.titleLines[1]}</span>
                     </h1>
                   ) : (
-                    <p className="mt-4 font-serif text-[48px] font-normal leading-[1.04] tracking-[-0.025em] text-espresso xl:text-[62px]">
+                    <p className="mt-4 font-serif text-[46px] font-normal leading-[1.05] tracking-[-0.025em] text-espresso xl:text-[58px]">
                       <span className="block">{chapter.titleLines[0]}</span>
-                      <em className="block italic">{chapter.titleLines[1]}</em>
+                      <span className="block">{chapter.titleLines[1]}</span>
                     </p>
                   )}
 

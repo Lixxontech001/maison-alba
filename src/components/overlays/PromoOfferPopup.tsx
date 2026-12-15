@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, Copy, Sparkles, X } from 'lucide-react';
+import { Check, Copy, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/store/useCartStore';
 import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
@@ -94,10 +94,9 @@ export function PromoOfferPopup() {
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="flex h-10 items-center gap-2 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne-sheen transition-colors hover:bg-burgundy-dark"
+              className="flex h-9 items-center px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-alabaster transition-colors hover:bg-burgundy-dark"
             >
-              <Sparkles size={12} strokeWidth={1.25} aria-hidden="true" />
-              <span>15% Off · Offers</span>
+              <span>Offers</span>
             </button>
             <button
               type="button"
@@ -120,8 +119,7 @@ export function PromoOfferPopup() {
             className="w-[312px] border border-champagne/55 bg-alabaster text-espresso"
           >
             <div className="flex items-center justify-between border-b border-burgundy-border bg-burgundy px-4 py-3 text-alabaster">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne-sheen">
-                <Sparkles size={12} strokeWidth={1.25} aria-hidden="true" />
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-alabaster">
                 Current Offers
               </p>
               <button

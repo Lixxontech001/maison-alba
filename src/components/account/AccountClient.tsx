@@ -23,7 +23,7 @@ export function AccountClient() {
   const [tab, setTab] = useState<'orders' | 'saved' | 'recent' | 'preferences'>('orders');
 
   const orders = useOrderStore((state) => state.orders);
-  const wishlistHandles = useWishlistStore((state) => state.handles);
+  const wishlistHandles = useWishlistStore((state) => state.savedHandles);
   const toggleWishlist = useWishlistStore((state) => state.toggleWishlist);
   const recentHandles = useRecentlyViewedStore((state) => state.handles);
   const addItem = useCartStore((state) => state.addItem);

@@ -645,7 +645,7 @@ export function CheckoutClient() {
                   </Button>
                 </div>
                 <p className="text-center font-sans text-[11px] text-stone">
-                  Simulated checkout — no payment is processed.
+                  Simulated checkout. No payment is processed.
                 </p>
               </div>
             </div>

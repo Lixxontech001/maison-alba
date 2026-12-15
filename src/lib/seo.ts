@@ -19,7 +19,7 @@ export function buildMetadata({
   description,
   path,
   image = DEFAULT_OG_IMAGE,
-  imageAlt = 'MAISON ALBA — Clean Clinical Skincare & Botanical Rituals',
+  imageAlt = 'MAISON ALBA Clean Clinical Skincare & Botanical Rituals',
 }: BuildMetadataInput): Metadata {
   const canonicalUrl = path.startsWith('/') ? path : `/${path}`;
   const fullTitle = `${title} | MAISON ALBA`;

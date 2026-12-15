@@ -22,6 +22,12 @@ export interface GlobalChromeProps {
 export function GlobalChrome({ children }: GlobalChromeProps) {
   return (
     <MotionConfig reducedMotion="user">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-burgundy focus:px-4 focus:py-2.5 focus:font-sans focus:text-[11px] focus:uppercase focus:tracking-[0.14em] focus:text-alabaster"
+      >
+        Skip to content
+      </a>
       <AnnouncementBar />
       <Header />
       <PageTransition>{children}</PageTransition>

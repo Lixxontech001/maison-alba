@@ -31,18 +31,14 @@ function ShopGridFallback() {
 export default function ShopPage() {
   return (
     <>
-      <section className="border-b border-hairline bg-sand/60">
-        <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
-          <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
-            <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne" />
+      <section className="border-b border-hairline bg-sand/45">
+        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+          <h1 className="font-serif text-[36px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[48px]">
             Shop All
-          </p>
-          <h1 className="mt-3 font-serif text-[36px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[50px] lg:text-[56px]">
-            Every <em className="italic">Product</em>
           </h1>
-          <p className="mt-4 max-w-xl font-sans text-[14px] leading-[1.65] text-stone sm:text-[15px]">
-            Twenty everyday essentials—gentle cleansers, fresh Vitamin C, overnight retinal,
-            barrier creams, and spa-worthy Moroccan hammam favorites.
+          <p className="mt-3 max-w-xl font-sans text-[14px] leading-[1.65] text-stone">
+            Twenty daily essentials: gentle cleansers, fresh Vitamin C, overnight retinal,
+            barrier creams, and spa-worthy Moroccan hammam formulas.
           </p>
         </div>
       </section>

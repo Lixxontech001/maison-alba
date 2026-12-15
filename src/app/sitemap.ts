@@ -15,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/faq`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/partners`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/boutiques`, lastModified, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${SITE_URL}/routine-finder`, lastModified, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${SITE_URL}/track-order`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
   ];

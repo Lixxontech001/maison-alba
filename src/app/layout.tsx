@@ -26,7 +26,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-const SITE_TITLE = 'MAISON ALBA — Clean Clinical Skincare & Botanical Rituals';
+const SITE_TITLE = 'MAISON ALBA | Clean Clinical Skincare & Botanical Rituals';
 const SITE_DESCRIPTION =
   'Clinical skincare made with disclosed active percentages and cold-pressed botanicals. Formulated for calm, resilient skin barriers.';
 
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
         url: '/images/editorial/hero-campaign-bespoke.jpg',
         width: 1200,
         height: 630,
-        alt: 'MAISON ALBA — Clean Clinical Skincare & Botanical Rituals',
+        alt: 'MAISON ALBA Clean Clinical Skincare & Botanical Rituals',
       },
     ],
   },

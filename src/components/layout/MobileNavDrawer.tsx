@@ -145,6 +145,30 @@ export function MobileNavDrawer() {
                 <span aria-hidden="true" className="text-hairline">
                   ·
                 </span>
+                <Link href="/account" onClick={close} className="hover:text-espresso">
+                  Account
+                </Link>
+                <span aria-hidden="true" className="text-hairline">
+                  ·
+                </span>
+                <Link href="/track-order" onClick={close} className="hover:text-espresso">
+                  Track Order
+                </Link>
+                <span aria-hidden="true" className="text-hairline">
+                  ·
+                </span>
+                <Link href="/boutiques" onClick={close} className="hover:text-espresso">
+                  Boutiques
+                </Link>
+                <span aria-hidden="true" className="text-hairline">
+                  ·
+                </span>
+                <Link href="/routine-finder" onClick={close} className="hover:text-espresso">
+                  Routine Finder
+                </Link>
+                <span aria-hidden="true" className="text-hairline">
+                  ·
+                </span>
                 <Link href="/contact" onClick={close} className="hover:text-espresso">
                   Contact
                 </Link>

@@ -95,7 +95,7 @@ export interface ProductMetafields {
   clinicalStats: ClinicalStudyStat[];
   applicationRitual: {
     timing: 'AM' | 'PM' | 'AM & PM' | '2-3x Weekly';
-    stepOrder: string; // e.g., "Step 2 — Treat"
+    stepOrder: string; // e.g., "Step 2: Treat"
     instructions: string;
   };
   textureProfile: string;

@@ -198,7 +198,7 @@ export function OrderConfirmationView({ order }: OrderConfirmationViewProps) {
         </div>
 
         <p className="mt-6 font-sans text-[11px] leading-[1.6] text-stone">
-          Simulated checkout — no payment is processed.
+          Simulated checkout. No payment is processed.
         </p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">

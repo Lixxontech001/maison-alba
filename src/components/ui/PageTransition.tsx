@@ -15,6 +15,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
   return (
     <motion.main
+      id="main-content"
       key={pathname}
       initial={hasHydrated ? { opacity: 0, y: 8 } : false}
       animate={{ opacity: 1, y: 0 }}

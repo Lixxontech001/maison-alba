@@ -180,8 +180,8 @@ export function NewsletterPopup() {
             {/* Left Editorial Visual */}
             <div className="relative hidden bg-sand md:col-span-5 md:block">
               <Image
-                src="/images/pexels/pexels-4857813.jpg"
-                alt="Amber serum bottle with dried botanical leaves on marble"
+                src="/images/hero-mobile.jpg"
+                alt="Amber serum bottle and frosted cream jar resting on sunlit travertine"
                 fill
                 sizes="340px"
                 className="object-cover"
@@ -190,9 +190,9 @@ export function NewsletterPopup() {
 
             {/* Right Form Copy */}
             <div className="flex flex-col justify-center px-6 py-9 sm:px-9 sm:py-11 md:col-span-7">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                 <Gift size={13} strokeWidth={1.25} aria-hidden="true" />
-                A Welcome Gift
+                Welcome Offer
               </p>
 
               <AnimatePresence mode="wait" initial={false}>
@@ -208,12 +208,11 @@ export function NewsletterPopup() {
                       id="welcome-gift-heading"
                       className="font-serif text-[30px] font-normal leading-[1.1] text-espresso sm:text-[34px]"
                     >
-                      Your gift is <em className="italic">unlocked.</em>
+                      Your welcome code is ready.
                     </h2>
                     <p className="mt-3 font-sans text-[13.5px] leading-[1.6] text-stone">
                       We applied <strong className="font-medium text-espresso">WELCOME15</strong>{' '}
-                      to your bag for 15% off, plus a free travel-size serum on your first
-                      order.
+                      to your bag for 15% off, plus a travel-size serum on your first order.
                     </p>
 
                     <div className="mt-6 flex items-center justify-between border border-champagne bg-sand/70 px-4 py-3">
@@ -261,11 +260,11 @@ export function NewsletterPopup() {
                       id="welcome-gift-heading"
                       className="font-serif text-[29px] font-normal leading-[1.1] tracking-[-0.02em] text-espresso sm:text-[34px]"
                     >
-                      Get <em className="italic">15% Off</em> + a Free Mini Serum.
+                      15% off your first order and a mini serum.
                     </h2>
                     <p className="mt-3 font-sans text-[13.5px] leading-[1.6] text-stone">
-                      Drop your email for an instant 15% off code, early access to seasonal
-                      sets, and a complimentary mini serum inside your first box.
+                      Join our mailing list for your welcome code, new releases, and early
+                      access to seasonal gift sets.
                     </p>
 
                     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-3.5">

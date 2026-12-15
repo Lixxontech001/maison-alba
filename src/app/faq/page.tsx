@@ -25,7 +25,7 @@ const FAQ_GROUPS: FaqGroup[] = [
         id: 'f-1',
         title: 'Can I pair 20% Vitamin C with 0.1% Retinaldehyde?',
         content:
-          'Yes—keep them in separate parts of the day. Apply the 20% L-Ascorbic + Ferulic Concentrate every morning beneath moisturizer and SPF 40, and use the 0.1% Encapsulated Retinaldehyde Night Serum in the evening.',
+          'Yes. Keep them in separate parts of the day. Apply the Vitamin C Brightening Serum every morning beneath moisturizer and SPF 40, and use the Overnight Renewal Retinal Serum in the evening.',
       },
       {
         id: 'f-2',

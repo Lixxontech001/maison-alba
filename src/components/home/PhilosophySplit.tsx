@@ -59,29 +59,17 @@ export function PhilosophySplit() {
         </ParallaxFrame>
 
         <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20 lg:py-24">
-          <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-light">
-            <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne-light" />
-            How We Make It
-          </p>
-
           <h2
             id="philosophy-heading"
-            className="mt-4 max-w-lg font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-alabaster sm:text-[44px]"
+            className="max-w-lg font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-alabaster sm:text-[44px]"
           >
-            <MaskReveal
-              lines={[
-                'Strong Results.',
-                <em key="barrier" className="italic text-champagne-sheen">
-                  Gentle on Skin.
-                </em>,
-              ]}
-            />
+            <MaskReveal lines={['Strong Results.', 'Gentle on Skin.']} />
           </h2>
 
           <p className="mt-5 max-w-lg font-sans text-[14px] leading-[1.7] text-alabaster/80">
             Powerful ingredients only work well when your skin feels calm. Every bottle
-            pairs clear, proven percentages with soothing ceramides and cold-pressed oils—no
-            added perfume, no harsh fillers.
+            pairs clear, proven percentages with soothing ceramides and cold-pressed oils,
+            with no added perfume or harsh fillers.
           </p>
 
           <div className="mt-9 max-w-lg space-y-5 border-t border-burgundy-border pt-7">

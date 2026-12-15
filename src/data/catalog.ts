@@ -284,7 +284,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 1 — Cleanse',
+        stepOrder: 'Step 1: Cleanse',
         instructions:
           'Dispense two pumps into damp palms and work into a cushiony low-foam veil. Massage gently across dry or moist skin for 45 seconds using upward circular strokes, then rinse thoroughly with tepid water.',
       },
@@ -440,7 +440,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 1 — Cleanse',
+        stepOrder: 'Step 1: Cleanse',
         instructions:
           'Massage one to two pumps over dry or damp skin using unhurried pressure, paying careful attention around reactive cheeks and jawline. Rinse with lukewarm water and pat gently with linen.',
       },
@@ -473,7 +473,7 @@ export const CATALOG: Product[] = [
           rating: 5,
           skinType: 'Dry',
           title: 'Ended winter tightness',
-          body: 'I kept switching between balms that felt heavy and gels that dried me out. This sits directly in between—clean rinsing yet genuinely comforting.',
+          body: 'I kept switching between balms that felt heavy and gels that dried me out. This sits directly in between: clean rinsing yet genuinely comforting.',
           date: '2026-10-19',
         },
       ],
@@ -584,9 +584,9 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'PM',
-        stepOrder: 'Step 2 — Resurface',
+        stepOrder: 'Step 2: Resurface',
         instructions:
-          'After evening cleansing, press four to five drops directly into clean skin with palms—or sweep across face and neck with a woven cotton pad—avoiding the eye contour. Use 3 to 5 nights weekly; follow with SPF 40 each morning.',
+          'After evening cleansing, press four to five drops directly into clean skin with palms (or sweep across face and neck with a woven cotton pad), avoiding the eye contour. Use 3 to 5 nights weekly; follow with SPF 40 each morning.',
       },
       textureProfile: 'Crisp, fast-absorbing hydro-essence that leaves skin refined rather than tacky.',
       scentProfile: 'Unscented; crisp acidic clarity that dissipates within seconds.',
@@ -726,7 +726,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'PM',
-        stepOrder: 'Step 1 — Dissolve (First Cleanse)',
+        stepOrder: 'Step 1: Dissolve (First Cleanse)',
         instructions:
           'Massage two pumps onto dry skin with dry fingertips for 60 seconds to liquefy SPF and makeup. Emulsify with warm water until milky, then rinse cleanly. Follow with your water-based gel cleanser.',
       },
@@ -871,7 +871,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM',
-        stepOrder: 'Step 2 — Treat',
+        stepOrder: 'Step 2: Treat',
         instructions:
           'Dispense four to five drops onto clean, completely dry skin every morning. Press evenly across face, neck, and chest. Wait 60 seconds before layering Bio-Identical Ceramide Emulsion and Sheer Mineral Defense SPF 40.',
       },
@@ -941,7 +941,7 @@ export const CATALOG: Product[] = [
     categoryHandle: 'clinical-serums-actives',
     subcategoryHandle: 'vitamin-c-brightening',
     description:
-      'A multi-pathway pigment corrective engineered without hydroquinone or photosensitizing acids. By pairing 5% tranexamic acid with 5% purified niacinamide and 2% alpha arbutin, it interrupts both UV-triggered melanin cascade signaling and surface melanosome transfer—bringing quiet clarity to stubborn dark spots, post-blemish marks, and uneven shadowing across every skin tone.',
+      'A multi-pathway pigment corrective engineered without hydroquinone or photosensitizing acids. By pairing 5% tranexamic acid with 5% purified niacinamide and 2% alpha arbutin, it interrupts both UV-triggered melanin cascade signaling and surface melanosome transfer, bringing quiet clarity to stubborn dark spots, post-blemish marks, and uneven shadowing across every skin tone.',
     tags: ['tranexamic', 'niacinamide', 'arbutin', 'hyperpigmentation', 'dark-spots', 'brightening'],
     featuredImage: IMG.p06DarkSpotSerum,
     hoverImage: IMG.hoverSerum,
@@ -1028,7 +1028,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 2 — Correct',
+        stepOrder: 'Step 2: Correct',
         instructions:
           'Apply three to four drops across cleansed face and neck morning and evening, pressing gently onto areas of localized discoloration before moisturizing.',
       },
@@ -1176,7 +1176,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'PM',
-        stepOrder: 'Step 2 — Renew',
+        stepOrder: 'Step 2: Renew',
         instructions:
           'Apply a single pea-sized dose to clean, dry skin in the evening, avoiding immediate lash lines and lip corners. Begin 2 to 3 nights weekly for two weeks before advancing as tolerated. Seal with Cellular Lipid Night Recovery Balm.',
       },
@@ -1334,7 +1334,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 2 — Fortify',
+        stepOrder: 'Step 2: Fortify',
         instructions:
           'Apply three to four drops to damp cleansed skin. Note: When pairing with low-pH L-Ascorbic Acid or direct acids, alternate AM/PM or reserve this copper peptide serum for evenings opposite your acid schedule.',
       },
@@ -1480,7 +1480,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 2 — Hydrate',
+        stepOrder: 'Step 2: Hydrate',
         instructions:
           'Press three drops onto lightly misted or damp skin morning and night. Seal promptly with an occlusive moisturizer or barrier balm so humectants lock hydration inward.',
       },
@@ -1630,7 +1630,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 3 — Seal',
+        stepOrder: 'Step 3: Seal',
         instructions:
           'Smooth a pearl-sized amount over active serums using calm sweeping motions across face and neck. In morning routines, allow 60 seconds to set before applying Sheer Mineral Defense SPF 40.',
       },
@@ -1788,7 +1788,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM',
-        stepOrder: 'Step 4 — Defend',
+        stepOrder: 'Step 4: Defend',
         instructions:
           'Shake thoroughly for five seconds. Apply two generous finger-lengths evenly over face, neck, and ears as the final step of your morning routine. Reapply every two hours during direct solar exposure.',
       },
@@ -1847,7 +1847,7 @@ export const CATALOG: Product[] = [
     categoryHandle: 'moisturizers-barrier-balms',
     subcategoryHandle: 'night-recovery-creams',
     description:
-      'A cocooning nocturnal salve-cream formulated to synchronize with the skin’s overnight peak repair window. Four percent refined shea phytosterols combine with 2% purified niacinamide and biomimetic matrix peptides to form a breathable lipid blanket—minimizing moisture evaporation while calming stressed, windburned, or retinized complexions before morning.',
+      'A cocooning nocturnal salve-cream formulated to synchronize with the skin’s overnight peak repair window. Four percent refined shea phytosterols combine with 2% purified niacinamide and biomimetic matrix peptides to form a breathable lipid blanket, minimizing moisture evaporation while calming stressed, windburned, or retinized complexions before morning.',
     tags: ['night-cream', 'balm', 'shea-sterols', 'niacinamide', 'peptides', 'barrier', 'pm'],
     featuredImage: IMG.p12NightCream,
     hoverImage: IMG.hoverCream,
@@ -1937,9 +1937,9 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'PM',
-        stepOrder: 'Step 3 — Recover',
+        stepOrder: 'Step 3: Recover',
         instructions:
-          'Warm a hazelnut-sized measure between fingertips and press gently over evening serums—including retinaldehyde—across face, neck, and dry zones around the nose and lips.',
+          'Warm a hazelnut-sized measure between fingertips and press gently over evening serums (including retinaldehyde) across face, neck, and dry zones around the nose and lips.',
       },
       textureProfile: 'Dense apothecary balm-cream that softens into a velvety lipid veil at skin temperature.',
       scentProfile: 'Fragrance-free; subtle natural botanical butter note.',
@@ -2085,7 +2085,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Step 2.5 — Eye Contour',
+        stepOrder: 'Step 2.5: Eye Contour',
         instructions:
           'Tap a rice-grain amount per eye along the orbital bone using your ring finger. Glide from inner corner outward without pulling delicate skin; allow to settle before applying concealer or night balm.',
       },
@@ -2118,7 +2118,7 @@ export const CATALOG: Product[] = [
           rating: 4,
           skinType: 'Mature',
           title: 'Thoughtful tube packaging and visible brightening',
-          body: 'Zero milia—huge relief—and the soft metal tip feels wonderful straight from a cool drawer. Crow’s feet look noticeably smoother.',
+          body: 'Zero milia, a huge relief, and the soft metal tip feels wonderful straight from a cool drawer. Crow’s feet look noticeably smoother.',
           date: '2026-10-25',
         },
       ],
@@ -2227,7 +2227,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: '2-3x Weekly',
-        stepOrder: 'Hammam Step 1 — Soften & Polish',
+        stepOrder: 'Hammam Step 1: Soften & Polish',
         instructions:
           'Steep skin in warm shower steam for five minutes. Smooth a generous scoop across limbs and torso, pause five to eight minutes, then rinse thoroughly and buff gently upward with a damp woven kessa linen.',
       },
@@ -2286,7 +2286,7 @@ export const CATALOG: Product[] = [
     categoryHandle: 'body-hammam-rituals',
     subcategoryHandle: 'nourishing-body-oils',
     description:
-      'Pressing first-harvest Essaouira argan kernels below 35 degrees Celsius locks in peak gamma-tocopherol and omega lipids. Sixty percent cold-pressed argan is suspended with ultra-light botanical hemisqualane esters and genuine bitter orange blossom neroli distillate—imparting immediate satin luminosity that dresses beneath fine silk or linen within sixty seconds.',
+      'Pressing first-harvest Essaouira argan kernels below 35 degrees Celsius locks in peak gamma-tocopherol and omega lipids. Sixty percent cold-pressed argan is suspended with ultra-light botanical hemisqualane esters and genuine bitter orange blossom neroli distillate, imparting immediate satin luminosity that dresses beneath fine silk or linen within sixty seconds.',
     tags: ['argan', 'neroli', 'body-oil', 'dry-oil', 'hammam', 'hydration', 'bestseller'],
     featuredImage: IMG.p15BodyOil,
     hoverImage: IMG.hoverBody,
@@ -2369,7 +2369,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'AM & PM',
-        stepOrder: 'Body Ritual — Seal & Illuminate',
+        stepOrder: 'Body Ritual: Seal & Illuminate',
         instructions:
           'Press four to six pumps into warm, slightly damp skin directly after bathing. Work upward along forearms, décolletage, and legs for rapid dry-satin absorption before dressing.',
       },
@@ -2428,7 +2428,7 @@ export const CATALOG: Product[] = [
     categoryHandle: 'body-hammam-rituals',
     subcategoryHandle: 'nourishing-body-oils',
     description:
-      'Clinical facial-grade resurfacing brought thoughtfully to the body. Buffered 8% lactic acid works in tandem with lipid-soluble 2% mandelic acid to smooth keratosis-prone arms, soften stubborn elbow and shoulder texture, and brighten body tone—cushioned with 5% olive-derived squalane so skin finishes plumped rather than parched.',
+      'Clinical facial-grade resurfacing brought thoughtfully to the body. Buffered 8% lactic acid works in tandem with lipid-soluble 2% mandelic acid to smooth keratosis-prone arms, soften stubborn elbow and shoulder texture, and brighten body tone, cushioned with 5% olive-derived squalane so skin finishes plumped rather than parched.',
     tags: ['aha', 'body-serum', 'lactic', 'mandelic', 'squalane', 'kp', 'resurfacing'],
     featuredImage: IMG.p16BodySerum,
     hoverImage: IMG.hoverBody,
@@ -2515,7 +2515,7 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: 'PM',
-        stepOrder: 'Body Ritual — Resurface',
+        stepOrder: 'Body Ritual: Resurface',
         instructions:
           'Smooth evenly onto clean, dry arms, thighs, or back three to four evenings weekly. Wait two minutes before layering Argan & Neroli Dry Body Oil. Apply SPF on exposed daytime areas.',
       },
@@ -2661,9 +2661,9 @@ export const CATALOG: Product[] = [
       ],
       applicationRitual: {
         timing: '2-3x Weekly',
-        stepOrder: 'Hammam Step 2 — Clarify & Calm',
+        stepOrder: 'Hammam Step 2: Clarify & Calm',
         instructions:
-          'Smooth an even layer over freshly cleansed face, neck, or shoulders. Rest for eight to ten minutes—rinsing with lukewarm water before the edges fully dry—then replenish with serum and balm.',
+          'Smooth an even layer over freshly cleansed face, neck, or shoulders. Rest for eight to ten minutes, rinsing with lukewarm water before the edges fully dry, then replenish with serum and balm.',
       },
       textureProfile: 'Whipped taupe-terracotta mineral cream that stays plush and cool on skin.',
       scentProfile: 'Whisper-light authentic Damask rose petal water and wet mineral earth.',
@@ -2714,7 +2714,7 @@ export const CATALOG: Product[] = [
     id: 'gid://shopify/Product/ma-018',
     handle: 'clinical-discovery-edit',
     title: 'The Starter Discovery Kit',
-    subtitle: '4-Piece 14-Day Introduction — Save 18%',
+    subtitle: '4-Piece 14-Day Introduction: Save 18%',
     vendor: 'MAISON ALBA',
     productType: 'Discovery Kit',
     categoryHandle: 'curated-sets-duos',
@@ -2752,7 +2752,7 @@ export const CATALOG: Product[] = [
       },
     ],
     metafields: {
-      clinicalBadge: 'SAVE 18% — 4-PIECE EDIT',
+      clinicalBadge: 'SAVE 18%: 4-PIECE EDIT',
       keyActives: [
         {
           name: 'L-Ascorbic Acid + Ferulic Acid',
@@ -2794,7 +2794,7 @@ export const CATALOG: Product[] = [
       skinTypes: ['All Skin Types', 'Sensitive', 'Dry', 'Combination'],
       skinConcerns: ['barrier-repair', 'radiance-uneven-tone', 'deep-hydration'],
       routineSteps: ['am-defense', 'pm-recovery'],
-      clinicalHeadline: 'Complete 14-day clinical introduction — Save 18% vs. single travel units',
+      clinicalHeadline: 'Complete 14-day clinical introduction: Save 18% vs. single travel units',
       clinicalStats: [
         {
           percentage: 94,
@@ -2843,7 +2843,7 @@ export const CATALOG: Product[] = [
           rating: 5,
           skinType: 'Sensitive',
           title: 'Convinced me on full sizes within ten days',
-          body: 'Generous sizes—actually lasted closer to three weeks for me. Packaging looks astonishing sitting on the bathroom stone counter.',
+          body: 'Generous sizes that actually lasted closer to three weeks for me. Packaging looks astonishing sitting on the bathroom stone counter.',
           date: '2026-11-09',
         },
       ],
@@ -2901,7 +2901,7 @@ export const CATALOG: Product[] = [
       },
     ],
     metafields: {
-      clinicalBadge: 'SAVE $51 — COMPLETE TRIO',
+      clinicalBadge: 'SAVE $51: COMPLETE TRIO',
       keyActives: [
         {
           name: 'L-Ascorbic Acid + Ferulic',
@@ -2943,7 +2943,7 @@ export const CATALOG: Product[] = [
       skinTypes: ['Mature', 'Combination', 'All Skin Types', 'Dry'],
       skinConcerns: ['firming-renewal', 'radiance-uneven-tone', 'barrier-repair'],
       routineSteps: ['am-defense', 'pm-recovery'],
-      clinicalHeadline: '96% saw comprehensive transformation in tone and firmness in 28 days — Save $51',
+      clinicalHeadline: '96% saw comprehensive transformation in tone and firmness in 28 days: Save $51',
       clinicalStats: [
         {
           percentage: 96,
@@ -3090,7 +3090,7 @@ export const CATALOG: Product[] = [
       skinTypes: ['All Skin Types', 'Dry', 'Dehydrated'],
       skinConcerns: ['deep-hydration', 'barrier-repair'],
       routineSteps: ['pm-recovery'],
-      clinicalHeadline: 'Signature spa-at-home gift presentation in burgundy linen box — Save $20',
+      clinicalHeadline: 'Signature spa-at-home gift presentation in burgundy linen box: Save $20',
       clinicalStats: [
         {
           percentage: 98,
@@ -3128,7 +3128,7 @@ export const CATALOG: Product[] = [
           rating: 5,
           skinType: 'All Skin Types',
           title: 'Unmatched gift presentation',
-          body: 'Gifted the Grand Salon Edition to my sister for her new home—the burgundy linen box feels museum-grade before you even open a single bottle.',
+          body: 'Gifted the Grand Salon Edition to my sister for her new home. The gift presentation feels museum-grade before you even open a single bottle.',
           date: '2026-10-05',
         },
         {

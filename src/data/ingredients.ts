@@ -55,7 +55,7 @@ export const INGREDIENT_GLOSSARY: GlossaryIngredient[] = [
     typicalConcentration: '0.1%',
     sourceRegion: 'Zurich, Switzerland',
     summary:
-      'The direct metabolic precursor to retinoic acid, converting in a single enzymatic step—up to 11 times faster than traditional retinol—for visible firming and pore refinement.',
+      'The direct metabolic precursor to retinoic acid, converting in a single enzymatic step (up to 11 times faster than traditional retinol) for visible firming and pore refinement.',
     clinicalNote:
       'Housed in cyclodextrin micro-capsules for gradual nocturnal release, maintaining cellular turnover efficacy without typical retinoid peeling.',
     concerns: ['firming-renewal', 'radiance-uneven-tone'],
@@ -153,7 +153,7 @@ export const INGREDIENT_GLOSSARY: GlossaryIngredient[] = [
     summary:
       'An extremolyte molecule first observed in desert halophilic microorganisms. Binds water into protective hydro-complex shells around vulnerable epidermal cell membranes.',
     clinicalNote:
-      'Engineered specifically for harsh climate extremes—shielding skin against dry desert heat, intense UV, and sub-zero indoor heating.',
+      'Engineered specifically for harsh climate extremes, shielding skin against dry desert heat, intense UV, and sub-zero indoor heating.',
     concerns: ['barrier-repair', 'deep-hydration'],
     featuredProductHandles: [
       'silk-amino-barrier-wash',

@@ -10,6 +10,7 @@ import type { DeliveryCadenceWeeks, PurchaseMode } from '@/types/commerce';
 import { CATEGORY_LABELS } from '@/data/collections';
 import { useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
+import { useRecentlyViewedStore } from '@/store/useRecentlyViewedStore';
 import { useUIStore } from '@/store/useUIStore';
 import { Button } from '@/components/ui/Button';
 import { Price } from '@/components/ui/Price';
@@ -19,6 +20,7 @@ import { PurchaseModeToggle } from './PurchaseModeToggle';
 import { ProductAccordions } from './ProductAccordions';
 import { PairedRitualSection } from './PairedRitualSection';
 import { ReviewsSection } from './ReviewsSection';
+import { RecentlyViewedStrip } from './RecentlyViewedStrip';
 import { StickyMobileATC } from './StickyMobileATC';
 import { cn } from '@/lib/utils';
 
@@ -46,15 +48,17 @@ export function ProductDetailClient({
   const openCart = useUIStore((state) => state.openCart);
   const savedHandles = useWishlistStore((state) => state.savedHandles);
   const toggleWishlist = useWishlistStore((state) => state.toggleWishlist);
+  const recordView = useRecentlyViewedStore((state) => state.recordView);
 
   useEffect(() => {
     setMounted(true);
+    recordView(product.handle);
     return () => {
       if (addedTimerRef.current !== null) {
         window.clearTimeout(addedTimerRef.current);
       }
     };
-  }, []);
+  }, [product.handle, recordView]);
 
   useEffect(() => {
     const element = primaryCtaRef.current;
@@ -208,7 +212,7 @@ export function ProductDetailClient({
               {product.description}
             </p>
 
-            {/* Variant Selector — Architectural Tabs with layoutId Top Accent */}
+            {/* Variant Selector: Architectural Tabs with layoutId Top Accent */}
             {product.variants.length > 1 && (
               <div className="mt-6">
                 <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-stone">
@@ -331,7 +335,7 @@ export function ProductDetailClient({
                 aria-hidden="true"
                 className="h-[6px] w-[6px] rounded-[2px] bg-sage"
               />
-              In Stock — Climate-controlled dispatch within 24 hours
+              In Stock. Ships within 24 hours.
             </p>
 
             {/* 5 Structured Clinical Accordions */}
@@ -344,6 +348,7 @@ export function ProductDetailClient({
 
       <PairedRitualSection products={pairedProducts} />
       <ReviewsSection product={product} />
+      <RecentlyViewedStrip excludeHandle={product.handle} />
 
       {activeVariant && (
         <StickyMobileATC

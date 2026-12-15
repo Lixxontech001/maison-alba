@@ -51,7 +51,7 @@ export const ANNOUNCEMENT_SLIDES: AnnouncementSlide[] = [
   },
   {
     id: 'welcome-offer',
-    text: '15% Off + Free Mini Serum — Use Code WELCOME15',
+    text: '15% Off + Free Mini Serum with Code WELCOME15',
     href: '/shop?sort=bestselling',
   },
   {
@@ -149,6 +149,16 @@ export const MEGA_MENU_CONFIG: MegaMenuConfig = {
       description: '4-piece travel starter set',
     },
     {
+      label: 'Routine Finder',
+      href: '/routine-finder',
+      description: '3-question skin pairing guide',
+    },
+    {
+      label: 'Boutiques',
+      href: '/boutiques',
+      description: 'Doha, Dubai, Toronto & New York',
+    },
+    {
       label: 'Ingredient Guide',
       href: '/ingredients',
       description: 'Plain-English ingredient lookup',
@@ -179,6 +189,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Our Story & Standards', href: '/our-standard' },
       { label: 'Ingredient Guide', href: '/ingredients' },
+      { label: 'Boutiques', href: '/boutiques' },
+      { label: 'Routine Finder', href: '/routine-finder' },
       { label: 'Spa & Retail Partners', href: '/partners' },
       { label: 'Contact', href: '/contact' },
     ],
@@ -186,6 +198,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: 'Client Care',
     links: [
+      { label: 'Account', href: '/account' },
+      { label: 'Track Your Order', href: '/track-order' },
       { label: 'Shipping & Returns', href: '/shipping-and-returns' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Privacy Policy', href: '/privacy' },

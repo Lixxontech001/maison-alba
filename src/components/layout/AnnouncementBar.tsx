@@ -49,7 +49,7 @@ export function AnnouncementBar() {
       return `Free Express Shipping Over ${thresholdLabel}`;
     }
     if (currentSlide.id === 'welcome-offer') {
-      return '15% Off + Free Mini — WELCOME15';
+      return '15% Off + Free Mini: WELCOME15';
     }
     return 'Fast Delivery: Doha, GCC & North America';
   };

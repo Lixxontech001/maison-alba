@@ -7,22 +7,22 @@ export const metadata = buildMetadata({
   description:
     'Partner with MAISON ALBA for five-star hotel spas, modern hammams, dermatology clinics, and luxury department stores across Qatar, the GCC, Canada, and the US.',
   path: '/partners',
-  image: '/images/pexels/pexels-15528970.jpg',
+  image: '/images/editorial-partners.jpg',
 });
 
 const PROGRAMS = [
   {
-    num: '01',
+    num: '1',
     title: 'Professional Treatment Suites',
     copy: 'High-volume professional formats for facialists and dermatology clinics featuring stabilized L-ascorbic acid, enzymatic resurfacers, and barrier recovery masks.',
   },
   {
-    num: '02',
+    num: '2',
     title: 'Hammam Body Treatments',
     copy: 'Signature Moroccan bathhouse sequences pairing copper-kettle black soap, Atlas mountain rhassoul clay, cold-pressed argan oil, and hand-loomed kessa linen.',
   },
   {
-    num: '03',
+    num: '3',
     title: 'Flagship Retail Merchandising',
     copy: 'Travertine display systems, staff clinical training led by our Doha & Toronto offices, and gift box assortments.',
   },
@@ -31,34 +31,26 @@ const PROGRAMS = [
 export default function PartnersPage() {
   return (
     <>
-      {/* Full-Bleed 50/50 Editorial Split Hero */}
-      <section className="grid grid-cols-1 border-b border-hairline bg-sand lg:grid-cols-2">
-        <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20 lg:py-24">
-          <p className="font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-burgundy">
-            Trade &amp; Hospitality Portal
-          </p>
-          <h1 className="mt-3 max-w-lg font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.02em] text-espresso sm:text-[52px]">
-            Partner with <em className="italic">the Maison.</em>
+      {/* Full-Bleed Architectural Spa Banner */}
+      <section className="relative h-[420px] w-full overflow-hidden bg-sand sm:h-[520px]">
+        <Image
+          src="/images/editorial-partners.jpg"
+          alt="Architectural travertine hotel spa displaying MAISON ALBA skincare bottles"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/25 to-transparent" />
+        <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-12 sm:px-8 lg:px-12 lg:pb-16">
+          <h1 className="max-w-2xl font-serif text-[38px] font-normal leading-[1.06] tracking-[-0.02em] text-alabaster sm:text-[54px]">
+            Wholesale &amp; Spa Partners
           </h1>
-          <p className="mt-5 max-w-md font-sans text-[14px] leading-[1.7] text-stone">
+          <p className="mt-3 max-w-lg font-sans text-[14px] leading-[1.65] text-alabaster/90">
             We collaborate selectively with five-star hotel spas, architectural hammams,
             medical aesthetics clinics, and luxury retailers across Qatar, the GCC, Canada,
             and the United States.
           </p>
-          <p className="mt-8 border-t border-hairline pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-            Doha · Dubai · Toronto · Montreal · New York
-          </p>
-        </div>
-
-        <div className="relative min-h-[420px] w-full overflow-hidden bg-alabaster lg:min-h-[620px]">
-          <Image
-            src="/images/pexels/pexels-15528970.jpg"
-            alt="Architectural travertine hotel spa displaying MAISON ALBA skincare bottles"
-            fill
-            priority
-            sizes="(max-width: 1023px) 100vw, 50vw"
-            className="h-full w-full object-cover"
-          />
         </div>
       </section>
 
@@ -67,10 +59,7 @@ export default function PartnersPage() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {PROGRAMS.map((program) => (
             <div key={program.num} className="border-t border-hairline pt-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-burgundy">
-                {program.num}
-              </p>
-              <h2 className="mt-2 font-serif text-[23px] font-normal text-espresso">
+              <h2 className="font-serif text-[23px] font-normal text-espresso">
                 {program.title}
               </h2>
               <p className="mt-2.5 font-sans text-[13px] leading-[1.68] text-stone">
@@ -102,13 +91,13 @@ export default function PartnersPage() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-espresso">
                     Gulf Desk
                   </span>{' '}
-                  — Msheireb Downtown, Doha
+                  Msheireb Downtown, Doha
                 </p>
                 <p>
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-espresso">
                     North America
                   </span>{' '}
-                  — Yorkville, Toronto
+                  Yorkville, Toronto
                 </p>
               </div>
             </div>
