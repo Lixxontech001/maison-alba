@@ -1,7 +1,13 @@
 'use client';
 
 import { useRef, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,36 +27,29 @@ export function MaskReveal({
   lineClassName,
   delayBase = 0,
 }: MaskRevealProps) {
+  const containerRef = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(containerRef, { once: true, margin: '0px 0px -16px 0px' });
+  const visible = immediate || isInView;
 
   return (
-    <span className={cn('block', className)}>
+    <span ref={containerRef} className={cn('block', className)}>
       {lines.map((line, index) => (
         <span key={index} className={cn('block overflow-hidden', lineClassName)}>
           {prefersReducedMotion ? (
             <span className="block">{line}</span>
-          ) : immediate ? (
-            <motion.span
-              className="block"
-              initial={{ y: '105%', opacity: 0.01 }}
-              animate={{ y: '0%', opacity: 1 }}
-              transition={{
-                duration: 0.78,
-                delay: delayBase + index * 0.08,
-                ease: EDITORIAL_EASE,
-              }}
-            >
-              {line}
-            </motion.span>
           ) : (
             <motion.span
               className="block"
               initial={{ y: '105%', opacity: 0.01 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
+              animate={
+                visible
+                  ? { y: '0%', opacity: 1 }
+                  : { y: '105%', opacity: 0.01 }
+              }
               transition={{
                 duration: 0.78,
-                delay: delayBase + index * 0.08,
+                delay: delayBase + index * 0.09,
                 ease: EDITORIAL_EASE,
               }}
             >
@@ -112,17 +111,19 @@ export function ClinicalStatBar({
   theme = 'light',
   className,
 }: ClinicalStatBarProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(containerRef, { once: true, margin: '0px 0px -16px 0px' });
   const clamped = Math.max(0, Math.min(100, percentage));
 
   return (
-    <div className={cn('space-y-2', className)}>
+    <div ref={containerRef} className={cn('space-y-2', className)}>
       <div className="flex items-baseline justify-between gap-3">
         {label ? (
           <span
             className={cn(
               'font-sans text-[12px] leading-snug',
-              theme === 'dark' ? 'text-alabaster/80' : 'text-stone',
+              theme === 'dark' ? 'text-alabaster/85' : 'text-stone',
             )}
           >
             {label}
@@ -161,9 +162,8 @@ export function ClinicalStatBar({
         ) : (
           <motion.div
             initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: clamped / 100 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+            animate={isInView ? { scaleX: clamped / 100 } : { scaleX: 0 }}
+            transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
             className={cn(
               'h-full origin-left',
               theme === 'dark' ? 'bg-champagne-light' : 'bg-burgundy',
@@ -175,13 +175,57 @@ export function ClinicalStatBar({
   );
 }
 
+export interface SilkDividerProps {
+  theme?: 'light' | 'dark';
+  className?: string;
+}
+
+export function SilkDivider({ theme = 'light', className }: SilkDividerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -12px 0px' });
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn(
+        'relative h-[1px] w-full overflow-hidden',
+        theme === 'dark' ? 'bg-burgundy-border' : 'bg-hairline',
+        className,
+      )}
+    >
+      {prefersReducedMotion ? (
+        <div
+          className={cn(
+            'h-full w-full',
+            theme === 'dark' ? 'bg-champagne-light/60' : 'bg-champagne/70',
+          )}
+        />
+      ) : (
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+          transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
+          className={cn(
+            'h-full w-full origin-center',
+            theme === 'dark' ? 'bg-champagne-light/60' : 'bg-champagne/70',
+          )}
+        />
+      )}
+    </div>
+  );
+}
+
 export interface StaggerGridProps {
   children: ReactNode;
   className?: string;
 }
 
 export function StaggerGrid({ children, className }: StaggerGridProps) {
+  const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -16px 0px' });
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -189,13 +233,13 @@ export function StaggerGrid({ children, className }: StaggerGridProps) {
 
   return (
     <motion.div
+      ref={ref}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      animate={isInView ? 'visible' : 'hidden'}
       variants={{
         hidden: {},
         visible: {
-          transition: { staggerChildren: 0.07 },
+          transition: { staggerChildren: 0.08 },
         },
       }}
       className={className}
@@ -220,11 +264,11 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 14 },
+        hidden: { opacity: 0, y: 16 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: EDITORIAL_EASE },
+          transition: { duration: 0.56, ease: EDITORIAL_EASE },
         },
       }}
       className={className}
@@ -240,22 +284,25 @@ export interface ImageRevealProps {
 }
 
 export function ImageReveal({ children, className }: ImageRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -16px 0px' });
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 1.04 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={cn('overflow-hidden', className)}>
+      <motion.div
+        initial={{ opacity: 0, scale: 1.05 }}
+        animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.05 }}
+        transition={{ duration: 0.78, ease: EDITORIAL_EASE }}
+        className="relative h-full w-full"
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

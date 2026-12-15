@@ -56,7 +56,7 @@ export function AnnouncementBar() {
 
   return (
     <div
-      className="relative z-50 flex h-8 w-full items-center justify-center overflow-hidden border-b border-burgundy-border/60 bg-burgundy px-4 text-alabaster sm:h-9"
+      className="relative z-50 flex h-8 w-full items-center justify-center overflow-hidden border-b border-burgundy-border/70 bg-burgundy px-4 text-champagne-sheen sm:h-9"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -76,13 +76,13 @@ export function AnnouncementBar() {
           {currentSlide.href ? (
             <Link
               href={currentSlide.href}
-              className="truncate font-sans text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-alabaster transition-opacity hover:opacity-80 sm:text-[11px] sm:tracking-[0.16em]"
+              className="truncate font-sans text-[10px] font-medium uppercase leading-none tracking-[0.15em] text-champagne-sheen transition-opacity hover:opacity-80 sm:text-[11px] sm:tracking-[0.17em]"
             >
               <span className="sm:hidden">{renderMobileText()}</span>
               <span className="hidden sm:inline">{renderDesktopText()}</span>
             </Link>
           ) : (
-            <p className="truncate font-sans text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-alabaster sm:text-[11px] sm:tracking-[0.16em]">
+            <p className="truncate font-sans text-[10px] font-medium uppercase leading-none tracking-[0.15em] text-champagne-sheen sm:text-[11px] sm:tracking-[0.17em]">
               <span className="sm:hidden">{renderMobileText()}</span>
               <span className="hidden sm:inline">{renderDesktopText()}</span>
             </p>

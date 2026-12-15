@@ -3,7 +3,7 @@ const MARQUEE_ITEMS: Array<{ text: string; italic: boolean }> = [
   { text: 'Disclosed Active Percentages', italic: true },
   { text: 'Zero Synthetic Fragrance', italic: false },
   { text: 'Cold-Pressed Botanicals', italic: true },
-  { text: 'Express Dispatch: North America & GCC', italic: false },
+  { text: 'Express Dispatch: Doha, GCC & North America', italic: false },
 ];
 
 function MarqueeSequence({ hidden = false }: { hidden?: boolean }) {
@@ -25,7 +25,7 @@ function MarqueeSequence({ hidden = false }: { hidden?: boolean }) {
           </span>
           <span
             aria-hidden="true"
-            className="block h-[1px] w-5 bg-espresso/25"
+            className="block h-[5px] w-[5px] rotate-45 bg-champagne"
           />
         </span>
       ))}

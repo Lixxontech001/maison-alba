@@ -41,7 +41,7 @@ maison-alba/
 │   │   ├── cart/               # Slide-out bag, shipping bar, line items, upsells
 │   │   ├── checkout/           # 3-stage checkout, animated progress bar, summary panel, receipt view
 │   │   ├── contact/            # Validated client inquiry form
-│   │   ├── home/               # 3-chapter campaign hero, marquee strip, bestsellers, concerns, velvet burgundy philosophy + ritual strip, sets
+│   │   ├── home/               # 3-chapter campaign hero, diamond marquee, bestsellers, concerns, velvet burgundy philosophy + ritual strip, sets, Doha & Toronto experience stage
 │   │   ├── layout/             # Announcement bar, opaque header + gold scroll bar, mega-menu, 2-tier mobile nav, wishlist, velvet burgundy footer
 │   │   ├── partners/           # Validated B2B spa & retail intake form
 │   │   ├── product/            # Swipeable gallery, purchase toggle, accordions with clinical bars, paired row, reviews, sticky ATC

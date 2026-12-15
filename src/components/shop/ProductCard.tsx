@@ -88,14 +88,14 @@ export function ProductCard({ product, priority = false, className }: ProductCar
             fill
             priority={priority}
             sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-            className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
           />
           <Image
             src={product.hoverImage.url}
             alt={product.hoverImage.altText}
             fill
             sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-            className="object-cover opacity-0 transition-opacity duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
+            className="object-cover opacity-0 transition-opacity duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
           />
         </Link>
 
@@ -189,8 +189,12 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         )}
       </div>
 
-      {/* Collision-Free Vertical Editorial Metadata Stack */}
-      <div className="mt-3.5 flex flex-1 flex-col">
+      {/* Collision-Free Vertical Editorial Metadata Stack with Champagne Sweep */}
+      <div className="relative mt-3.5 flex flex-1 flex-col pt-1">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-[2px] h-[1.5px] origin-left scale-x-0 bg-champagne transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+        />
         <h3 className="line-clamp-2 font-serif text-[16px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso sm:text-[18px]">
           <Link
             href={`/product/${product.handle}`}

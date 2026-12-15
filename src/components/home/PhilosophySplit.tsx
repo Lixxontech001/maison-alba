@@ -124,7 +124,7 @@ export function PhilosophySplit() {
                 <motion.div
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
+                  viewport={{ once: true, margin: '0px 0px -16px 0px' }}
                   transition={{ duration: 1.1, ease: EDITORIAL_EASE }}
                   className="h-full w-full origin-left bg-champagne-light/70"
                 />

@@ -33,8 +33,9 @@ export default function ShopPage() {
     <>
       <section className="border-b border-hairline bg-sand/60">
         <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
-          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy sm:text-[11px]">
-            The Complete Ledger
+          <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+            <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne" />
+            All Formulations
           </p>
           <h1 className="mt-3 font-serif text-[36px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[50px] lg:text-[56px]">
             All Clinical <em className="italic">Formulations</em>
