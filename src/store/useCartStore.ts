@@ -131,6 +131,7 @@ export function getCartSummary(
 interface CartStoreState {
   items: CartItem[];
   appliedPromo: AppliedPromo | null;
+  giftNote: string;
   addItem: (input: AddCartItemInput) => void;
   removeItem: (lineId: string) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
@@ -140,6 +141,7 @@ interface CartStoreState {
     deliveryCadenceWeeks?: DeliveryCadenceWeeks,
   ) => void;
   updateCadence: (lineId: string, deliveryCadenceWeeks: DeliveryCadenceWeeks) => void;
+  setGiftNote: (note: string) => void;
   applyPromoCode: (rawCode: string) => PromoValidationResult;
   clearPromoCode: () => void;
   clearCart: () => void;
@@ -151,6 +153,7 @@ export const useCartStore = create<CartStoreState>()(
     (set, get) => ({
       items: [],
       appliedPromo: null,
+      giftNote: '',
 
       addItem: (input) => {
         const purchaseMode: PurchaseMode = input.purchaseMode ?? 'one-time';
@@ -269,6 +272,10 @@ export const useCartStore = create<CartStoreState>()(
         get().togglePurchaseMode(lineId, 'subscribe', deliveryCadenceWeeks);
       },
 
+      setGiftNote: (note) => {
+        set({ giftNote: note.slice(0, 180) });
+      },
+
       applyPromoCode: (rawCode) => {
         const result = validatePromoCode(rawCode);
         if (result.valid) {
@@ -282,7 +289,7 @@ export const useCartStore = create<CartStoreState>()(
       },
 
       clearCart: () => {
-        set({ items: [], appliedPromo: null });
+        set({ items: [], appliedPromo: null, giftNote: '' });
       },
 
       getSummary: (deliveryMethod = 'standard') => {
@@ -298,6 +305,7 @@ export const useCartStore = create<CartStoreState>()(
       partialize: (state) => ({
         items: state.items,
         appliedPromo: state.appliedPromo,
+        giftNote: state.giftNote,
       }),
     },
   ),

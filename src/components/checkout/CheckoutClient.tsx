@@ -6,6 +6,7 @@ import { Check } from 'lucide-react';
 import type { DeliveryMethod, OrderRecord, ShippingAddress } from '@/types/commerce';
 import { SHIPPING_METHOD_META, SHIPPING_RATES_USD, formatPrice } from '@/lib/currency';
 import { getCartSummary, useCartStore } from '@/store/useCartStore';
+import { useOrderStore } from '@/store/useOrderStore';
 import { useCurrencyStore } from '@/store/useCurrencyStore';
 import { generateOrderReference, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
@@ -54,9 +55,11 @@ export function CheckoutClient() {
 
   const items = useCartStore((state) => state.items);
   const appliedPromo = useCartStore((state) => state.appliedPromo);
+  const giftNote = useCartStore((state) => state.giftNote);
   const applyPromoCode = useCartStore((state) => state.applyPromoCode);
   const clearPromoCode = useCartStore((state) => state.clearPromoCode);
   const clearCart = useCartStore((state) => state.clearCart);
+  const addOrder = useOrderStore((state) => state.addOrder);
   const currency = useCurrencyStore((state) => state.currency);
 
   useEffect(() => {
@@ -65,6 +68,7 @@ export function CheckoutClient() {
 
   const safeItems = mounted ? items : [];
   const safePromo = mounted ? appliedPromo : null;
+  const safeGiftNote = mounted ? giftNote.trim() : '';
   const activeCurrency = mounted ? currency : 'USD';
   const summary = getCartSummary(safeItems, safePromo, deliveryMethod);
 
@@ -190,6 +194,7 @@ export function CheckoutClient() {
       items: safeItems,
       shippingAddress: { ...address },
       deliveryMethod,
+      giftNote: safeGiftNote || undefined,
       subtotalUsd: summary.rawSubtotalUsd,
       subscriptionSavingsUsd: summary.subscriptionSavingsUsd,
       promoCode: safePromo,
@@ -198,6 +203,7 @@ export function CheckoutClient() {
       totalUsd: summary.totalUsd,
     };
 
+    addOrder(order);
     clearCart();
     setConfirmedOrder(order);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -272,6 +278,7 @@ export function CheckoutClient() {
             <OrderSummaryPanel
               items={safeItems}
               appliedPromo={safePromo}
+              giftNote={safeGiftNote}
               summary={summary}
               onApplyPromo={applyPromoCode}
               onClearPromo={clearPromoCode}
@@ -651,6 +658,7 @@ export function CheckoutClient() {
             <OrderSummaryPanel
               items={safeItems}
               appliedPromo={safePromo}
+              giftNote={safeGiftNote}
               summary={summary}
               onApplyPromo={applyPromoCode}
               onClearPromo={clearPromoCode}

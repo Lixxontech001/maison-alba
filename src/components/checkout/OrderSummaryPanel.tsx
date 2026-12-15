@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 export interface OrderSummaryPanelProps {
   items: readonly CartItem[];
   appliedPromo: AppliedPromo | null;
+  giftNote?: string;
   summary: CartSummary;
   onApplyPromo: (rawCode: string) => PromoValidationResult;
   onClearPromo: () => void;
@@ -21,6 +22,7 @@ export interface OrderSummaryPanelProps {
 export function OrderSummaryPanel({
   items,
   appliedPromo,
+  giftNote,
   summary,
   onApplyPromo,
   onClearPromo,
@@ -150,6 +152,18 @@ export function OrderSummaryPanel({
           </form>
         )}
       </div>
+
+      {/* Gift Note Preview */}
+      {giftNote && (
+        <div className="border-t border-hairline pt-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+            Complimentary Gift Note
+          </p>
+          <p className="mt-1.5 font-sans text-[12.5px] italic leading-[1.55] text-espresso">
+            &ldquo;{giftNote}&rdquo;
+          </p>
+        </div>
+      )}
 
       {/* Totals Breakdown */}
       <dl className="space-y-2.5 border-t border-hairline pt-5 font-sans text-[13px]">

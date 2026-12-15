@@ -12,23 +12,12 @@ export function BestsellersSection() {
       className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-            Our Favorites
-          </p>
-          <h2
-            id="bestsellers-heading"
-            className="mt-2 font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
-          >
-            <MaskReveal
-              lines={[
-                <>
-                  Customer <em className="italic">Bestsellers</em>
-                </>,
-              ]}
-            />
-          </h2>
-        </div>
+        <h2
+          id="bestsellers-heading"
+          className="font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
+        >
+          <MaskReveal lines={['Bestsellers']} />
+        </h2>
 
         <Button href="/shop" variant="editorial" className="self-start sm:self-auto">
           Shop All 20

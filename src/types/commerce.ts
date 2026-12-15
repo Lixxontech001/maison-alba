@@ -74,6 +74,7 @@ export interface OrderRecord {
   items: CartItem[];
   shippingAddress: ShippingAddress;
   deliveryMethod: DeliveryMethod;
+  giftNote?: string;
   subtotalUsd: number;
   subscriptionSavingsUsd: number;
   promoCode: AppliedPromo | null;

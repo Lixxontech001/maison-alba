@@ -18,13 +18,14 @@ export function CartDrawer() {
   const [promoInput, setPromoInput] = useState('');
   const [promoError, setPromoError] = useState<string | null>(null);
   const [giftNoteOpen, setGiftNoteOpen] = useState(false);
-  const [giftNote, setGiftNote] = useState('');
 
   const cartOpen = useUIStore((state) => state.cartOpen);
   const setCartOpen = useUIStore((state) => state.setCartOpen);
 
   const items = useCartStore((state) => state.items);
   const appliedPromo = useCartStore((state) => state.appliedPromo);
+  const giftNote = useCartStore((state) => state.giftNote);
+  const setGiftNote = useCartStore((state) => state.setGiftNote);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const applyPromoCode = useCartStore((state) => state.applyPromoCode);

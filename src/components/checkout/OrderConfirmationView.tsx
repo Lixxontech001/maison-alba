@@ -85,6 +85,20 @@ export function OrderConfirmationView({ order }: OrderConfirmationViewProps) {
               </p>
             </div>
 
+            {order.giftNote && (
+              <div className="border-t border-hairline pt-6">
+                <p className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+                  Gift Card Message
+                </p>
+                <p className="mt-2 font-sans text-[13px] italic leading-[1.6] text-espresso">
+                  &ldquo;{order.giftNote}&rdquo;
+                </p>
+                <p className="mt-1 font-sans text-[11px] text-stone">
+                  Hand-prepared on ivory cotton card with burgundy ribbon.
+                </p>
+              </div>
+            )}
+
             {order.shippingUsd === 0 && (
               <div className="border-l-2 border-sage bg-sand px-4 py-3">
                 <p className="font-sans text-[11px] font-medium uppercase tracking-[0.13em] text-sage">

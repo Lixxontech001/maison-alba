@@ -36,25 +36,6 @@ function FieldError({ error, id }: { error?: string; id: string }) {
   );
 }
 
-function FocusSheen({ focused }: { focused: boolean }) {
-  const prefersReducedMotion = useReducedMotion() === true;
-
-  return (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] overflow-hidden">
-      <motion.span
-        initial={false}
-        animate={
-          focused
-            ? { x: ['-100%', '100%'], opacity: [0, 1, 0] }
-            : { x: '-100%', opacity: 0 }
-        }
-        transition={{ duration: prefersReducedMotion ? 0 : 0.85, ease: EDITORIAL_EASE }}
-        className="block h-full w-full bg-gradient-to-r from-transparent via-champagne-light to-transparent"
-      />
-    </span>
-  );
-}
-
 function ValidBadge({ visible }: { visible: boolean }) {
   const prefersReducedMotion = useReducedMotion() === true;
 
@@ -131,12 +112,10 @@ export function LuxuryInput({
           error
             ? 'border-error bg-crisp'
             : focused
-              ? 'border-burgundy bg-crisp shadow-[0_10px_28px_-18px_rgba(62,14,24,0.35)]'
-              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne',
+              ? 'border-espresso bg-crisp'
+              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-espresso/45',
         )}
       >
-        <FocusSheen focused={focused} />
-
         <input
           id={id}
           value={value}
@@ -239,12 +218,10 @@ export function LuxurySelect({
           error
             ? 'border-error bg-crisp'
             : focused
-              ? 'border-burgundy bg-crisp shadow-[0_10px_28px_-18px_rgba(62,14,24,0.35)]'
-              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne',
+              ? 'border-espresso bg-crisp'
+              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-espresso/45',
         )}
       >
-        <FocusSheen focused={focused} />
-
         <label
           htmlFor={id}
           className={cn(
@@ -349,12 +326,10 @@ export function LuxuryTextarea({
           error
             ? 'border-error bg-crisp'
             : focused
-              ? 'border-burgundy bg-crisp shadow-[0_10px_28px_-18px_rgba(62,14,24,0.35)]'
-              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-champagne',
+              ? 'border-espresso bg-crisp'
+              : 'border-[#DDD4C7] bg-[#F7F3EC] hover:border-espresso/45',
         )}
       >
-        <FocusSheen focused={focused} />
-
         <textarea
           id={id}
           rows={rows}

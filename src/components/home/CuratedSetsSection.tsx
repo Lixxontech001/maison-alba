@@ -36,8 +36,8 @@ const SET_SUMMARIES: Record<string, { label: string; includes: string }> = {
     includes: 'Vitamin C Serum, Overnight Retinal & Everyday Moisturizer',
   },
   'maison-hammam-sanctuary-coffret': {
-    label: 'GIFT BOX',
-    includes: 'Black Soap Scrub, Rose Clay Mask, Argan Oil & Linen Cloth',
+    label: 'GIFT TRIO',
+    includes: 'Vitamin C Serum, Exfoliating Toner & Everyday Ceramide Cream',
   },
 };
 
@@ -98,23 +98,12 @@ export function CuratedSetsSection() {
     <section aria-labelledby="sets-heading" className="bg-alabaster">
       <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-              Gift Sets &amp; Kits
-            </p>
-            <h2
-              id="sets-heading"
-              className="mt-2 font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
-            >
-              <MaskReveal
-                lines={[
-                  <>
-                    Complete <em className="italic">Routines</em>
-                  </>,
-                ]}
-              />
-            </h2>
-          </div>
+          <h2
+            id="sets-heading"
+            className="font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
+          >
+            <MaskReveal lines={['Gift Sets & Kits']} />
+          </h2>
 
           <Button
             href="/collections/curated-sets-duos"

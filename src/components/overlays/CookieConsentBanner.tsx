@@ -27,16 +27,27 @@ export function CookieConsentBanner() {
   const prefersReducedMotion = useReducedMotion() === true;
 
   useEffect(() => {
+    const onOpenPrefs = () => {
+      setVisible(true);
+      setShowPrefs(true);
+    };
+    window.addEventListener('maison-alba:open-cookie-prefs', onOpenPrefs);
+
+    let timer: number | undefined;
     try {
-      if (window.localStorage.getItem(STORAGE_KEY)) {
-        return;
+      if (!window.localStorage.getItem(STORAGE_KEY)) {
+        timer = window.setTimeout(() => setVisible(true), 1200);
       }
     } catch {
-      return;
+      // Ignore storage errors
     }
 
-    const timer = window.setTimeout(() => setVisible(true), 1200);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.removeEventListener('maison-alba:open-cookie-prefs', onOpenPrefs);
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+      }
+    };
   }, []);
 
   const saveAndClose = (next: CookiePrefs) => {
