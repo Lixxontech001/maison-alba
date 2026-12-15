@@ -44,6 +44,7 @@ export interface AppliedPromo {
 export type SortOption = 'featured' | 'bestselling' | 'price-asc' | 'price-desc';
 
 export interface FilterState {
+  q?: string;
   category?: CategoryHandle;
   subcategory?: SubcategoryHandle;
   concern?: SkinConcernHandle;

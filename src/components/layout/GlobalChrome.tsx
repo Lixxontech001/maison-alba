@@ -8,6 +8,7 @@ import { WishlistDrawer } from './WishlistDrawer';
 import { Footer } from './Footer';
 import { PredictiveSearchDrawer } from '@/components/search/PredictiveSearchDrawer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
+import { PageTransition } from '@/components/ui/PageTransition';
 
 export interface GlobalChromeProps {
   children: ReactNode;
@@ -18,7 +19,7 @@ export function GlobalChrome({ children }: GlobalChromeProps) {
     <>
       <AnnouncementBar />
       <Header />
-      <main className="min-h-[60vh]">{children}</main>
+      <PageTransition>{children}</PageTransition>
       <Footer />
 
       <MobileNavDrawer />

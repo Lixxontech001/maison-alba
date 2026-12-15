@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import { getCartItemCount, useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
@@ -15,9 +15,15 @@ import { cn } from '@/lib/utils';
 export function Header() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [megaMenuFocus, setMegaMenuFocus] = useState<'shop' | 'concerns'>('shop');
   const closeTimerRef = useRef<number | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const items = useCartStore((state) => state.items);
   const savedHandles = useWishlistStore((state) => state.savedHandles);
@@ -31,12 +37,6 @@ export function Header() {
 
   useEffect(() => {
     setMounted(true);
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -91,20 +91,15 @@ export function Header() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      'relative inline-flex h-10 items-center whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-[1px] after:w-full after:origin-left after:bg-espresso after:transition-transform after:duration-300',
+      'relative inline-flex h-10 items-center whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-[1px] after:w-full after:origin-left after:transition-transform after:duration-300',
       active
-        ? 'text-burgundy after:scale-x-100 after:bg-burgundy'
-        : 'text-espresso after:scale-x-0 hover:text-burgundy hover:after:scale-x-100 hover:after:bg-burgundy',
+        ? 'text-burgundy after:scale-x-100 after:bg-champagne'
+        : 'text-espresso after:scale-x-0 after:bg-champagne hover:text-burgundy hover:after:scale-x-100',
     );
 
   return (
     <header
-      className={cn(
-        'sticky top-0 z-40 w-full border-b transition-colors duration-300',
-        isScrolled || megaMenuOpen
-          ? 'border-hairline bg-alabaster/95'
-          : 'border-hairline/60 bg-alabaster',
-      )}
+      className="sticky top-0 z-40 w-full border-b border-hairline bg-alabaster"
       onMouseLeave={scheduleMegaClose}
     >
       {/* Mobile Header (< lg) */}
@@ -122,7 +117,7 @@ export function Header() {
 
         <Link
           href="/"
-          className="whitespace-nowrap font-serif text-[18px] font-normal uppercase leading-none tracking-[0.22em] text-espresso sm:text-[21px] sm:tracking-[0.24em]"
+          className="whitespace-nowrap font-serif text-[18px] font-normal uppercase leading-none tracking-[0.22em] text-espresso outline-none transition-colors hover:text-burgundy focus:outline-none focus-visible:text-burgundy focus-visible:outline-none focus-visible:ring-0 sm:text-[21px] sm:tracking-[0.24em]"
         >
           MAISON ALBA
         </Link>
@@ -160,9 +155,12 @@ export function Header() {
       </div>
 
       {/* Desktop 3-Zone Symmetric Luxury Header (lg+) */}
-      <div className="mx-auto hidden h-[72px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 xl:px-12 lg:grid">
+      <div className="mx-auto hidden h-[72px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 lg:grid xl:px-12">
         {/* Left Zone */}
-        <nav aria-label="Primary shop navigation" className="flex items-center justify-start gap-6 xl:gap-8">
+        <nav
+          aria-label="Primary shop navigation"
+          className="flex items-center justify-start gap-6 xl:gap-8"
+        >
           <button
             type="button"
             aria-expanded={megaMenuOpen && megaMenuFocus === 'shop'}
@@ -208,10 +206,10 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* Center Zone: Wordmark */}
+        {/* Center Zone: Wordmark (Zero Focus Box) */}
         <Link
           href="/"
-          className="whitespace-nowrap font-serif text-[22px] font-normal uppercase leading-none tracking-[0.26em] text-espresso transition-colors hover:text-burgundy lg:text-[25px]"
+          className="whitespace-nowrap font-serif text-[22px] font-normal uppercase leading-none tracking-[0.26em] text-espresso outline-none transition-colors hover:text-burgundy focus:outline-none focus-visible:text-burgundy focus-visible:outline-none focus-visible:ring-0 lg:text-[25px]"
         >
           MAISON ALBA
         </Link>
@@ -250,7 +248,7 @@ export function Header() {
             <button
               type="button"
               onClick={openWishlist}
-              aria-label={`Open saved rituals${wishlistCount > 0 ? `, ${wishlistCount} saved` : ''}`}
+              aria-label={`Open saved items${wishlistCount > 0 ? `, ${wishlistCount} saved` : ''}`}
               className="relative flex h-10 w-10 items-center justify-center rounded-none text-espresso transition-colors hover:text-burgundy"
             >
               <Heart size={17} strokeWidth={1.25} aria-hidden="true" />
@@ -287,6 +285,13 @@ export function Header() {
           </div>
         </div>
       </div>
+
+      {/* Ultra-Thin Champagne Gold Scroll Progress Bar */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progressScale }}
+        className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-champagne"
+      />
 
       {/* Desktop 4-Column Mega-Menu */}
       <MegaMenu

@@ -88,11 +88,14 @@ export function isSubcategoryCompatibleWithCategory(
 export function parseFilterParams(
   source: URLSearchParams | Record<string, string | string[] | undefined>,
 ): FilterState {
+  const rawQuery = readParam(source, 'q');
   const rawCategory = readParam(source, 'category');
   const rawSubcategory = readParam(source, 'subcategory');
   const rawConcern = readParam(source, 'concern');
   const rawRoutine = readParam(source, 'routine');
   const rawSort = readParam(source, 'sort');
+
+  const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : undefined;
 
   const category =
     rawCategory && VALID_CATEGORIES.has(rawCategory)
@@ -121,6 +124,7 @@ export function parseFilterParams(
     rawSort && VALID_SORTS.has(rawSort) ? (rawSort as SortOption) : 'featured';
 
   return {
+    q,
     category,
     subcategory,
     concern,
@@ -132,6 +136,9 @@ export function parseFilterParams(
 export function serializeFilterParams(filters: FilterState): URLSearchParams {
   const params = new URLSearchParams();
 
+  if (filters.q && filters.q.trim().length > 0) {
+    params.set('q', filters.q.trim());
+  }
   if (filters.category) {
     params.set('category', filters.category);
   }
@@ -180,7 +187,17 @@ export function filterAndSortProducts(
   products: readonly Product[],
   filters: FilterState,
 ): Product[] {
+  const trimmedQuery = filters.q?.trim() ?? '';
+  const searchScores = new Map<string, number>();
+
   const filtered = products.filter((product) => {
+    if (trimmedQuery) {
+      const score = scoreProductSearch(product, trimmedQuery);
+      if (score <= 0) {
+        return false;
+      }
+      searchScores.set(product.id, score);
+    }
     if (filters.category && product.categoryHandle !== filters.category) {
       return false;
     }
@@ -215,7 +232,14 @@ export function filterAndSortProducts(
       break;
     case 'featured':
     default:
-      sorted.sort((a, b) => a.bestsellerRank - b.bestsellerRank);
+      if (trimmedQuery) {
+        sorted.sort((a, b) => {
+          const diff = (searchScores.get(b.id) ?? 0) - (searchScores.get(a.id) ?? 0);
+          return diff !== 0 ? diff : a.bestsellerRank - b.bestsellerRank;
+        });
+      } else {
+        sorted.sort((a, b) => a.bestsellerRank - b.bestsellerRank);
+      }
       break;
   }
 

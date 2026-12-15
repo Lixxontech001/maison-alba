@@ -87,15 +87,15 @@ export function ProductCard({ product, priority = false, className }: ProductCar
             alt={product.featuredImage.altText}
             fill
             priority={priority}
-            sizes="(max-width: 639px) 76vw, (max-width: 1023px) 33vw, 25vw"
-            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
+            className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
           <Image
             src={product.hoverImage.url}
             alt={product.hoverImage.altText}
             fill
-            sizes="(max-width: 639px) 76vw, (max-width: 1023px) 33vw, 25vw"
-            className="object-cover opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
+            sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
+            className="object-cover opacity-0 transition-opacity duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
           />
         </Link>
 

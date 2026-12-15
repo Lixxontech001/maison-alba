@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { DeliveryMethod, OrderRecord, ShippingAddress } from '@/types/commerce';
 import { SHIPPING_METHOD_META, SHIPPING_RATES_USD, formatPrice } from '@/lib/currency';
 import { getCartSummary, useCartStore } from '@/store/useCartStore';
 import { useCurrencyStore } from '@/store/useCurrencyStore';
 import { generateOrderReference, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { LuxuryInput, LuxurySelect } from '@/components/ui/LuxuryField';
 import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import { OrderSummaryPanel } from './OrderSummaryPanel';
 import { OrderConfirmationView } from './OrderConfirmationView';
@@ -74,14 +75,14 @@ export function CheckoutClient() {
   if (mounted && safeItems.length === 0) {
     return (
       <section className="mx-auto flex min-h-[60vh] max-w-[1440px] flex-col items-start justify-center px-5 py-20 sm:px-8 lg:px-12">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
           Checkout Unavailable
         </p>
         <h1 className="mt-3 font-serif text-[36px] font-normal leading-tight text-espresso sm:text-[48px]">
           Your shopping bag is currently empty.
         </h1>
         <p className="mt-4 max-w-md font-sans text-[14px] leading-[1.65] text-stone">
-          Add one or more formulations to your ritual bag before proceeding to dispatch.
+          Add one or more formulas to your bag before proceeding to checkout.
         </p>
         <Button href="/shop" variant="primary" className="mt-8">
           Explore the Collection
@@ -126,7 +127,7 @@ export function CheckoutClient() {
       nextErrors.lastName = 'Last name is required.';
     }
     if (address.phone.trim().length < 7) {
-      nextErrors.phone = 'Enter a valid contact phone number.';
+      nextErrors.phone = 'Enter a valid contact telephone number.';
     }
     if (!address.addressLine1.trim()) {
       nextErrors.addressLine1 = 'Street address is required.';
@@ -158,7 +159,7 @@ export function CheckoutClient() {
       nextErrors.cardExpiry = 'Use MM/YY format.';
     }
     if (!/^\d{3,4}$/.test(cardCvc.trim())) {
-      nextErrors.cardCvc = 'Enter a 3 or 4 digit security code.';
+      nextErrors.cardCvc = 'Enter 3 or 4 digits.';
     }
 
     setErrors(nextErrors);
@@ -202,10 +203,6 @@ export function CheckoutClient() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
-  const labelClass =
-    'mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75';
-
   const stageSteps: Array<{ num: CheckoutStage; label: string }> = [
     { num: 1, label: 'Information' },
     { num: 2, label: 'Delivery' },
@@ -215,14 +212,14 @@ export function CheckoutClient() {
   return (
     <section className="mx-auto max-w-[1440px] px-5 pt-8 pb-12 sm:px-8 sm:pt-12 sm:pb-14 lg:px-12 lg:pt-14 lg:pb-16">
       <header className="mb-10">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
           MAISON ALBA · Checkout
         </p>
         <h1 className="mt-2 font-serif text-[34px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[46px]">
           Complete Your Order
         </h1>
 
-        <ol className="mt-7 flex flex-wrap items-center gap-7">
+        <ol className="mt-7 flex flex-wrap items-center gap-6 sm:gap-8">
           {stageSteps.map((step) => {
             const isActive = stage === step.num;
             const isCompleted = stage > step.num;
@@ -241,7 +238,7 @@ export function CheckoutClient() {
                         : 'cursor-default text-stone/55',
                   )}
                 >
-                  <span className="font-mono text-[10px] tabular-nums">
+                  <span className="font-mono text-[10px] tabular-nums text-champagne">
                     {isCompleted ? (
                       <Check size={12} strokeWidth={1.5} aria-hidden="true" />
                     ) : (
@@ -255,7 +252,7 @@ export function CheckoutClient() {
           })}
         </ol>
 
-        {/* Animated Burgundy Step Progress Bar */}
+        {/* Animated Champagne Gold & Burgundy Step Progress Bar */}
         <div
           aria-hidden="true"
           className="relative mt-3 h-[2px] w-full overflow-hidden bg-hairline"
@@ -264,13 +261,12 @@ export function CheckoutClient() {
             initial={false}
             animate={{ scaleX: stage / 3 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: EDITORIAL_EASE }}
-            className="h-full w-full origin-left bg-burgundy"
+            className="h-full w-full origin-left bg-champagne"
           />
         </div>
       </header>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Open-Canvas Main Checkout Flow (Zero White Box Wrapper) */}
         <div className="lg:col-span-7">
           <div className="lg:hidden">
             <OrderSummaryPanel
@@ -295,197 +291,121 @@ export function CheckoutClient() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-email" className={labelClass}>
-                    Email Address
-                  </label>
-                  <input
-                    id="checkout-email"
-                    type="email"
-                    value={address.email}
-                    onChange={(e) => updateAddressField('email', e.target.value)}
-                    placeholder="you@domain.com"
-                    autoComplete="email"
-                    className={inputClass('email')}
-                  />
-                  {errors.email && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">{errors.email}</p>
-                  )}
-                </div>
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+                <LuxuryInput
+                  id="checkout-email"
+                  label="Email Address"
+                  type="email"
+                  value={address.email}
+                  onChange={(e) => updateAddressField('email', e.target.value)}
+                  hint="you@domain.com"
+                  autoComplete="email"
+                  error={errors.email}
+                  wrapperClassName="col-span-2"
+                />
 
-                <div>
-                  <label htmlFor="checkout-firstName" className={labelClass}>
-                    First Name
-                  </label>
-                  <input
-                    id="checkout-firstName"
-                    type="text"
-                    value={address.firstName}
-                    onChange={(e) => updateAddressField('firstName', e.target.value)}
-                    autoComplete="given-name"
-                    className={inputClass('firstName')}
-                  />
-                  {errors.firstName && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.firstName}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-firstName"
+                  label="First Name"
+                  type="text"
+                  value={address.firstName}
+                  onChange={(e) => updateAddressField('firstName', e.target.value)}
+                  autoComplete="given-name"
+                  error={errors.firstName}
+                />
 
-                <div>
-                  <label htmlFor="checkout-lastName" className={labelClass}>
-                    Last Name
-                  </label>
-                  <input
-                    id="checkout-lastName"
-                    type="text"
-                    value={address.lastName}
-                    onChange={(e) => updateAddressField('lastName', e.target.value)}
-                    autoComplete="family-name"
-                    className={inputClass('lastName')}
-                  />
-                  {errors.lastName && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.lastName}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-lastName"
+                  label="Last Name"
+                  type="text"
+                  value={address.lastName}
+                  onChange={(e) => updateAddressField('lastName', e.target.value)}
+                  autoComplete="family-name"
+                  error={errors.lastName}
+                />
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-phone" className={labelClass}>
-                    Telephone
-                  </label>
-                  <input
-                    id="checkout-phone"
-                    type="tel"
-                    value={address.phone}
-                    onChange={(e) => updateAddressField('phone', e.target.value)}
-                    placeholder="+974 / +1"
-                    autoComplete="tel"
-                    className={inputClass('phone')}
-                  />
-                  {errors.phone && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">{errors.phone}</p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-phone"
+                  label="Telephone"
+                  type="tel"
+                  value={address.phone}
+                  onChange={(e) => updateAddressField('phone', e.target.value)}
+                  hint="+974 / +1"
+                  autoComplete="tel"
+                  error={errors.phone}
+                  wrapperClassName="col-span-2 sm:col-span-1"
+                />
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-country" className={labelClass}>
-                    Country / Region
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="checkout-country"
-                      value={address.country}
-                      onChange={(e) =>
-                        updateAddressField(
-                          'country',
-                          e.target.value as ShippingAddress['country'],
-                        )
-                      }
-                      className="input-luxury cursor-pointer appearance-none pr-10"
-                    >
-                      {COUNTRIES.map((country) => (
-                        <option key={country} value={country}>
-                          {country}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      size={14}
-                      strokeWidth={1.25}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
-                    />
-                  </div>
-                </div>
+                <LuxurySelect
+                  id="checkout-country"
+                  label="Country / Region"
+                  value={address.country}
+                  onChange={(e) =>
+                    updateAddressField(
+                      'country',
+                      e.target.value as ShippingAddress['country'],
+                    )
+                  }
+                  wrapperClassName="col-span-2 sm:col-span-1"
+                >
+                  {COUNTRIES.map((country) => (
+                    <option key={country} value={country}>
+                      {country}
+                    </option>
+                  ))}
+                </LuxurySelect>
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-address1" className={labelClass}>
-                    Street Address
-                  </label>
-                  <input
-                    id="checkout-address1"
-                    type="text"
-                    value={address.addressLine1}
-                    onChange={(e) => updateAddressField('addressLine1', e.target.value)}
-                    autoComplete="address-line1"
-                    className={inputClass('addressLine1')}
-                  />
-                  {errors.addressLine1 && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.addressLine1}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-address1"
+                  label="Street Address"
+                  type="text"
+                  value={address.addressLine1}
+                  onChange={(e) => updateAddressField('addressLine1', e.target.value)}
+                  autoComplete="address-line1"
+                  error={errors.addressLine1}
+                  wrapperClassName="col-span-2"
+                />
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-address2" className={labelClass}>
-                    Apartment, Villa, or Suite (Optional)
-                  </label>
-                  <input
-                    id="checkout-address2"
-                    type="text"
-                    value={address.addressLine2 ?? ''}
-                    onChange={(e) => updateAddressField('addressLine2', e.target.value)}
-                    autoComplete="address-line2"
-                    className={inputClass('addressLine2')}
-                  />
-                </div>
+                <LuxuryInput
+                  id="checkout-address2"
+                  label="Apartment, Villa, or Suite (Optional)"
+                  type="text"
+                  value={address.addressLine2 ?? ''}
+                  onChange={(e) => updateAddressField('addressLine2', e.target.value)}
+                  autoComplete="address-line2"
+                  wrapperClassName="col-span-2"
+                />
 
-                <div>
-                  <label htmlFor="checkout-city" className={labelClass}>
-                    City
-                  </label>
-                  <input
-                    id="checkout-city"
-                    type="text"
-                    value={address.city}
-                    onChange={(e) => updateAddressField('city', e.target.value)}
-                    autoComplete="address-level2"
-                    className={inputClass('city')}
-                  />
-                  {errors.city && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">{errors.city}</p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-city"
+                  label="City"
+                  type="text"
+                  value={address.city}
+                  onChange={(e) => updateAddressField('city', e.target.value)}
+                  autoComplete="address-level2"
+                  error={errors.city}
+                />
 
-                <div>
-                  <label htmlFor="checkout-region" className={labelClass}>
-                    State / Province / Municipality
-                  </label>
-                  <input
-                    id="checkout-region"
-                    type="text"
-                    value={address.region}
-                    onChange={(e) => updateAddressField('region', e.target.value)}
-                    autoComplete="address-level1"
-                    className={inputClass('region')}
-                  />
-                  {errors.region && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">{errors.region}</p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-postalCode"
+                  label="Postal / Zone Code"
+                  type="text"
+                  value={address.postalCode}
+                  onChange={(e) => updateAddressField('postalCode', e.target.value)}
+                  autoComplete="postal-code"
+                  error={errors.postalCode}
+                />
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-postalCode" className={labelClass}>
-                    Postal / Zone Code
-                  </label>
-                  <input
-                    id="checkout-postalCode"
-                    type="text"
-                    value={address.postalCode}
-                    onChange={(e) => updateAddressField('postalCode', e.target.value)}
-                    autoComplete="postal-code"
-                    className={inputClass('postalCode')}
-                  />
-                  {errors.postalCode && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.postalCode}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-region"
+                  label="State / Province / Municipality"
+                  type="text"
+                  value={address.region}
+                  onChange={(e) => updateAddressField('region', e.target.value)}
+                  autoComplete="address-level1"
+                  error={errors.region}
+                  wrapperClassName="col-span-2"
+                />
               </div>
 
               <div className="pt-2">
@@ -501,7 +421,7 @@ export function CheckoutClient() {
             <div className="space-y-8">
               <div className="flex items-start justify-between gap-4 border-b border-hairline pb-5">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-champagne">
                     Shipping To
                   </p>
                   <p className="mt-1 font-sans text-[13px] text-espresso">
@@ -529,7 +449,11 @@ export function CheckoutClient() {
                 </p>
               </div>
 
-              <div className="divide-y divide-hairline border-y border-hairline" role="radiogroup" aria-label="Delivery method">
+              <div
+                className="divide-y divide-hairline border-y border-hairline"
+                role="radiogroup"
+                aria-label="Delivery method"
+              >
                 {(['standard', 'express'] as DeliveryMethod[]).map((method) => {
                   const meta = SHIPPING_METHOD_META[method];
                   const selected = deliveryMethod === method;
@@ -545,7 +469,7 @@ export function CheckoutClient() {
                       aria-checked={selected}
                       onClick={() => setDeliveryMethod(method)}
                       className={cn(
-                        'flex w-full items-start justify-between gap-4 py-5 px-2 text-left transition-colors',
+                        'flex w-full items-start justify-between gap-4 px-3 py-5 text-left transition-colors',
                         selected ? 'bg-burgundy-tint/60' : 'hover:bg-sand/50',
                       )}
                     >
@@ -639,98 +563,66 @@ export function CheckoutClient() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-cardName" className={labelClass}>
-                    Name on Card
-                  </label>
-                  <input
-                    id="checkout-cardName"
-                    type="text"
-                    value={cardName}
-                    onChange={(e) => {
-                      setCardName(e.target.value);
-                      clearError('cardName');
-                    }}
-                    placeholder="Full name"
-                    className={inputClass('cardName')}
-                  />
-                  {errors.cardName && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.cardName}
-                    </p>
-                  )}
-                </div>
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+                <LuxuryInput
+                  id="checkout-cardName"
+                  label="Name on Card"
+                  type="text"
+                  value={cardName}
+                  onChange={(e) => {
+                    setCardName(e.target.value);
+                    clearError('cardName');
+                  }}
+                  error={errors.cardName}
+                  wrapperClassName="col-span-2"
+                />
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="checkout-cardNumber" className={labelClass}>
-                    Card Number
-                  </label>
-                  <input
-                    id="checkout-cardNumber"
-                    type="text"
-                    inputMode="numeric"
-                    value={cardNumber}
-                    onChange={(e) => {
-                      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
-                      setCardNumber(digits.replace(/(\d{4})(?=\d)/g, '$1 '));
-                      clearError('cardNumber');
-                    }}
-                    placeholder="4532 0192 8410 3842"
-                    className={cn(inputClass('cardNumber'), 'font-mono tracking-[0.06em]')}
-                  />
-                  {errors.cardNumber && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.cardNumber}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-cardNumber"
+                  label="Card Number"
+                  type="text"
+                  inputMode="numeric"
+                  value={cardNumber}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+                    setCardNumber(digits.replace(/(\d{4})(?=\d)/g, '$1 '));
+                    clearError('cardNumber');
+                  }}
+                  hint="4532 0192 8410 3842"
+                  className="font-mono tracking-[0.06em]"
+                  error={errors.cardNumber}
+                  wrapperClassName="col-span-2"
+                />
 
-                <div>
-                  <label htmlFor="checkout-cardExpiry" className={labelClass}>
-                    Expiration (MM/YY)
-                  </label>
-                  <input
-                    id="checkout-cardExpiry"
-                    type="text"
-                    inputMode="numeric"
-                    value={cardExpiry}
-                    onChange={(e) => {
-                      setCardExpiry(e.target.value);
-                      clearError('cardExpiry');
-                    }}
-                    placeholder="08/29"
-                    className={cn(inputClass('cardExpiry'), 'font-mono')}
-                  />
-                  {errors.cardExpiry && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.cardExpiry}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-cardExpiry"
+                  label="Expiry (MM/YY)"
+                  type="text"
+                  inputMode="numeric"
+                  value={cardExpiry}
+                  onChange={(e) => {
+                    setCardExpiry(e.target.value);
+                    clearError('cardExpiry');
+                  }}
+                  hint="08/29"
+                  className="font-mono"
+                  error={errors.cardExpiry}
+                />
 
-                <div>
-                  <label htmlFor="checkout-cardCvc" className={labelClass}>
-                    Security Code
-                  </label>
-                  <input
-                    id="checkout-cardCvc"
-                    type="text"
-                    inputMode="numeric"
-                    value={cardCvc}
-                    onChange={(e) => {
-                      setCardCvc(e.target.value);
-                      clearError('cardCvc');
-                    }}
-                    placeholder="412"
-                    className={cn(inputClass('cardCvc'), 'font-mono')}
-                  />
-                  {errors.cardCvc && (
-                    <p className="mt-1.5 font-sans text-[11px] text-error">
-                      {errors.cardCvc}
-                    </p>
-                  )}
-                </div>
+                <LuxuryInput
+                  id="checkout-cardCvc"
+                  label="Security Code"
+                  type="text"
+                  inputMode="numeric"
+                  value={cardCvc}
+                  onChange={(e) => {
+                    setCardCvc(e.target.value);
+                    clearError('cardCvc');
+                  }}
+                  hint="412"
+                  className="font-mono"
+                  error={errors.cardCvc}
+                />
               </div>
 
               <div className="space-y-3 pt-2">

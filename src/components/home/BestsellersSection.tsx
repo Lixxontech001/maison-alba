@@ -13,14 +13,9 @@ export function BestsellersSection() {
     >
       <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center justify-between gap-4 sm:justify-start">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-              01–04 · Bestsellers
-            </p>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone md:hidden">
-              Swipe →
-            </span>
-          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+            01–04 · Bestsellers
+          </p>
           <h2
             id="bestsellers-heading"
             className="mt-2 font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
@@ -40,13 +35,10 @@ export function BestsellersSection() {
         </Button>
       </div>
 
-      {/* Mobile horizontal snap-scroll rail / Desktop 4-column grid */}
-      <StaggerGrid className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mt-10 md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-x-8">
+      {/* Balanced 2-Column Mobile Grid / 4-Column Desktop Grid */}
+      <StaggerGrid className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-9 sm:mt-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-7">
         {bestsellers.map((product) => (
-          <StaggerItem
-            key={product.id}
-            className="h-full w-[76vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none"
-          >
+          <StaggerItem key={product.id} className="h-full">
             <ProductCard product={product} />
           </StaggerItem>
         ))}

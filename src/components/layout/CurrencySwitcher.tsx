@@ -88,10 +88,10 @@ export function CurrencySwitcher({
                   'relative min-h-[32px] pb-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors',
                   isActive
                     ? theme === 'dark'
-                      ? 'text-alabaster'
+                      ? 'text-champagne-light'
                       : 'text-espresso'
                     : theme === 'dark'
-                      ? 'text-[#A89F96] hover:text-alabaster'
+                      ? 'text-alabaster/70 hover:text-alabaster'
                       : 'text-stone hover:text-espresso',
                 )}
               >
@@ -101,7 +101,7 @@ export function CurrencySwitcher({
                     layoutId={layoutId}
                     className={cn(
                       'absolute inset-x-0 bottom-0 h-[1.5px]',
-                      theme === 'dark' ? 'bg-alabaster' : 'bg-burgundy',
+                      theme === 'dark' ? 'bg-champagne-light' : 'bg-champagne',
                     )}
                   />
                 )}

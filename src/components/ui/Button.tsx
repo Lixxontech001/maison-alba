@@ -12,15 +12,15 @@ export type ButtonSize = 'default' | 'sm';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-burgundy text-alabaster hover:bg-burgundy-dark border border-burgundy hover:border-burgundy-dark active:scale-[0.985]',
+    'relative overflow-hidden bg-burgundy text-alabaster border border-burgundy hover:bg-burgundy-dark hover:border-burgundy-dark active:scale-[0.98] before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-[#E6D3B3]/20 before:to-transparent before:transition-transform before:duration-700 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:translate-x-full',
   secondary:
-    'relative overflow-hidden bg-transparent text-espresso border border-espresso hover:text-alabaster active:scale-[0.985] before:absolute before:inset-0 before:-z-0 before:origin-left before:scale-x-0 before:bg-espresso before:transition-transform before:duration-[350ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100',
+    'relative overflow-hidden bg-transparent text-espresso border border-espresso hover:text-alabaster active:scale-[0.98] before:absolute before:inset-0 before:z-0 before:origin-left before:scale-x-0 before:bg-espresso before:transition-transform before:duration-[350ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100',
   'secondary-light':
-    'relative overflow-hidden bg-transparent text-alabaster border border-alabaster/40 hover:border-alabaster hover:text-espresso active:scale-[0.985] before:absolute before:inset-0 before:-z-0 before:origin-left before:scale-x-0 before:bg-alabaster before:transition-transform before:duration-[350ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100',
+    'relative overflow-hidden bg-transparent text-alabaster border border-champagne-light/60 hover:border-alabaster hover:text-burgundy active:scale-[0.98] before:absolute before:inset-0 before:z-0 before:origin-left before:scale-x-0 before:bg-alabaster before:transition-transform before:duration-[350ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100',
   tertiary:
-    'relative overflow-hidden bg-crisp text-espresso border border-hairline hover:border-espresso active:scale-[0.985] before:absolute before:inset-0 before:-z-0 before:origin-left before:scale-x-0 before:bg-sand before:transition-transform before:duration-[350ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100',
+    'relative overflow-hidden bg-crisp text-espresso border border-hairline hover:border-espresso active:scale-[0.98] before:absolute before:inset-0 before:z-0 before:origin-left before:scale-x-0 before:bg-sand before:transition-transform before:duration-[350ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100',
   editorial:
-    'link-editorial bg-transparent text-espresso border-0 border-b border-espresso/40 px-0 pb-1 h-auto hover:text-burgundy hover:border-burgundy',
+    'link-editorial bg-transparent text-espresso border-0 border-b border-espresso/40 px-0 pb-1 h-auto hover:text-burgundy hover:border-champagne',
 };
 
 const SIZE_CLASSES: Record<ButtonVariant, Record<ButtonSize, string>> = {
@@ -76,10 +76,7 @@ type ButtonAsLink = BaseButtonProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 export function Button(props: ButtonProps) {
-  const wrapsInner =
-    props.variant === 'secondary' ||
-    props.variant === 'secondary-light' ||
-    props.variant === 'tertiary';
+  const wrapsInner = props.variant !== 'editorial';
 
   if (typeof props.href === 'string') {
     const {

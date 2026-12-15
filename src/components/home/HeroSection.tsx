@@ -1,144 +1,436 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { getProductByHandle } from '@/data/catalog';
 import { Button } from '@/components/ui/Button';
-import { EDITORIAL_EASE, MaskReveal, ParallaxFrame } from '@/components/ui/MotionPrimitives';
+import { Price } from '@/components/ui/Price';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
+import { cn } from '@/lib/utils';
+
+interface CampaignChapter {
+  index: string;
+  shortLabel: string;
+  eyebrow: string;
+  titleLines: [string, string];
+  subtitle: string;
+  ctaLabel: string;
+  ctaHref: string;
+  desktopImage: string;
+  mobileImage: string;
+  alt: string;
+  featuredHandle: string;
+  featuredLabel: string;
+}
+
+const CHAPTER_DURATION_MS = 6500;
+const SWIPE_THRESHOLD_PX = 40;
+
+const CHAPTERS: CampaignChapter[] = [
+  {
+    index: '01',
+    shortLabel: 'Precision',
+    eyebrow: 'SIGNATURE FORMULATIONS',
+    titleLines: ['Clinical Precision,', 'Elevated.'],
+    subtitle:
+      'High-potency dermatological actives balanced with cold-pressed botanicals.',
+    ctaLabel: 'Explore the Collection',
+    ctaHref: '/shop',
+    desktopImage: '/images/hero-desktop.jpg',
+    mobileImage: '/images/hero-mobile.jpg',
+    alt: 'MAISON ALBA serum dropper, frosted ceramide jar, and essence bottle on warm travertine stone',
+    featuredHandle: '20-vitamin-c-ferulic-radiance-concentrate',
+    featuredLabel: '20% Vitamin C Concentrate',
+  },
+  {
+    index: '02',
+    shortLabel: 'Actives',
+    eyebrow: 'DISCLOSED CONCENTRATIONS',
+    titleLines: ['Pure Actives,', 'Calm Barriers.'],
+    subtitle:
+      '20% stabilized L-ascorbic acid and encapsulated retinaldehyde with zero synthetic fragrance.',
+    ctaLabel: 'View Clinical Serums',
+    ctaHref: '/collections/clinical-serums-actives',
+    desktopImage: '/images/editorial-philosophy.jpg',
+    mobileImage: '/images/editorial-philosophy.jpg',
+    alt: 'Golden clinical serum suspended from a glass pipette above a beaker on warm travertine',
+    featuredHandle: 'encapsulated-retinaldehyde-night-serum',
+    featuredLabel: '0.1% Encapsulated Retinal',
+  },
+  {
+    index: '03',
+    shortLabel: 'Hammam',
+    eyebrow: 'BODY & HAMMAM',
+    titleLines: ['The Modern', 'Hammam Ritual.'],
+    subtitle:
+      'Cold-pressed Moroccan argan, Atlas cedarwood, and Damask rose mineral clays.',
+    ctaLabel: 'Explore Body & Hammam',
+    ctaHref: '/collections/body-hammam-rituals',
+    desktopImage: '/images/editorial-partners.jpg',
+    mobileImage: '/images/editorial-partners.jpg',
+    alt: 'MAISON ALBA botanical body oils and hammam jars styled inside a sunlit travertine spa suite',
+    featuredHandle: 'argan-neroli-dry-body-oil',
+    featuredLabel: 'Argan & Neroli Dry Body Oil',
+  },
+];
 
 export function HeroSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const advance = useCallback(() => {
+    setActiveIndex((current) => (current + 1) % CHAPTERS.length);
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setActiveIndex((current) => (current === 0 ? CHAPTERS.length - 1 : current - 1));
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) {
+      return;
+    }
+    const timer = window.setTimeout(advance, CHAPTER_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isPaused, prefersReducedMotion, advance]);
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartXRef.current;
+    const endX = event.changedTouches[0]?.clientX;
+    touchStartXRef.current = null;
+    if (startX === null || typeof endX !== 'number') {
+      return;
+    }
+    const deltaX = endX - startX;
+    if (deltaX <= -SWIPE_THRESHOLD_PX) {
+      advance();
+    } else if (deltaX >= SWIPE_THRESHOLD_PX) {
+      goPrev();
+    }
+  };
+
+  const activeChapter = CHAPTERS[activeIndex] ?? CHAPTERS[0];
+  const featuredProduct = getProductByHandle(activeChapter.featuredHandle);
+  const featuredPrice = featuredProduct?.variants[0]?.price.amount;
 
   return (
     <section
-      aria-label="MAISON ALBA hero"
-      className="relative w-full overflow-hidden border-b border-hairline bg-obsidian md:bg-sand"
+      aria-label="MAISON ALBA campaign showcase"
+      className="w-full overflow-hidden border-b border-hairline bg-alabaster"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Mobile Full-Bleed Campaign Hero (< md) */}
-      <div className="relative h-[calc(100svh-56px)] min-h-[540px] max-h-[760px] w-full md:hidden">
-        <ParallaxFrame className="absolute inset-0 h-full w-full">
-          <Image
-            src="/images/hero-mobile.jpg"
-            alt="MAISON ALBA serum dropper and frosted ceramide jar on travertine stone"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </ParallaxFrame>
-
+      {/* Mobile Editorial Magazine Hero (< lg) — Unobstructed Top Photo + Sculpted Ivory Panel */}
+      <div className="flex min-h-[calc(100svh-88px)] flex-col bg-alabaster lg:hidden">
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161312]/80 via-[#161312]/25 to-transparent"
-        />
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative aspect-[10/9] w-full overflow-hidden bg-sand select-none"
+        >
+          <AnimatePresence mode="sync" initial={false}>
+            <motion.div
+              key={`m-img-${activeChapter.index}`}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.07 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1 }
+              }
+              exit={{ opacity: 0 }}
+              transition={{
+                opacity: { duration: prefersReducedMotion ? 0 : 0.75, ease: EDITORIAL_EASE },
+                scale: { duration: prefersReducedMotion ? 0 : 7, ease: 'easeOut' },
+              }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={activeChapter.mobileImage}
+                alt={activeChapter.alt}
+                fill
+                priority={activeIndex === 0}
+                draggable={false}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </motion.div>
+          </AnimatePresence>
 
-        <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-10">
-          <h1 className="font-serif text-[40px] font-normal leading-[1.03] tracking-[-0.025em] text-alabaster">
-            <MaskReveal
-              immediate
-              lines={[
-                'Clinical Skincare,',
-                <em key="pared" className="italic">
-                  Pared Back.
-                </em>,
-              ]}
-            />
-          </h1>
-
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22, ease: EDITORIAL_EASE }}
-            className="mt-3 max-w-[310px] font-sans text-[14px] leading-[1.55] text-alabaster/85"
+          {/* Sleek 2px Champagne Gold Chapter Progress Strip Along Bottom Edge */}
+          <div
+            className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-3 gap-[2px] bg-alabaster/30"
+            role="tablist"
+            aria-label="Campaign chapters"
           >
-            Proven active percentages paired with cold-pressed botanicals.
-          </motion.p>
-
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.34, ease: EDITORIAL_EASE }}
-            className="mt-6 flex flex-col gap-4"
-          >
-            <Button href="/shop" variant="primary" fullWidth>
-              Shop All
-            </Button>
-          </motion.div>
-
-          {/* Animated Vertical Hairline Scroll Cue */}
-          <div className="mt-6 flex justify-center" aria-hidden="true">
-            <span className="relative h-8 w-[1px] overflow-hidden bg-alabaster/25">
-              {!prefersReducedMotion && (
-                <motion.span
-                  className="absolute inset-x-0 top-0 h-1/2 bg-alabaster"
-                  animate={{ y: ['-100%', '200%'] }}
-                  transition={{
-                    duration: 1.9,
-                    repeat: Infinity,
-                    ease: 'linear',
-                  }}
-                />
-              )}
-            </span>
+            {CHAPTERS.map((chapter, idx) => {
+              const isActive = idx === activeIndex;
+              const isPast = idx < activeIndex;
+              return (
+                <button
+                  key={chapter.index}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Chapter ${chapter.index}: ${chapter.shortLabel}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className="relative h-[3px] w-full overflow-hidden bg-alabaster/40"
+                >
+                  {isActive && !isPaused && !prefersReducedMotion ? (
+                    <motion.span
+                      key={`m-bar-${activeIndex}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: CHAPTER_DURATION_MS / 1000, ease: 'linear' }}
+                      className="block h-full w-full origin-left bg-champagne"
+                    />
+                  ) : (
+                    <span
+                      className={cn(
+                        'block h-full w-full origin-left bg-champagne transition-transform duration-300',
+                        isActive || isPast ? 'scale-x-100' : 'scale-x-0',
+                      )}
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
+        </div>
+
+        {/* Sculpted Warm Ivory Copy Block */}
+        <div className="flex flex-1 flex-col justify-center px-5 pt-6 pb-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`m-copy-${activeChapter.index}`}
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.42, ease: EDITORIAL_EASE }}
+            >
+              <div className="flex items-center justify-between gap-4">
+                <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+                  <span aria-hidden="true" className="block h-[1px] w-5 bg-champagne" />
+                  {activeChapter.eyebrow}
+                </p>
+                <span className="font-mono text-[10px] tabular-nums tracking-[0.12em] text-stone">
+                  {activeChapter.index} / 03
+                </span>
+              </div>
+
+              <h1 className="mt-3 font-serif text-[34px] font-normal leading-[1.08] tracking-[-0.025em] text-espresso">
+                {activeChapter.titleLines[0]}{' '}
+                <em className="italic">{activeChapter.titleLines[1]}</em>
+              </h1>
+
+              <p className="mt-2.5 line-clamp-2 font-sans text-[13.5px] leading-[1.58] text-stone">
+                {activeChapter.subtitle}
+              </p>
+
+              <div className="mt-6 flex flex-col items-start gap-4">
+                <Button href={activeChapter.ctaHref} variant="primary" fullWidth>
+                  {activeChapter.ctaLabel}
+                </Button>
+                <Button href="/our-standard" variant="editorial">
+                  Our Standard
+                </Button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Desktop Full-Bleed Campaign Hero (md+) */}
-      <div className="relative hidden h-[calc(100svh-72px)] min-h-[640px] max-h-[860px] w-full md:block">
-        <ParallaxFrame className="absolute inset-0 h-full w-full">
-          <Image
-            src="/images/hero-desktop.jpg"
-            alt="MAISON ALBA serum dropper, ceramide jar, and essence bottle arranged on warm travertine stone"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right"
-          />
-        </ParallaxFrame>
+      {/* Desktop Architectural 5/7 Split Campaign Hero (lg+) */}
+      <div className="hidden min-h-[640px] max-h-[820px] grid-cols-12 bg-alabaster lg:grid lg:h-[calc(100svh-108px)]">
+        {/* Left 5 Columns: Editorial Stage */}
+        <div className="col-span-5 flex flex-col justify-between bg-alabaster px-10 py-10 xl:px-16 xl:py-12">
+          {/* Top: Champagne Hairline + Counter + Chapter Switcher */}
+          <div className="flex items-center justify-between gap-4 border-b border-hairline pb-4">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="block h-[1px] w-6 bg-champagne" />
+              <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-champagne">
+                {activeChapter.index} / 03
+              </span>
+            </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-alabaster/78 via-alabaster/25 to-transparent"
-        />
-
-        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-end px-8 pb-16 lg:px-12 lg:pb-24">
-          <div className="max-w-xl">
-            <h1 className="font-serif text-[56px] font-normal leading-[1.02] tracking-[-0.028em] text-espresso lg:text-[64px] xl:text-[76px]">
-              <MaskReveal
-                immediate
-                lines={[
-                  'Clinical Skincare,',
-                  <em key="pared-desktop" className="italic">
-                    Pared Back.
-                  </em>,
-                ]}
-              />
-            </h1>
-
-            <motion.p
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.24, ease: EDITORIAL_EASE }}
-              className="mt-5 max-w-md font-sans text-[15px] leading-[1.65] text-espresso/85"
-            >
-              Proven active percentages paired with cold-pressed botanicals. Nothing
-              unnecessary.
-            </motion.p>
-
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.36, ease: EDITORIAL_EASE }}
-              className="mt-8 flex items-center gap-8"
-            >
-              <Button href="/shop" variant="primary">
-                Shop All
-              </Button>
-              <Button href="/our-standard" variant="editorial">
-                Our Standard
-              </Button>
-            </motion.div>
+            <div className="flex items-center gap-5" role="tablist" aria-label="Campaign chapters">
+              {CHAPTERS.map((chapter, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={chapter.index}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIndex(idx)}
+                    className={cn(
+                      'font-mono text-[10px] uppercase tracking-[0.14em] transition-colors',
+                      isActive ? 'text-burgundy' : 'text-stone hover:text-espresso',
+                    )}
+                  >
+                    {chapter.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
           </div>
+
+          {/* Center: Animated Typography Stage */}
+          <div className="py-8">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`d-copy-${activeChapter.index}`}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.48, ease: EDITORIAL_EASE }}
+              >
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                  {activeChapter.eyebrow}
+                </p>
+
+                <h1 className="mt-4 font-serif text-[48px] font-normal leading-[1.04] tracking-[-0.025em] text-espresso xl:text-[62px]">
+                  <span className="block overflow-hidden">
+                    <span className="block">{activeChapter.titleLines[0]}</span>
+                  </span>
+                  <span className="block overflow-hidden">
+                    <em className="block italic">{activeChapter.titleLines[1]}</em>
+                  </span>
+                </h1>
+
+                <p className="mt-5 max-w-md font-sans text-[14px] leading-[1.68] text-stone xl:text-[15px]">
+                  {activeChapter.subtitle}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-7">
+                  <Button href={activeChapter.ctaHref} variant="primary">
+                    {activeChapter.ctaLabel}
+                  </Button>
+                  <Button href="/our-standard" variant="editorial">
+                    Our Standard
+                  </Button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Bottom: Animated 3-Track Champagne Gold Chapter Progress Strip */}
+          <div className="grid grid-cols-3 gap-4 pt-4">
+            {CHAPTERS.map((chapter, idx) => {
+              const isActive = idx === activeIndex;
+              const isPast = idx < activeIndex;
+              return (
+                <button
+                  key={chapter.index}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View chapter ${chapter.index}: ${chapter.shortLabel}`}
+                  className="group flex flex-col gap-2 text-left"
+                >
+                  <span className="relative h-[2px] w-full overflow-hidden bg-hairline">
+                    {isActive && !isPaused && !prefersReducedMotion ? (
+                      <motion.span
+                        key={`d-bar-${activeIndex}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: CHAPTER_DURATION_MS / 1000, ease: 'linear' }}
+                        className="block h-full w-full origin-left bg-champagne"
+                      />
+                    ) : (
+                      <span
+                        className={cn(
+                          'block h-full w-full origin-left bg-champagne transition-transform duration-300',
+                          isActive || isPast ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-50',
+                        )}
+                      />
+                    )}
+                  </span>
+                  <span
+                    className={cn(
+                      'font-mono text-[10px] uppercase tracking-[0.12em] transition-colors',
+                      isActive ? 'text-espresso' : 'text-stone group-hover:text-espresso',
+                    )}
+                  >
+                    {chapter.index} · {chapter.shortLabel}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right 7 Columns: Unobstructed Edge-to-Edge Ken Burns Stage + Campaign Pin */}
+        <div className="relative col-span-7 overflow-hidden bg-sand">
+          <AnimatePresence mode="sync" initial={false}>
+            <motion.div
+              key={`d-img-${activeChapter.index}`}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.07 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1 }
+              }
+              exit={{ opacity: 0 }}
+              transition={{
+                opacity: { duration: prefersReducedMotion ? 0 : 0.85, ease: EDITORIAL_EASE },
+                scale: { duration: prefersReducedMotion ? 0 : 7, ease: 'easeOut' },
+              }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={activeChapter.desktopImage}
+                alt={activeChapter.alt}
+                fill
+                priority={activeIndex === 0}
+                sizes="58vw"
+                className="object-cover object-center"
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Quiet Quick-View Campaign Pin */}
+          {featuredProduct && typeof featuredPrice === 'number' && (
+            <Link
+              href={`/product/${featuredProduct.handle}`}
+              className="group absolute bottom-7 right-7 z-10 flex items-center gap-5 border border-hairline bg-alabaster/95 px-5 py-3.5 transition-colors hover:border-champagne hover:bg-crisp"
+            >
+              <div>
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-champagne">
+                  Featured Formula
+                </p>
+                <p className="mt-0.5 font-serif text-[16px] font-normal leading-tight text-espresso transition-colors group-hover:text-burgundy">
+                  {activeChapter.featuredLabel}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 border-l border-hairline pl-4">
+                <Price
+                  amountUsd={featuredPrice}
+                  className="font-mono text-[12px] font-medium text-espresso"
+                />
+                <ArrowUpRight
+                  size={14}
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                  className="text-stone transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-burgundy"
+                />
+              </div>
+            </Link>
+          )}
         </div>
       </div>
     </section>

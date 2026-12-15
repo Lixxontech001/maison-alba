@@ -56,7 +56,7 @@ export function AnnouncementBar() {
 
   return (
     <div
-      className="relative z-50 flex h-8 w-full items-center justify-center overflow-hidden bg-oxblood px-4 text-alabaster sm:h-9"
+      className="relative z-50 flex h-8 w-full items-center justify-center overflow-hidden border-b border-burgundy-border/60 bg-burgundy px-4 text-alabaster sm:h-9"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}

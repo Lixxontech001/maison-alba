@@ -1,10 +1,15 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { PartnerInquiry } from '@/types/commerce';
 import { generateOrderReference, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import {
+  LuxuryInput,
+  LuxurySelect,
+  LuxuryTextarea,
+} from '@/components/ui/LuxuryField';
 
 const BUSINESS_TYPES: PartnerInquiry['businessType'][] = [
   'Luxury Hotel Spa',
@@ -96,8 +101,8 @@ export function PartnerInquiryForm() {
 
   if (submittedRef) {
     return (
-      <div className="border-t border-burgundy pt-8">
-        <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
+      <div className="border-t border-champagne pt-8">
+        <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
           <Check size={14} strokeWidth={1.25} aria-hidden="true" />
           Inquiry Logged
         </div>
@@ -132,213 +137,129 @@ export function PartnerInquiryForm() {
     );
   }
 
-  const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
-  const labelClass =
-    'mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75';
-
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-7">
-      <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-        <div>
-          <label htmlFor="partner-fullName" className={labelClass}>
-            Full Name
-          </label>
-          <input
-            id="partner-fullName"
-            type="text"
-            value={form.fullName}
-            onChange={(e) => updateField('fullName', e.target.value)}
-            className={inputClass('fullName')}
-          />
-          {errors.fullName && (
-            <p className="mt-1.5 font-sans text-[11px] text-error">{errors.fullName}</p>
-          )}
-        </div>
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+        <LuxuryInput
+          id="partner-fullName"
+          label="Full Name"
+          type="text"
+          value={form.fullName}
+          onChange={(e) => updateField('fullName', e.target.value)}
+          error={errors.fullName}
+          wrapperClassName="col-span-2 sm:col-span-1"
+        />
 
-        <div>
-          <label htmlFor="partner-roleTitle" className={labelClass}>
-            Role / Title
-          </label>
-          <input
-            id="partner-roleTitle"
-            type="text"
-            value={form.roleTitle}
-            onChange={(e) => updateField('roleTitle', e.target.value)}
-            placeholder="Spa Director, Buyer"
-            className={inputClass('roleTitle')}
-          />
-          {errors.roleTitle && (
-            <p className="mt-1.5 font-sans text-[11px] text-error">{errors.roleTitle}</p>
-          )}
-        </div>
+        <LuxuryInput
+          id="partner-roleTitle"
+          label="Role / Title"
+          type="text"
+          value={form.roleTitle}
+          onChange={(e) => updateField('roleTitle', e.target.value)}
+          hint="Spa Director, Buyer"
+          error={errors.roleTitle}
+          wrapperClassName="col-span-2 sm:col-span-1"
+        />
 
-        <div className="sm:col-span-2">
-          <label htmlFor="partner-businessName" className={labelClass}>
-            Property / Business Name
-          </label>
-          <input
-            id="partner-businessName"
-            type="text"
-            value={form.businessName}
-            onChange={(e) => updateField('businessName', e.target.value)}
-            className={inputClass('businessName')}
-          />
-          {errors.businessName && (
-            <p className="mt-1.5 font-sans text-[11px] text-error">
-              {errors.businessName}
-            </p>
-          )}
-        </div>
+        <LuxuryInput
+          id="partner-businessName"
+          label="Property / Business Name"
+          type="text"
+          value={form.businessName}
+          onChange={(e) => updateField('businessName', e.target.value)}
+          error={errors.businessName}
+          wrapperClassName="col-span-2"
+        />
 
-        <div>
-          <label htmlFor="partner-businessType" className={labelClass}>
-            Partnership Category
-          </label>
-          <div className="relative">
-            <select
-              id="partner-businessType"
-              value={form.businessType}
-              onChange={(e) =>
-                updateField('businessType', e.target.value as PartnerInquiry['businessType'])
-              }
-              className="input-luxury cursor-pointer appearance-none pr-10"
-            >
-              {BUSINESS_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={14}
-              strokeWidth={1.25}
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
-            />
-          </div>
-        </div>
+        <LuxurySelect
+          id="partner-businessType"
+          label="Partnership Category"
+          value={form.businessType}
+          onChange={(e) =>
+            updateField('businessType', e.target.value as PartnerInquiry['businessType'])
+          }
+          wrapperClassName="col-span-2 sm:col-span-1"
+        >
+          {BUSINESS_TYPES.map((type) => (
+            <option key={type} value={type}>
+              {type}
+            </option>
+          ))}
+        </LuxurySelect>
 
-        <div>
-          <label htmlFor="partner-region" className={labelClass}>
-            Primary Region
-          </label>
-          <div className="relative">
-            <select
-              id="partner-region"
-              value={form.region}
-              onChange={(e) =>
-                updateField('region', e.target.value as PartnerInquiry['region'])
-              }
-              className="input-luxury cursor-pointer appearance-none pr-10"
-            >
-              {REGIONS.map((region) => (
-                <option key={region} value={region}>
-                  {region}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={14}
-              strokeWidth={1.25}
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
-            />
-          </div>
-        </div>
+        <LuxurySelect
+          id="partner-region"
+          label="Primary Region"
+          value={form.region}
+          onChange={(e) =>
+            updateField('region', e.target.value as PartnerInquiry['region'])
+          }
+          wrapperClassName="col-span-2 sm:col-span-1"
+        >
+          {REGIONS.map((region) => (
+            <option key={region} value={region}>
+              {region}
+            </option>
+          ))}
+        </LuxurySelect>
 
-        <div>
-          <label htmlFor="partner-email" className={labelClass}>
-            Business Email
-          </label>
-          <input
-            id="partner-email"
-            type="email"
-            value={form.email}
-            onChange={(e) => updateField('email', e.target.value)}
-            className={inputClass('email')}
-          />
-          {errors.email && (
-            <p className="mt-1.5 font-sans text-[11px] text-error">{errors.email}</p>
-          )}
-        </div>
+        <LuxuryInput
+          id="partner-email"
+          label="Business Email"
+          type="email"
+          value={form.email}
+          onChange={(e) => updateField('email', e.target.value)}
+          error={errors.email}
+          wrapperClassName="col-span-2 sm:col-span-1"
+        />
 
-        <div>
-          <label htmlFor="partner-phone" className={labelClass}>
-            Telephone
-          </label>
-          <input
-            id="partner-phone"
-            type="tel"
-            value={form.phone}
-            onChange={(e) => updateField('phone', e.target.value)}
-            className={inputClass('phone')}
-          />
-          {errors.phone && (
-            <p className="mt-1.5 font-sans text-[11px] text-error">{errors.phone}</p>
-          )}
-        </div>
+        <LuxuryInput
+          id="partner-phone"
+          label="Telephone"
+          type="tel"
+          value={form.phone}
+          onChange={(e) => updateField('phone', e.target.value)}
+          error={errors.phone}
+          wrapperClassName="col-span-2 sm:col-span-1"
+        />
 
-        <div>
-          <label htmlFor="partner-website" className={labelClass}>
-            Website (Optional)
-          </label>
-          <input
-            id="partner-website"
-            type="url"
-            value={form.website ?? ''}
-            onChange={(e) => updateField('website', e.target.value)}
-            placeholder="https://"
-            className={inputClass('website')}
-          />
-        </div>
+        <LuxuryInput
+          id="partner-website"
+          label="Website (Optional)"
+          type="url"
+          value={form.website ?? ''}
+          onChange={(e) => updateField('website', e.target.value)}
+          hint="https://"
+        />
 
-        <div>
-          <label htmlFor="partner-locations" className={labelClass}>
-            Treatment Rooms / Locations
-          </label>
-          <div className="relative">
-            <select
-              id="partner-locations"
-              value={form.locationsOrRooms}
-              onChange={(e) =>
-                updateField(
-                  'locationsOrRooms',
-                  e.target.value as PartnerInquiry['locationsOrRooms'],
-                )
-              }
-              className="input-luxury cursor-pointer appearance-none pr-10"
-            >
-              {ROOM_TIERS.map((tier) => (
-                <option key={tier} value={tier}>
-                  {tier}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={14}
-              strokeWidth={1.25}
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
-            />
-          </div>
-        </div>
+        <LuxurySelect
+          id="partner-locations"
+          label="Rooms / Locations"
+          value={form.locationsOrRooms}
+          onChange={(e) =>
+            updateField(
+              'locationsOrRooms',
+              e.target.value as PartnerInquiry['locationsOrRooms'],
+            )
+          }
+        >
+          {ROOM_TIERS.map((tier) => (
+            <option key={tier} value={tier}>
+              {tier}
+            </option>
+          ))}
+        </LuxurySelect>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="partner-notes" className={labelClass}>
-            Program Goals &amp; Launch Timing
-          </label>
-          <textarea
-            id="partner-notes"
-            rows={4}
-            value={form.notes}
-            onChange={(e) => updateField('notes', e.target.value)}
-            placeholder="Outline your treatment suites, retail assortment needs, or target opening window…"
-            className={cn(inputClass('notes'), 'input-luxury-textarea resize-y')}
-          />
-          {errors.notes && (
-            <p className="mt-1.5 font-sans text-[11px] text-error">{errors.notes}</p>
-          )}
-        </div>
+        <LuxuryTextarea
+          id="partner-notes"
+          label="Program Goals & Launch Timing"
+          rows={4}
+          value={form.notes}
+          onChange={(e) => updateField('notes', e.target.value)}
+          hint="Outline your treatment suites, retail assortment needs, or target opening window…"
+          error={errors.notes}
+          wrapperClassName="col-span-2"
+        />
       </div>
 
       {/* Custom Architectural 16x16 Burgundy Checkbox */}
@@ -355,7 +276,7 @@ export function PartnerInquiryForm() {
             'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-colors peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso',
             form.requestDiscoveryKit
               ? 'border-burgundy bg-burgundy text-alabaster'
-              : 'border-espresso/40 bg-transparent group-hover:border-espresso',
+              : 'border-espresso/40 bg-transparent group-hover:border-champagne',
           )}
         >
           {form.requestDiscoveryKit && <Check size={11} strokeWidth={1.5} />}

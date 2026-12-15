@@ -1,18 +1,22 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import { CATALOG } from '@/data/catalog';
 import { POPULAR_SEARCH_TERMS, searchProducts } from '@/lib/filters';
 import { useUIStore } from '@/store/useUIStore';
 import { Price } from '@/components/ui/Price';
-import { EDITORIAL_EASE } from '@/components/ui/Reveal';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
+import { cn } from '@/lib/utils';
 
 export function PredictiveSearchDrawer() {
+  const router = useRouter();
   const [query, setQuery] = useState('');
+  const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -21,6 +25,7 @@ export function PredictiveSearchDrawer() {
 
   useEffect(() => {
     if (!searchOpen) {
+      setHighlightedIndex(-1);
       return;
     }
 
@@ -59,13 +64,55 @@ export function PredictiveSearchDrawer() {
     [trimmedQuery],
   );
 
+  useEffect(() => {
+    setHighlightedIndex(-1);
+  }, [trimmedQuery]);
+
+  const navigateToSearch = (term: string) => {
+    const clean = term.trim();
+    close();
+    if (clean) {
+      router.push(`/shop?q=${encodeURIComponent(clean)}`);
+    } else {
+      router.push('/shop');
+    }
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (highlightedIndex >= 0 && results[highlightedIndex]) {
+      const target = results[highlightedIndex];
+      close();
+      router.push(`/product/${target.handle}`);
+      return;
+    }
+    navigateToSearch(query);
+  };
+
+  const handleInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (results.length === 0) {
+      return;
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setHighlightedIndex((prev) => (prev + 1 >= results.length ? 0 : prev + 1));
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setHighlightedIndex((prev) => (prev <= 0 ? results.length - 1 : prev - 1));
+    }
+  };
+
+  const viewAllHref = trimmedQuery
+    ? `/shop?q=${encodeURIComponent(trimmedQuery)}`
+    : '/shop';
+
   return (
     <AnimatePresence>
       {searchOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Search formulations"
+          aria-label="Search formulas"
           className="fixed inset-0 z-50"
         >
           {/* Scrim */}
@@ -77,7 +124,7 @@ export function PredictiveSearchDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 h-full w-full cursor-default bg-espresso/35"
+            className="fixed inset-0 h-full w-full cursor-default bg-espresso/30"
           />
 
           {/* Full-Width Top Architectural Panel */}
@@ -91,8 +138,8 @@ export function PredictiveSearchDrawer() {
             <div className="mx-auto max-w-[1440px] px-5 py-7 sm:px-8 sm:py-10 lg:px-12">
               {/* Top Label + Close Row */}
               <div className="mb-4 flex items-center justify-between">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-                  Archive Search
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+                  Search Formulas
                 </p>
                 <button
                   type="button"
@@ -104,21 +151,28 @@ export function PredictiveSearchDrawer() {
                 </button>
               </div>
 
-              {/* Large Editorial Bottom-Bordered Search Input */}
-              <div className="relative">
+              {/* Form with Enter Submit + Explicit Search Button */}
+              <form
+                onSubmit={handleSubmit}
+                role="search"
+                className="relative flex items-end gap-3 border-b border-espresso/30 pb-3 transition-colors focus-within:border-burgundy"
+              >
                 <label htmlFor="predictive-search-input" className="sr-only">
-                  Search formulations by title, active molecule, INCI, or concern
+                  Search formulas by title, active molecule, INCI, or concern
                 </label>
                 <input
                   ref={inputRef}
                   id="predictive-search-input"
                   type="search"
+                  enterKeyHint="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
+                  onKeyDown={handleInputKeyDown}
                   placeholder="Search by molecule, INCI, or concern…"
                   autoComplete="off"
-                  className="w-full rounded-none border-0 border-b border-espresso/30 bg-transparent pb-3 pr-10 font-serif text-[24px] font-normal leading-tight text-espresso placeholder:text-stone/50 transition-colors focus:border-espresso focus:outline-none sm:text-[32px] [&::-webkit-search-cancel-button]:hidden"
+                  className="min-w-0 flex-1 rounded-none border-0 bg-transparent font-serif text-[22px] font-normal leading-tight text-espresso placeholder:text-stone/50 focus:outline-none sm:text-[32px] [&::-webkit-search-cancel-button]:hidden"
                 />
+
                 {query && (
                   <button
                     type="button"
@@ -127,12 +181,20 @@ export function PredictiveSearchDrawer() {
                       inputRef.current?.focus();
                     }}
                     aria-label="Clear search query"
-                    className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-stone transition-colors hover:text-espresso"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center text-stone transition-colors hover:text-espresso"
                   >
                     <X size={16} strokeWidth={1.25} aria-hidden="true" />
                   </button>
                 )}
-              </div>
+
+                <button
+                  type="submit"
+                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none bg-burgundy px-4 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-alabaster transition-colors hover:bg-burgundy-dark active:scale-[0.98] sm:px-5"
+                >
+                  <span>Search</span>
+                  <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" className="hidden sm:inline" />
+                </button>
+              </form>
 
               {/* Quiet Inline Quick-Queries */}
               <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-sans text-[12px] text-stone">
@@ -164,14 +226,18 @@ export function PredictiveSearchDrawer() {
               {trimmedQuery && results.length > 0 && (
                 <div className="mt-8 border-t border-hairline pt-7">
                   <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
-                    {results.map((product) => {
+                    {results.map((product, index) => {
                       const startingPrice = product.variants[0]?.price.amount ?? 0;
+                      const isHighlighted = index === highlightedIndex;
                       return (
                         <Link
                           key={product.id}
                           href={`/product/${product.handle}`}
                           onClick={close}
-                          className="group flex flex-col"
+                          className={cn(
+                            'group flex flex-col outline-none transition-opacity',
+                            isHighlighted && 'ring-1 ring-champagne ring-offset-4 ring-offset-alabaster',
+                          )}
                         >
                           <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
                             <Image
@@ -199,17 +265,17 @@ export function PredictiveSearchDrawer() {
                     })}
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between border-t border-hairline pt-5">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
                       {totalMatchCount} {totalMatchCount === 1 ? 'Match' : 'Matches'} for
                       &ldquo;{trimmedQuery}&rdquo;
                     </span>
                     <Link
-                      href="/shop"
+                      href={viewAllHref}
                       onClick={close}
-                      className="inline-flex items-center gap-1.5 border-b border-espresso pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+                      className="link-editorial inline-flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso hover:text-burgundy"
                     >
-                      <span>View all matching formulations</span>
+                      <span>View all matching formulas</span>
                       <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" />
                     </Link>
                   </div>
@@ -220,14 +286,14 @@ export function PredictiveSearchDrawer() {
               {trimmedQuery && results.length === 0 && (
                 <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-7 sm:flex-row sm:items-center">
                   <p className="font-serif text-[20px] text-espresso">
-                    No formulations matched &ldquo;{trimmedQuery}&rdquo;.
+                    No formulas matched &ldquo;{trimmedQuery}&rdquo;.
                   </p>
                   <Link
                     href="/shop"
                     onClick={close}
-                    className="inline-flex items-center gap-1.5 border-b border-espresso pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+                    className="link-editorial inline-flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso hover:text-burgundy"
                   >
-                    <span>Browse All 20 Formulations</span>
+                    <span>Browse All 20 Formulas</span>
                     <ArrowRight size={12} strokeWidth={1.25} aria-hidden="true" />
                   </Link>
                 </div>

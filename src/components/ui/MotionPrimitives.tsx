@@ -24,7 +24,7 @@ export function MaskReveal({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className={className}>
+    <span className={cn('block', className)}>
       {lines.map((line, index) => (
         <span key={index} className={cn('block overflow-hidden', lineClassName)}>
           {prefersReducedMotion ? (
@@ -32,11 +32,11 @@ export function MaskReveal({
           ) : immediate ? (
             <motion.span
               className="block"
-              initial={{ y: '110%' }}
-              animate={{ y: '0%' }}
+              initial={{ y: '105%', opacity: 0.01 }}
+              animate={{ y: '0%', opacity: 1 }}
               transition={{
-                duration: 0.85,
-                delay: delayBase + index * 0.09,
+                duration: 0.78,
+                delay: delayBase + index * 0.08,
                 ease: EDITORIAL_EASE,
               }}
             >
@@ -45,12 +45,12 @@ export function MaskReveal({
           ) : (
             <motion.span
               className="block"
-              initial={{ y: '110%' }}
-              whileInView={{ y: '0%' }}
-              viewport={{ once: true, amount: 0.15 }}
+              initial={{ y: '105%', opacity: 0.01 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{
-                duration: 0.85,
-                delay: delayBase + index * 0.09,
+                duration: 0.78,
+                delay: delayBase + index * 0.08,
                 ease: EDITORIAL_EASE,
               }}
             >
@@ -59,7 +59,7 @@ export function MaskReveal({
           )}
         </span>
       ))}
-    </div>
+    </span>
   );
 }
 
@@ -122,7 +122,7 @@ export function ClinicalStatBar({
           <span
             className={cn(
               'font-sans text-[12px] leading-snug',
-              theme === 'dark' ? 'text-[#A89F96]' : 'text-stone',
+              theme === 'dark' ? 'text-alabaster/80' : 'text-stone',
             )}
           >
             {label}
@@ -133,7 +133,7 @@ export function ClinicalStatBar({
         <span
           className={cn(
             'shrink-0 font-mono text-[13px] font-medium tabular-nums',
-            theme === 'dark' ? 'text-alabaster' : 'text-burgundy',
+            theme === 'dark' ? 'text-champagne-light' : 'text-burgundy',
           )}
         >
           {clamped}%
@@ -143,7 +143,7 @@ export function ClinicalStatBar({
       <div
         className={cn(
           'h-[2px] w-full overflow-hidden',
-          theme === 'dark' ? 'bg-dark-hairline' : 'bg-hairline',
+          theme === 'dark' ? 'bg-burgundy-border' : 'bg-hairline',
         )}
         role="progressbar"
         aria-valuemin={0}
@@ -154,7 +154,7 @@ export function ClinicalStatBar({
           <div
             className={cn(
               'h-full origin-left',
-              theme === 'dark' ? 'bg-alabaster' : 'bg-burgundy',
+              theme === 'dark' ? 'bg-champagne-light' : 'bg-burgundy',
             )}
             style={{ transform: `scaleX(${clamped / 100})` }}
           />
@@ -162,11 +162,11 @@ export function ClinicalStatBar({
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: clamped / 100 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
             className={cn(
               'h-full origin-left',
-              theme === 'dark' ? 'bg-alabaster' : 'bg-burgundy',
+              theme === 'dark' ? 'bg-champagne-light' : 'bg-burgundy',
             )}
           />
         )}
@@ -191,7 +191,7 @@ export function StaggerGrid({ children, className }: StaggerGridProps) {
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={{
         hidden: {},
         visible: {
@@ -250,7 +250,7 @@ export function ImageReveal({ children, className }: ImageRevealProps) {
     <motion.div
       initial={{ opacity: 0, scale: 1.04 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
       className={className}
     >
@@ -275,7 +275,7 @@ export function SlidingTabUnderline({
       layoutId={layoutId}
       aria-hidden="true"
       transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EDITORIAL_EASE }}
-      className={className ?? 'absolute inset-x-0 bottom-0 h-[1.5px] bg-burgundy'}
+      className={className ?? 'absolute inset-x-0 bottom-0 h-[1.5px] bg-champagne'}
     />
   );
 }

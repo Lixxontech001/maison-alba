@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
 import type {
   CategoryHandle,
@@ -27,6 +28,7 @@ import {
 } from '@/lib/filters';
 import { useUIStore } from '@/store/useUIStore';
 import { Button } from '@/components/ui/Button';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import { ProductCard } from './ProductCard';
 import { FilterSidebar } from './FilterSidebar';
 import { MobileFilterDrawer } from './MobileFilterDrawer';
@@ -45,6 +47,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const prefersReducedMotion = useReducedMotion();
   const openMobileFilters = useUIStore((state) => state.openMobileFilters);
 
   const isCategoryLocked =
@@ -59,6 +62,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
 
   const effectiveFilters: FilterState = useMemo(
     () => ({
+      q: parsedFilters.q,
       category: isCategoryLocked
         ? (lockedCollection.handle as CategoryHandle)
         : parsedFilters.category,
@@ -94,6 +98,10 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
+  const handleClearQuery = () => {
+    pushFilters({ ...effectiveFilters, q: undefined });
+  };
+
   const handleSelectCategory = (category: CategoryHandle | undefined) => {
     pushFilters(withCategoryFilter(effectiveFilters, category));
   };
@@ -116,6 +124,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
 
   const handleClearAll = () => {
     pushFilters({
+      q: undefined,
       category: isCategoryLocked ? effectiveFilters.category : undefined,
       subcategory: undefined,
       concern: isConcernLocked ? effectiveFilters.concern : undefined,
@@ -125,6 +134,13 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
   };
 
   const activeChips: ActiveChip[] = [];
+  if (effectiveFilters.q) {
+    activeChips.push({
+      key: `q-${effectiveFilters.q}`,
+      label: `Search: "${effectiveFilters.q}"`,
+      onRemove: handleClearQuery,
+    });
+  }
   if (!isCategoryLocked && effectiveFilters.category) {
     activeChips.push({
       key: `cat-${effectiveFilters.category}`,
@@ -174,11 +190,35 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
 
         {/* Main Column */}
         <div className="min-w-0 flex-1">
+          {/* Search Results Editorial Banner when ?q= is active */}
+          {effectiveFilters.q && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-l-2 border-champagne bg-sand/70 px-5 py-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+                  Search Results
+                </p>
+                <p className="mt-1 font-serif text-[22px] font-normal leading-snug text-espresso">
+                  Showing {filteredProducts.length}{' '}
+                  {filteredProducts.length === 1 ? 'formula' : 'formulas'} for &ldquo;
+                  {effectiveFilters.q}&rdquo;
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleClearQuery}
+                className="inline-flex min-h-[36px] items-center gap-1.5 border-b border-espresso/40 pb-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+              >
+                <span>Clear search</span>
+                <X size={12} strokeWidth={1.25} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           {/* Top Utility Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone tabular-nums">
               {filteredProducts.length}{' '}
-              {filteredProducts.length === 1 ? 'Formulation' : 'Formulations'}
+              {filteredProducts.length === 1 ? 'Formula' : 'Formulas'}
             </p>
 
             <div className="flex items-center gap-4">
@@ -195,7 +235,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
                 </span>
               </button>
 
-              {/* Desktop Bottom-Border Sort Select */}
+              {/* Desktop Sort Select */}
               <div className="relative hidden items-center lg:flex">
                 <label
                   htmlFor="shop-sort-select"
@@ -235,7 +275,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
                   key={chip.key}
                   type="button"
                   onClick={chip.onRemove}
-                  className="inline-flex min-h-[32px] items-center gap-1.5 border-b border-espresso/30 pb-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy focus:outline-none"
+                  className="inline-flex min-h-[32px] items-center gap-1.5 border-b border-champagne pb-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy focus:outline-none"
                 >
                   <span>{chip.label}</span>
                   <X size={11} strokeWidth={1.25} aria-hidden="true" className="text-stone" />
@@ -251,33 +291,41 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
             </div>
           )}
 
-          {/* Product Grid or Empty Filter State */}
+          {/* Product Grid with Framer Motion Layout Transitions */}
           {filteredProducts.length === 0 ? (
             <div className="mt-10 border-t border-hairline py-14">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
                 No Exact Matches
               </p>
               <h2 className="mt-3 font-serif text-[28px] font-normal leading-snug text-espresso">
-                No formulations match that exact combination.
+                {effectiveFilters.q
+                  ? `No formulas matched "${effectiveFilters.q}".`
+                  : 'No formulas match that exact combination.'}
               </h2>
               <p className="mt-2 max-w-md font-sans text-[13px] leading-[1.65] text-stone">
-                Broaden your skin concern or routine selection to explore complementary
-                formulations across the apothecary catalog.
+                Broaden your search or filter selection to explore complementary formulas
+                across the collection.
               </p>
               <Button variant="secondary" className="mt-7" onClick={handleClearAll}>
                 Reset All Filters
               </Button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:gap-x-8">
+            <motion.div
+              layout={!prefersReducedMotion}
+              className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:gap-x-8"
+            >
               {filteredProducts.map((product, index) => (
-                <ProductCard
+                <motion.div
                   key={product.id}
-                  product={product}
-                  priority={index < 3}
-                />
+                  layout={!prefersReducedMotion}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: EDITORIAL_EASE }}
+                  className="h-full"
+                >
+                  <ProductCard product={product} priority={index < 3} />
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           )}
         </div>
       </div>
