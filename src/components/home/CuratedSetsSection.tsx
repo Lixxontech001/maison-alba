@@ -36,8 +36,8 @@ const SET_SUMMARIES: Record<string, { label: string; includes: string }> = {
     includes: 'Vitamin C Serum, Overnight Retinal & Everyday Moisturizer',
   },
   'maison-hammam-sanctuary-coffret': {
-    label: 'GIFT TRIO',
-    includes: 'Vitamin C Serum, Exfoliating Toner & Everyday Ceramide Cream',
+    label: 'GIFT BOX',
+    includes: 'Botanical cleanser, body care, dried eucalyptus & gift box',
   },
 };
 

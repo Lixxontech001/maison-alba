@@ -28,8 +28,8 @@ const PILLARS: ExperiencePillar[] = [
     title: 'Light enough for heat, rich enough for winter',
     description:
       'Every cream and serum is tested through heat, humidity, and dry air-conditioning shifts so it absorbs cleanly from Doha to Toronto.',
-    image: '/images/swatch-serum-texture.jpg',
-    alt: 'Whipped cream barrier emulsion and golden serum texture swatches on travertine',
+    image: '/images/pexels/pexels-4465831.jpg',
+    alt: 'Golden serum texture swatch resting on crisp white surface',
     caption: 'Doha, Dubai, Toronto, New York',
   },
   {
@@ -38,8 +38,8 @@ const PILLARS: ExperiencePillar[] = [
     title: 'Every percentage printed clearly',
     description:
       'First-press Moroccan argan, Atlas mineral clay, and Damask rose water sit beside exact active concentrations, with zero synthetic fragrance.',
-    image: '/images/editorial/our-standard-bespoke.jpg',
-    alt: 'Golden serum pipette over glass beaker beside velvet burgundy linen',
+    image: '/images/pexels/pexels-18656841.jpg',
+    alt: 'Labeled amber glass apothecary oil bottles glowing in warm light',
     caption: 'Fragrance-free clinical blends',
   },
   {
@@ -48,8 +48,8 @@ const PILLARS: ExperiencePillar[] = [
     title: 'Refills, consultations, and gift wrapping',
     description:
       'Visit our counters for a quiet 20-minute routine check, bottle refills, or custom linen gift boxes packed for Express Air delivery.',
-    image: '/images/editorial-partners.jpg',
-    alt: 'Warm travertine Maison Alba flagship interior with recessed lighting',
+    image: '/images/pexels/pexels-6188050.jpg',
+    alt: 'Plush spa towels beside warm candlelit bath ritual',
     caption: 'Six global locations',
   },
 ];

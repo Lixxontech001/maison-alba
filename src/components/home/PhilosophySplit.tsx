@@ -50,8 +50,8 @@ export function PhilosophySplit() {
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <ParallaxFrame className="min-h-[380px] w-full bg-sand lg:min-h-[620px]">
           <Image
-            src="/images/editorial/our-standard-bespoke.jpg"
-            alt="Golden clinical serum suspended from a glass pipette above a beaker beside cream, dried rose bud, and velvet burgundy linen"
+            src="/images/pexels/pexels-4735904.jpg"
+            alt="Minimalist cream jar, serum pump, and balm tube arranged on veined white marble"
             fill
             sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover"

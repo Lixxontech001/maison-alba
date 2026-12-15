@@ -62,10 +62,10 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
       'Gentle everyday cleansers, smoothing toners, and makeup-melting oils that leave skin clean and soft, never tight or stripped.',
     type: 'category',
     image: {
-      url: '/images/prod-cleanser-bottle.jpg',
-      altText: 'Frosted glass gel cleanser pump bottle on travertine plinth',
-      width: 1817,
-      height: 2272,
+      url: '/images/pexels/pexels-8217403.jpg',
+      altText: 'Hand pressing labeled amber glass cleanser bottle over marble counter',
+      width: 1200,
+      height: 1800,
     },
     subcategories: [
       { handle: 'gel-cleansers', label: 'Gel & Cream Cleansers' },
@@ -87,10 +87,10 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
       'Fresh Vitamin C, gentle overnight retinal, brightening serums, and hydrating peptides with every percentage listed right on the front.',
     type: 'category',
     image: {
-      url: '/images/prod-serum-dropper.jpg',
-      altText: 'Dark amber Vitamin C serum dropper bottle with burgundy cap',
-      width: 1817,
-      height: 2272,
+      url: '/images/pexels/pexels-16233812.jpg',
+      altText: 'Dark glass luxury dropper serums with gold collars on stone',
+      width: 1200,
+      height: 1600,
     },
     subcategories: [
       { handle: 'vitamin-c-brightening', label: 'Vitamin C & Brightening' },
@@ -112,10 +112,10 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
       'Lightweight everyday creams, invisible daily SPF 40, rich night balms, and brightening eye care that lock in lasting comfort.',
     type: 'category',
     image: {
-      url: '/images/prod-cream-jar.jpg',
-      altText: 'Frosted glass daily ceramide moisturizer jar with burgundy lid',
-      width: 1817,
-      height: 2272,
+      url: '/images/pexels/pexels-12346630.jpg',
+      altText: 'Luxury glass moisturizer jar poised on glass shelf with water droplets',
+      width: 1200,
+      height: 1511,
     },
     subcategories: [
       { handle: 'daily-emulsions', label: 'Daily Moisturizers & SPF' },
@@ -137,10 +137,10 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
       'Modern spa favorites inspired by traditional Moroccan hammams: cold-pressed argan oil, rose clay masks, olive black soap, and smoothing body serums.',
     type: 'category',
     image: {
-      url: '/images/prod-body-oil.jpg',
-      altText: 'Tall clear glass golden Moroccan argan body oil bottle with burgundy cap',
-      width: 1817,
-      height: 2272,
+      url: '/images/pexels/pexels-6560283.jpg',
+      altText: 'Golden Moroccan argan body oil poured onto warm skin',
+      width: 1200,
+      height: 1800,
     },
     subcategories: [
       { handle: 'botanical-exfoliants', label: 'Body Scrubs' },
@@ -162,10 +162,10 @@ export const CATEGORY_COLLECTIONS: Collection[] = [
       'Complete morning-to-night routines and spa gift boxes wrapped to impress, ideal for trying the collection or treating someone special.',
     type: 'curated',
     image: {
-      url: '/images/prod-ritual-set.jpg',
-      altText: 'Open deep burgundy rigid gift box holding three travel skincare essentials',
-      width: 1817,
-      height: 2272,
+      url: '/images/pexels/pexels-19242428.jpg',
+      altText: 'Luxury skincare renewal set arranged on dark wood tray in spa suite',
+      width: 1200,
+      height: 1800,
     },
     subcategories: [
       { handle: 'discovery-kits', label: 'Discovery Kits' },
@@ -190,10 +190,10 @@ export const CONCERN_COLLECTIONS: Collection[] = [
       'Soothe dryness, redness, and irritation with gentle ceramides, soothing panthenol, and nourishing plant oils.',
     type: 'concern',
     image: {
-      url: '/images/studio/prod-amino-wash.jpg',
-      altText: 'Frosted ivory cream wash bottle with burgundy pump on travertine',
-      width: 896,
-      height: 1152,
+      url: '/images/pexels/pexels-3762875.jpg',
+      altText: 'Hands gently applying calming barrier cream on warm skin',
+      width: 1200,
+      height: 1798,
     },
     seo: {
       title: 'Calm & Repair Skincare',
@@ -210,10 +210,10 @@ export const CONCERN_COLLECTIONS: Collection[] = [
       'Fade dark spots and wake up dull skin with fresh Vitamin C, tranexamic acid, niacinamide, and gentle exfoliating toners.',
     type: 'concern',
     image: {
-      url: '/images/studio/prod-tranexamic-serum.jpg',
-      altText: 'Smoked bronze brightening serum dropper bottle on travertine',
-      width: 896,
-      height: 1152,
+      url: '/images/pexels/pexels-4735907.jpg',
+      altText: 'Glass pipette releasing a brightening serum drop onto fingertips',
+      width: 1200,
+      height: 1800,
     },
     seo: {
       title: 'Glow & Even Tone',
@@ -230,10 +230,10 @@ export const CONCERN_COLLECTIONS: Collection[] = [
       'Quench thirsty skin through dry air-conditioning and winter cold with hyaluronic acid, squalane, and rich Moroccan argan oil.',
     type: 'concern',
     image: {
-      url: '/images/studio/prod-hyaluronic-serum.jpg',
-      altText: 'Clear apothecary hyaluronic acid dropper bottle on travertine',
-      width: 896,
-      height: 1152,
+      url: '/images/pexels/pexels-9246310.jpg',
+      altText: 'Woman applying hydrating cream to cheek in soft daylight',
+      width: 1200,
+      height: 1800,
     },
     seo: {
       title: 'Deep Moisture Skincare',
@@ -250,10 +250,10 @@ export const CONCERN_COLLECTIONS: Collection[] = [
       'Soften fine lines and support firmer, smoother skin with gentle overnight retinal, copper peptides, and nourishing eye care.',
     type: 'concern',
     image: {
-      url: '/images/studio/prod-retinal-serum.jpg',
-      altText: 'Matte deep burgundy retinal serum bottle with champagne gold collar',
-      width: 896,
-      height: 1152,
+      url: '/images/pexels/pexels-6635929.jpg',
+      altText: 'Close-up applying smoothing eye and cheek cream',
+      width: 1200,
+      height: 800,
     },
     seo: {
       title: 'Smooth & Firm Treatments',
@@ -273,10 +273,10 @@ export const ROUTINE_COLLECTIONS: Collection[] = [
       'Fresh morning essentials that brighten your complexion, sit smoothly under makeup, and shield skin from daily UV rays.',
     type: 'routine',
     image: {
-      url: '/images/studio/prod-mineral-spf.jpg',
-      altText: 'Matte ivory daily mineral sunscreen bottle with deep burgundy cap',
-      width: 896,
-      height: 1152,
+      url: '/images/pexels/pexels-8015900.jpg',
+      altText: 'Minimal daily sunscreen fluid bottles in bright morning sunlight',
+      width: 1200,
+      height: 1799,
     },
     seo: {
       title: 'Morning Skincare Routine',
@@ -293,10 +293,10 @@ export const ROUTINE_COLLECTIONS: Collection[] = [
       'Calming evening favorites that melt away the day, gently renew texture overnight, and restore softness while you sleep.',
     type: 'routine',
     image: {
-      url: '/images/studio/prod-night-balm.jpg',
-      altText: 'Heavy dark amber glass night balm jar with brushed champagne gold lid',
-      width: 896,
-      height: 1152,
+      url: '/images/pexels/pexels-7795817.jpg',
+      altText: 'Amber evening serum bottle with dried lavender on wooden dish',
+      width: 1200,
+      height: 800,
     },
     seo: {
       title: 'Night Skincare Routine',

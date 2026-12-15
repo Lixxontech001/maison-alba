@@ -4,7 +4,7 @@ import { CURRENCY_CONFIG, convertUsdAmount } from './currency';
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://maison-alba-sooty.vercel.app';
-export const DEFAULT_OG_IMAGE = '/images/editorial/hero-campaign-bespoke.jpg';
+export const DEFAULT_OG_IMAGE = '/images/pexels/og-maison-alba.jpg';
 
 export interface BuildMetadataInput {
   title: string;

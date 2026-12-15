@@ -180,8 +180,8 @@ export function NewsletterPopup() {
             {/* Left Editorial Visual */}
             <div className="relative hidden bg-sand md:col-span-5 md:block">
               <Image
-                src="/images/hero-mobile.jpg"
-                alt="Amber serum bottle and frosted cream jar resting on sunlit travertine"
+                src="/images/pexels/pexels-7670680.jpg"
+                alt="Three white and gold luxury skincare bottles on dark taupe stone"
                 fill
                 sizes="340px"
                 className="object-cover"

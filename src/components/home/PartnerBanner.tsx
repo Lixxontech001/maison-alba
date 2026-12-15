@@ -13,7 +13,7 @@ export function PartnerBanner() {
           {/* Editorial 16:9 Spa Sanctuary Photography */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand lg:col-span-7">
             <Image
-              src="/images/editorial-partners.jpg"
+              src="/images/pexels/pexels-15528970.jpg"
               alt="Serene travertine luxury hotel spa sanctuary displaying MAISON ALBA bottles inside an illuminated niche"
               fill
               sizes="(max-width: 1023px) 100vw, 58vw"

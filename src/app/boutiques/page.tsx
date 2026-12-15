@@ -7,7 +7,7 @@ export const metadata = buildMetadata({
   description:
     'Visit Maison Alba boutiques and spa counters across Doha, Dubai, Toronto, Montreal, and New York for skin consultations and gift wrapping.',
   path: '/boutiques',
-  image: '/images/editorial-partners.jpg',
+  image: '/images/pexels/pexels-15528970.jpg',
 });
 
 const LOCATIONS = [
@@ -72,7 +72,7 @@ export default function BoutiquesPage() {
     <div>
       <section className="relative h-[420px] w-full overflow-hidden bg-sand sm:h-[500px]">
         <Image
-          src="/images/editorial-partners.jpg"
+          src="/images/pexels/pexels-15528970.jpg"
           alt="Warm travertine Maison Alba flagship interior with recessed lighting"
           fill
           priority

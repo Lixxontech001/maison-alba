@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: '/images/editorial/hero-campaign-bespoke.jpg',
+        url: '/images/pexels/og-maison-alba.jpg',
         width: 1200,
         height: 630,
         alt: 'MAISON ALBA Clean Clinical Skincare & Botanical Rituals',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/images/editorial/hero-campaign-bespoke.jpg'],
+    images: ['/images/pexels/og-maison-alba.jpg'],
   },
 };
 
