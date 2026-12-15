@@ -1,8 +1,9 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import {
@@ -34,7 +35,12 @@ const RITUAL_STEPS = [
 ] as const;
 
 export function PhilosophySplit() {
-  const prefersReducedMotion = useReducedMotion();
+  const ritualLineRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion() === true;
+  const ritualLineInView = useInView(ritualLineRef, {
+    once: true,
+    margin: '0px 0px -16px 0px',
+  });
 
   return (
     <section
@@ -115,20 +121,20 @@ export function PhilosophySplit() {
           <div className="relative">
             {/* Desktop connecting champagne rule */}
             <div
+              ref={ritualLineRef}
               aria-hidden="true"
               className="absolute left-0 right-0 top-[11px] hidden h-[1px] bg-burgundy-border md:block"
             >
-              {prefersReducedMotion ? (
-                <div className="h-full w-full bg-champagne-light/70" />
-              ) : (
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, margin: '0px 0px -16px 0px' }}
-                  transition={{ duration: 1.1, ease: EDITORIAL_EASE }}
-                  className="h-full w-full origin-left bg-champagne-light/70"
-                />
-              )}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={
+                  ritualLineInView || prefersReducedMotion
+                    ? { scaleX: 1 }
+                    : { scaleX: 0 }
+                }
+                transition={{ duration: prefersReducedMotion ? 0 : 1.1, ease: EDITORIAL_EASE }}
+                className="h-full w-full origin-left bg-champagne-light/70"
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">

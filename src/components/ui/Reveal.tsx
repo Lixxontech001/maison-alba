@@ -1,7 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef, type ReactNode } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,18 +18,20 @@ export function Reveal({
   duration = 0.48,
   className,
 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion() === true;
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -16px 0px' });
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration, delay, ease: EDITORIAL_EASE }}
+      animate={isInView || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : duration,
+        delay: prefersReducedMotion ? 0 : delay,
+        ease: EDITORIAL_EASE,
+      }}
       className={className}
     >
       {children}

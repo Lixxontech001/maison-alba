@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { AnnouncementBar } from './AnnouncementBar';
 import { Header } from './Header';
 import { MobileNavDrawer } from './MobileNavDrawer';
@@ -16,7 +17,7 @@ export interface GlobalChromeProps {
 
 export function GlobalChrome({ children }: GlobalChromeProps) {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AnnouncementBar />
       <Header />
       <PageTransition>{children}</PageTransition>
@@ -26,6 +27,6 @@ export function GlobalChrome({ children }: GlobalChromeProps) {
       <PredictiveSearchDrawer />
       <WishlistDrawer />
       <CartDrawer />
-    </>
+    </MotionConfig>
   );
 }

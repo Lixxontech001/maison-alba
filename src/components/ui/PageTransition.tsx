@@ -1,22 +1,22 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
+  const [hasHydrated, setHasHydrated] = useState(false);
 
-  if (prefersReducedMotion) {
-    return <main className="min-h-[60vh]">{children}</main>;
-  }
+  useEffect(() => {
+    setHasHydrated(true);
+  }, []);
 
   return (
     <motion.main
       key={pathname}
-      initial={{ opacity: 0, y: 8 }}
+      initial={hasHydrated ? { opacity: 0, y: 8 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
       className="min-h-[60vh]"

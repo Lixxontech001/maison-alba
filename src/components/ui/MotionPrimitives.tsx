@@ -28,34 +28,30 @@ export function MaskReveal({
   delayBase = 0,
 }: MaskRevealProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const isInView = useInView(containerRef, { once: true, margin: '0px 0px -16px 0px' });
-  const visible = immediate || isInView;
+  const visible = immediate || isInView || prefersReducedMotion;
 
   return (
     <span ref={containerRef} className={cn('block', className)}>
       {lines.map((line, index) => (
         <span key={index} className={cn('block overflow-hidden', lineClassName)}>
-          {prefersReducedMotion ? (
-            <span className="block">{line}</span>
-          ) : (
-            <motion.span
-              className="block"
-              initial={{ y: '105%', opacity: 0.01 }}
-              animate={
-                visible
-                  ? { y: '0%', opacity: 1 }
-                  : { y: '105%', opacity: 0.01 }
-              }
-              transition={{
-                duration: 0.78,
-                delay: delayBase + index * 0.09,
-                ease: EDITORIAL_EASE,
-              }}
-            >
-              {line}
-            </motion.span>
-          )}
+          <motion.span
+            className="block"
+            initial={{ y: '105%', opacity: 0.01 }}
+            animate={
+              visible
+                ? { y: '0%', opacity: 1 }
+                : { y: '105%', opacity: 0.01 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.78,
+              delay: prefersReducedMotion ? 0 : delayBase + index * 0.09,
+              ease: EDITORIAL_EASE,
+            }}
+          >
+            {line}
+          </motion.span>
         </span>
       ))}
     </span>
@@ -74,7 +70,7 @@ export function ParallaxFrame({
   innerClassName,
 }: ParallaxFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
@@ -84,16 +80,16 @@ export function ParallaxFrame({
 
   return (
     <div ref={containerRef} className={cn('relative overflow-hidden', className)}>
-      {prefersReducedMotion ? (
-        <div className={cn('relative h-full w-full', innerClassName)}>{children}</div>
-      ) : (
-        <motion.div
-          style={{ y }}
-          className={cn('relative h-full w-full scale-[1.12]', innerClassName)}
-        >
-          {children}
-        </motion.div>
-      )}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y }}
+        className={cn(
+          'relative h-full w-full',
+          !prefersReducedMotion && 'scale-[1.12]',
+          innerClassName,
+        )}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }
@@ -112,7 +108,7 @@ export function ClinicalStatBar({
   className,
 }: ClinicalStatBarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const isInView = useInView(containerRef, { once: true, margin: '0px 0px -16px 0px' });
   const clamped = Math.max(0, Math.min(100, percentage));
 
@@ -151,25 +147,19 @@ export function ClinicalStatBar({
         aria-valuemax={100}
         aria-valuenow={clamped}
       >
-        {prefersReducedMotion ? (
-          <div
-            className={cn(
-              'h-full origin-left',
-              theme === 'dark' ? 'bg-champagne-light' : 'bg-burgundy',
-            )}
-            style={{ transform: `scaleX(${clamped / 100})` }}
-          />
-        ) : (
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: clamped / 100 } : { scaleX: 0 }}
-            transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
-            className={cn(
-              'h-full origin-left',
-              theme === 'dark' ? 'bg-champagne-light' : 'bg-burgundy',
-            )}
-          />
-        )}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={
+            isInView || prefersReducedMotion
+              ? { scaleX: clamped / 100 }
+              : { scaleX: 0 }
+          }
+          transition={{ duration: prefersReducedMotion ? 0 : 0.95, ease: EDITORIAL_EASE }}
+          className={cn(
+            'h-full origin-left',
+            theme === 'dark' ? 'bg-champagne-light' : 'bg-burgundy',
+          )}
+        />
       </div>
     </div>
   );
@@ -182,7 +172,7 @@ export interface SilkDividerProps {
 
 export function SilkDivider({ theme = 'light', className }: SilkDividerProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const isInView = useInView(ref, { once: true, margin: '0px 0px -12px 0px' });
 
   return (
@@ -195,24 +185,15 @@ export function SilkDivider({ theme = 'light', className }: SilkDividerProps) {
         className,
       )}
     >
-      {prefersReducedMotion ? (
-        <div
-          className={cn(
-            'h-full w-full',
-            theme === 'dark' ? 'bg-champagne-light/60' : 'bg-champagne/70',
-          )}
-        />
-      ) : (
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-          transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
-          className={cn(
-            'h-full w-full origin-center',
-            theme === 'dark' ? 'bg-champagne-light/60' : 'bg-champagne/70',
-          )}
-        />
-      )}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={isInView || prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.95, ease: EDITORIAL_EASE }}
+        className={cn(
+          'h-full w-full origin-center',
+          theme === 'dark' ? 'bg-champagne-light/60' : 'bg-champagne/70',
+        )}
+      />
     </div>
   );
 }
@@ -224,22 +205,18 @@ export interface StaggerGridProps {
 
 export function StaggerGrid({ children, className }: StaggerGridProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const isInView = useInView(ref, { once: true, margin: '0px 0px -16px 0px' });
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div
       ref={ref}
       initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
+      animate={isInView || prefersReducedMotion ? 'visible' : 'hidden'}
       variants={{
         hidden: {},
         visible: {
-          transition: { staggerChildren: 0.08 },
+          transition: { staggerChildren: prefersReducedMotion ? 0 : 0.08 },
         },
       }}
       className={className}
@@ -255,11 +232,7 @@ export interface StaggerItemProps {
 }
 
 export function StaggerItem({ children, className }: StaggerItemProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const prefersReducedMotion = useReducedMotion() === true;
 
   return (
     <motion.div
@@ -268,7 +241,7 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.56, ease: EDITORIAL_EASE },
+          transition: { duration: prefersReducedMotion ? 0 : 0.56, ease: EDITORIAL_EASE },
         },
       }}
       className={className}
@@ -285,19 +258,19 @@ export interface ImageRevealProps {
 
 export function ImageReveal({ children, className }: ImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
   const isInView = useInView(ref, { once: true, margin: '0px 0px -16px 0px' });
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <div ref={ref} className={cn('overflow-hidden', className)}>
       <motion.div
         initial={{ opacity: 0, scale: 1.05 }}
-        animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.05 }}
-        transition={{ duration: 0.78, ease: EDITORIAL_EASE }}
+        animate={
+          isInView || prefersReducedMotion
+            ? { opacity: 1, scale: 1 }
+            : { opacity: 0, scale: 1.05 }
+        }
+        transition={{ duration: prefersReducedMotion ? 0 : 0.78, ease: EDITORIAL_EASE }}
         className="relative h-full w-full"
       >
         {children}
@@ -315,7 +288,7 @@ export function SlidingTabUnderline({
   layoutId = 'active-tab-indicator',
   className,
 }: SlidingTabUnderlineProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
 
   return (
     <motion.span
