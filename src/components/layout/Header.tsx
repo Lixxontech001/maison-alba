@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 export function Header() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [megaMenuFocus, setMegaMenuFocus] = useState<'shop' | 'concerns'>('shop');
   const closeTimerRef = useRef<number | null>(null);
 
@@ -30,6 +31,12 @@ export function Header() {
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -92,7 +99,12 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-40 w-full border-b border-hairline bg-alabaster"
+      className={cn(
+        'sticky top-0 z-40 w-full border-b transition-colors duration-300',
+        isScrolled || megaMenuOpen
+          ? 'border-hairline bg-alabaster/95'
+          : 'border-hairline/60 bg-alabaster',
+      )}
       onMouseLeave={scheduleMegaClose}
     >
       {/* Mobile Header (< lg) */}

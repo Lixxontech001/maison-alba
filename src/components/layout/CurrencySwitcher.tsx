@@ -4,14 +4,22 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { CURRENCY_CONFIG, SUPPORTED_CURRENCIES } from '@/lib/currency';
 import { useCurrencyStore } from '@/store/useCurrencyStore';
+import { SlidingTabUnderline } from '@/components/ui/MotionPrimitives';
 import { cn } from '@/lib/utils';
 
 export interface CurrencySwitcherProps {
   variant?: 'dropdown' | 'inline';
+  theme?: 'light' | 'dark';
+  layoutId?: string;
   className?: string;
 }
 
-export function CurrencySwitcher({ variant = 'dropdown', className }: CurrencySwitcherProps) {
+export function CurrencySwitcher({
+  variant = 'dropdown',
+  theme = 'light',
+  layoutId = 'currency-underline',
+  className,
+}: CurrencySwitcherProps) {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -55,26 +63,50 @@ export function CurrencySwitcher({ variant = 'dropdown', className }: CurrencySw
       <div
         role="group"
         aria-label="Select currency"
-        className={cn('inline-flex w-full border border-hairline bg-crisp', className)}
+        className={cn('inline-flex items-center gap-3', className)}
       >
         {SUPPORTED_CURRENCIES.map((code, index) => {
           const isActive = activeCurrency === code;
           return (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setCurrency(code)}
-              aria-pressed={isActive}
-              className={cn(
-                'flex h-11 flex-1 items-center justify-center rounded-none font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors',
-                index > 0 && 'border-l border-hairline',
-                isActive
-                  ? 'bg-burgundy text-alabaster'
-                  : 'bg-transparent text-espresso hover:bg-sand',
+            <span key={code} className="inline-flex items-center gap-3">
+              {index > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'text-[10px]',
+                    theme === 'dark' ? 'text-alabaster/25' : 'text-hairline',
+                  )}
+                >
+                  /
+                </span>
               )}
-            >
-              {CURRENCY_CONFIG[code].label}
-            </button>
+              <button
+                type="button"
+                onClick={() => setCurrency(code)}
+                aria-pressed={isActive}
+                className={cn(
+                  'relative min-h-[32px] pb-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors',
+                  isActive
+                    ? theme === 'dark'
+                      ? 'text-alabaster'
+                      : 'text-espresso'
+                    : theme === 'dark'
+                      ? 'text-[#A89F96] hover:text-alabaster'
+                      : 'text-stone hover:text-espresso',
+                )}
+              >
+                {code}
+                {isActive && (
+                  <SlidingTabUnderline
+                    layoutId={layoutId}
+                    className={cn(
+                      'absolute inset-x-0 bottom-0 h-[1.5px]',
+                      theme === 'dark' ? 'bg-alabaster' : 'bg-burgundy',
+                    )}
+                  />
+                )}
+              </button>
+            </span>
           );
         })}
       </div>
@@ -89,17 +121,14 @@ export function CurrencySwitcher({ variant = 'dropdown', className }: CurrencySw
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={`Currency: ${activeCurrency}. Change currency`}
-        className="inline-flex h-11 items-center gap-1 rounded-none px-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:text-burgundy"
+        className="inline-flex h-10 items-center gap-1 rounded-none px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-espresso transition-colors hover:text-burgundy"
       >
         <span className="tabular-nums">{activeCurrency}</span>
         <ChevronDown
-          size={13}
+          size={12}
           strokeWidth={1.25}
           aria-hidden="true"
-          className={cn(
-            'transition-transform duration-200',
-            open && 'rotate-180',
-          )}
+          className={cn('transition-transform duration-200', open && 'rotate-180')}
         />
       </button>
 
@@ -107,7 +136,7 @@ export function CurrencySwitcher({ variant = 'dropdown', className }: CurrencySw
         <ul
           role="listbox"
           aria-label="Currency options"
-          className="absolute right-0 top-full z-50 mt-1 w-40 rounded-none border border-hairline bg-alabaster"
+          className="absolute right-0 top-full z-50 mt-2 w-36 rounded-none border border-hairline bg-alabaster"
         >
           {SUPPORTED_CURRENCIES.map((code) => {
             const config = CURRENCY_CONFIG[code];
@@ -121,15 +150,15 @@ export function CurrencySwitcher({ variant = 'dropdown', className }: CurrencySw
                     setOpen(false);
                   }}
                   className={cn(
-                    'flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors',
+                    'flex min-h-[42px] w-full items-center justify-between px-4 py-2 text-left font-mono text-[11px] uppercase tracking-[0.12em] transition-colors',
                     isActive
-                      ? 'bg-burgundy-tint font-medium text-burgundy'
-                      : 'text-espresso hover:bg-sand',
+                      ? 'bg-sand font-medium text-burgundy'
+                      : 'text-espresso hover:bg-sand/60',
                   )}
                 >
-                  <span>{config.label}</span>
-                  <span className="text-[10px] tracking-[0.06em] text-stone">
-                    {code === 'USD' ? 'US' : code === 'CAD' ? 'CA' : 'QA'}
+                  <span>{config.code}</span>
+                  <span className="text-[10px] text-stone">
+                    {code === 'USD' ? '$' : code === 'CAD' ? 'CA$' : 'QAR'}
                   </span>
                 </button>
               </li>

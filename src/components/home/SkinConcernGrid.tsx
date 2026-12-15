@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CONCERN_COLLECTIONS } from '@/data/collections';
-import { StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
+import { MaskReveal, StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const CONCERN_CLINICAL_FOCUS: Record<string, string> = {
   'barrier-repair': 'Ceramides, cholesterol & ectoin',
@@ -20,14 +20,19 @@ export function SkinConcernGrid() {
       <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="flex flex-col gap-3 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-              Targeted Care
-            </p>
+            <div className="flex items-center justify-between gap-4 sm:justify-start">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+                Targeted Care
+              </p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone md:hidden">
+                Swipe →
+              </span>
+            </div>
             <h2
               id="concerns-heading"
-              className="mt-2 font-serif text-[30px] font-normal leading-[1.1] tracking-[-0.02em] text-espresso sm:text-[42px]"
+              className="mt-2 font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
             >
-              Shop by Skin Concern
+              <MaskReveal lines={['Shop by Skin Concern']} />
             </h2>
           </div>
           <p className="max-w-sm font-sans text-[13px] leading-[1.6] text-stone">
@@ -35,9 +40,13 @@ export function SkinConcernGrid() {
           </p>
         </div>
 
-        <StaggerGrid className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:mt-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+        {/* Mobile horizontal snap-scroll rail / Desktop 4-column grid */}
+        <StaggerGrid className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mt-10 md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-x-8">
           {CONCERN_COLLECTIONS.map((concern, index) => (
-            <StaggerItem key={concern.id} className="h-full">
+            <StaggerItem
+              key={concern.id}
+              className="h-full w-[76vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none"
+            >
               <Link
                 href={`/shop?concern=${concern.handle}`}
                 className="group flex h-full flex-col"
@@ -47,7 +56,7 @@ export function SkinConcernGrid() {
                     src={concern.image.url}
                     alt={concern.image.altText}
                     fill
-                    sizes="(max-width: 639px) 50vw, 25vw"
+                    sizes="(max-width: 767px) 76vw, (max-width: 1023px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </div>
@@ -56,7 +65,7 @@ export function SkinConcernGrid() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy">
                     0{index + 1}
                   </span>
-                  <h3 className="mt-1 font-serif text-[16px] font-normal leading-[1.25] text-espresso transition-colors group-hover:text-burgundy sm:text-[20px]">
+                  <h3 className="mt-1 font-serif text-[18px] font-normal leading-[1.25] text-espresso transition-colors group-hover:text-burgundy sm:text-[20px]">
                     {concern.title}
                   </h3>
                   <p className="mt-1 line-clamp-2 font-sans text-[12px] leading-[1.5] text-stone">

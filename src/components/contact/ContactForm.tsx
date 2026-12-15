@@ -97,7 +97,7 @@ export function ContactForm() {
   }
 
   const labelClass =
-    'mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone';
+    'mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75';
   const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
 
   return (
@@ -150,7 +150,7 @@ export function ContactForm() {
               id="contact-topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value as (typeof TOPICS)[number])}
-              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+              className="input-luxury cursor-pointer appearance-none pr-10"
             >
               {TOPICS.map((item) => (
                 <option key={item} value={item}>
@@ -162,7 +162,7 @@ export function ContactForm() {
               size={14}
               strokeWidth={1.25}
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
             />
           </div>
         </div>
@@ -194,7 +194,7 @@ export function ContactForm() {
               clearError('message');
             }}
             placeholder="How can we help?"
-            className={cn(inputClass('message'), 'resize-y')}
+            className={cn(inputClass('message'), 'input-luxury-textarea resize-y')}
           />
           {errors.message && (
             <p className="mt-1.5 font-sans text-[11px] text-error">{errors.message}</p>

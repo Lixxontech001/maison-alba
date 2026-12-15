@@ -12,7 +12,12 @@ import { useCurrencyStore } from '@/store/useCurrencyStore';
 import { formatPrice } from '@/lib/currency';
 import { Price } from '@/components/ui/Price';
 import { Button } from '@/components/ui/Button';
-import { EDITORIAL_EASE, StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
+import {
+  EDITORIAL_EASE,
+  MaskReveal,
+  StaggerGrid,
+  StaggerItem,
+} from '@/components/ui/MotionPrimitives';
 import type { Product } from '@/types/shopify';
 
 const SET_HANDLES = [
@@ -94,14 +99,25 @@ export function CuratedSetsSection() {
       <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-              Sets &amp; Duos
-            </p>
+            <div className="flex items-center justify-between gap-4 sm:justify-start">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+                Sets &amp; Duos
+              </p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone md:hidden">
+                Swipe →
+              </span>
+            </div>
             <h2
               id="sets-heading"
-              className="mt-2 font-serif text-[30px] font-normal leading-[1.1] tracking-[-0.02em] text-espresso sm:text-[42px]"
+              className="mt-2 font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[42px]"
             >
-              Complete <em className="italic">Routines</em>
+              <MaskReveal
+                lines={[
+                  <>
+                    Complete <em className="italic">Routines</em>
+                  </>,
+                ]}
+              />
             </h2>
           </div>
 
@@ -114,7 +130,8 @@ export function CuratedSetsSection() {
           </Button>
         </div>
 
-        <StaggerGrid className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:mt-10 md:grid-cols-3 lg:gap-x-8">
+        {/* Mobile horizontal snap-scroll rail / Desktop 3-column grid */}
+        <StaggerGrid className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0 lg:gap-x-8">
           {sets.map((product) => {
             const defaultVariant = product.variants[0];
             if (!defaultVariant) {
@@ -129,7 +146,10 @@ export function CuratedSetsSection() {
             const isAdded = addedHandle === product.handle;
 
             return (
-              <StaggerItem key={product.id} className="h-full">
+              <StaggerItem
+                key={product.id}
+                className="h-full w-[76vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none"
+              >
                 <article className="group flex h-full flex-col">
                   {/* Pure Unobstructed Studio Photo */}
                   <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
@@ -142,14 +162,14 @@ export function CuratedSetsSection() {
                         src={product.featuredImage.url}
                         alt={product.featuredImage.altText}
                         fill
-                        sizes="(max-width: 767px) 100vw, 33vw"
+                        sizes="(max-width: 767px) 76vw, 33vw"
                         className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                       <Image
                         src={product.hoverImage.url}
                         alt={product.hoverImage.altText}
                         fill
-                        sizes="(max-width: 767px) 100vw, 33vw"
+                        sizes="(max-width: 767px) 76vw, 33vw"
                         className="object-cover opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
                       />
                     </Link>
@@ -159,7 +179,7 @@ export function CuratedSetsSection() {
                       <button
                         type="button"
                         onClick={() => handleAddSet(product)}
-                        className="flex h-10 w-full items-center justify-center gap-1.5 rounded-none bg-burgundy font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-alabaster transition-colors hover:bg-burgundy-dark"
+                        className="flex h-10 w-full items-center justify-center gap-1.5 rounded-none bg-burgundy font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-alabaster transition-colors hover:bg-burgundy-dark active:scale-[0.985]"
                       >
                         <AnimatePresence mode="wait" initial={false}>
                           {isAdded ? (
@@ -192,24 +212,16 @@ export function CuratedSetsSection() {
                     </div>
                   </div>
 
-                  {/* Open-Canvas Minimal Metadata */}
+                  {/* Collision-Free Open-Canvas Minimal Metadata */}
                   <div className="mt-3.5 flex flex-1 flex-col">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
-                        {meta?.label ?? 'SET'}
-                        {savingsUsd > 0
-                          ? ` · SAVE ${formatPrice(savingsUsd, activeCurrency)}`
-                          : ''}
-                      </span>
-                      <Price
-                        amountUsd={defaultVariant.price.amount}
-                        compareAtUsd={defaultVariant.compareAtPrice?.amount}
-                        className="shrink-0 font-sans text-[13px] font-medium text-espresso"
-                        compareClassName="text-[11px]"
-                      />
-                    </div>
+                    <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                      {meta?.label ?? 'SET'}
+                      {savingsUsd > 0
+                        ? ` · SAVE ${formatPrice(savingsUsd, activeCurrency)}`
+                        : ''}
+                    </p>
 
-                    <h3 className="mt-1.5 font-serif text-[19px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso">
+                    <h3 className="mt-1.5 line-clamp-2 font-serif text-[17px] font-normal leading-[1.25] tracking-[-0.01em] text-espresso sm:text-[19px]">
                       <Link
                         href={`/product/${product.handle}`}
                         className="transition-colors hover:text-burgundy"
@@ -222,23 +234,27 @@ export function CuratedSetsSection() {
                       {meta?.includes ?? product.subtitle}
                     </p>
 
-                    {/* Mobile Hairline Add Button */}
-                    <div className="mt-auto pt-3 lg:hidden">
+                    <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
+                      <Price
+                        amountUsd={defaultVariant.price.amount}
+                        compareAtUsd={defaultVariant.compareAtPrice?.amount}
+                        className="shrink-0 font-sans text-[13px] font-medium text-espresso sm:text-[14px]"
+                        compareClassName="text-[11px]"
+                      />
+
                       <button
                         type="button"
                         onClick={() => handleAddSet(product)}
-                        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-none border border-hairline bg-transparent px-3 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-espresso"
+                        aria-label={`Add ${product.title} to bag`}
+                        className="inline-flex shrink-0 items-center gap-1 border-b border-espresso/50 pb-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-espresso transition-opacity active:opacity-60 lg:hidden"
                       >
                         {isAdded ? (
                           <>
-                            Added
-                            <Check size={11} strokeWidth={1.5} aria-hidden="true" />
+                            <span>Added</span>
+                            <Check size={10} strokeWidth={1.5} aria-hidden="true" />
                           </>
                         ) : (
-                          <>
-                            <Plus size={11} strokeWidth={1.25} aria-hidden="true" />
-                            Add to Bag
-                          </>
+                          <span>+ Add</span>
                         )}
                       </button>
                     </div>

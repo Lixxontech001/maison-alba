@@ -9,6 +9,7 @@ import {
 } from '@/lib/currency';
 import { useCurrencyStore } from '@/store/useCurrencyStore';
 import { Accordion, type AccordionItemData } from '@/components/ui/Accordion';
+import { ClinicalStatBar } from '@/components/ui/MotionPrimitives';
 
 export interface ProductAccordionsProps {
   product: Product;
@@ -119,16 +120,15 @@ export function ProductAccordions({ product }: ProductAccordionsProps) {
           </p>
           <ul className="divide-y divide-hairline border-t border-hairline">
             {product.metafields.clinicalStats.map((stat) => (
-              <li key={stat.claim} className="flex items-start gap-4 py-3.5 last:pb-1">
-                <span className="w-16 shrink-0 font-mono text-[24px] font-normal leading-none tabular-nums text-burgundy">
-                  {stat.percentage}%
-                </span>
-                <div>
-                  <p className="font-sans text-[13px] leading-[1.55] text-espresso">
-                    {stat.claim}
-                  </p>
-                  <p className="mt-1 font-sans text-[11px] text-stone">{stat.sampleSize}</p>
-                </div>
+              <li key={stat.claim} className="space-y-2 py-4 last:pb-1">
+                <ClinicalStatBar
+                  percentage={stat.percentage}
+                  label={stat.claim}
+                  theme="light"
+                />
+                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone/80">
+                  {stat.sampleSize}
+                </p>
               </li>
             ))}
           </ul>

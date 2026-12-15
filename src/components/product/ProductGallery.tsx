@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ImageNode } from '@/types/shopify';
-import { EDITORIAL_EASE } from '@/components/ui/Reveal';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import { cn } from '@/lib/utils';
 
 export interface ProductGalleryProps {
@@ -16,12 +16,12 @@ export interface ProductGalleryProps {
 const SWIPE_THRESHOLD_PX = 40;
 
 export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [[activeIndex, direction], setSlide] = useState<[number, 1 | -1]>([0, 1]);
   const touchStartXRef = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    setActiveIndex(0);
+    setSlide([0, 1]);
   }, [productTitle]);
 
   const total = images.length;
@@ -31,12 +31,19 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
     return null;
   }
 
+  const selectIndex = (nextIndex: number) => {
+    if (nextIndex === activeIndex) {
+      return;
+    }
+    setSlide([nextIndex, nextIndex > activeIndex ? 1 : -1]);
+  };
+
   const goPrev = () => {
-    setActiveIndex((current) => (current === 0 ? total - 1 : current - 1));
+    setSlide(([current]) => [current === 0 ? total - 1 : current - 1, -1]);
   };
 
   const goNext = () => {
-    setActiveIndex((current) => (current === total - 1 ? 0 : current + 1));
+    setSlide(([current]) => [current === total - 1 ? 0 : current + 1, 1]);
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
@@ -79,7 +86,7 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
                   role="tab"
                   aria-selected={selected}
                   aria-label={`View image ${index + 1} of ${total}`}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => selectIndex(index)}
                   className={cn(
                     'relative aspect-[4/5] w-full overflow-hidden rounded-none border bg-sand transition-colors',
                     selected
@@ -109,10 +116,18 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${activeImage.url}-${activeIndex}`}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: EDITORIAL_EASE }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, x: direction * 28 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: direction * -28 }
+              }
+              transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EDITORIAL_EASE }}
               className="relative h-full w-full"
             >
               <Image
@@ -168,7 +183,7 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
                   role="tab"
                   aria-selected={selected}
                   aria-label={`Select image ${index + 1} of ${total}`}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => selectIndex(index)}
                   className="flex h-6 w-6 items-center justify-center"
                 >
                   <span

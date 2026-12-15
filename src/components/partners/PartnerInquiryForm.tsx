@@ -134,7 +134,7 @@ export function PartnerInquiryForm() {
 
   const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
   const labelClass =
-    'mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone';
+    'mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-7">
@@ -201,7 +201,7 @@ export function PartnerInquiryForm() {
               onChange={(e) =>
                 updateField('businessType', e.target.value as PartnerInquiry['businessType'])
               }
-              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+              className="input-luxury cursor-pointer appearance-none pr-10"
             >
               {BUSINESS_TYPES.map((type) => (
                 <option key={type} value={type}>
@@ -213,7 +213,7 @@ export function PartnerInquiryForm() {
               size={14}
               strokeWidth={1.25}
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
             />
           </div>
         </div>
@@ -229,7 +229,7 @@ export function PartnerInquiryForm() {
               onChange={(e) =>
                 updateField('region', e.target.value as PartnerInquiry['region'])
               }
-              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+              className="input-luxury cursor-pointer appearance-none pr-10"
             >
               {REGIONS.map((region) => (
                 <option key={region} value={region}>
@@ -241,7 +241,7 @@ export function PartnerInquiryForm() {
               size={14}
               strokeWidth={1.25}
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
             />
           </div>
         </div>
@@ -306,7 +306,7 @@ export function PartnerInquiryForm() {
                   e.target.value as PartnerInquiry['locationsOrRooms'],
                 )
               }
-              className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+              className="input-luxury cursor-pointer appearance-none pr-10"
             >
               {ROOM_TIERS.map((tier) => (
                 <option key={tier} value={tier}>
@@ -318,7 +318,7 @@ export function PartnerInquiryForm() {
               size={14}
               strokeWidth={1.25}
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
             />
           </div>
         </div>
@@ -333,7 +333,7 @@ export function PartnerInquiryForm() {
             value={form.notes}
             onChange={(e) => updateField('notes', e.target.value)}
             placeholder="Outline your treatment suites, retail assortment needs, or target opening window…"
-            className={cn(inputClass('notes'), 'resize-y')}
+            className={cn(inputClass('notes'), 'input-luxury-textarea resize-y')}
           />
           {errors.notes && (
             <p className="mt-1.5 font-sans text-[11px] text-error">{errors.notes}</p>

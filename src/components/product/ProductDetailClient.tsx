@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Heart } from 'lucide-react';
-import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
+import { ClinicalStatBar, EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import type { Product } from '@/types/shopify';
 import type { DeliveryCadenceWeeks, PurchaseMode } from '@/types/commerce';
 import { CATEGORY_LABELS } from '@/data/collections';
@@ -189,11 +189,18 @@ export function ProductDetailClient({
               />
             </div>
 
-            {/* Clinical Headline Callout */}
-            <div className="mt-5 border-l-2 border-burgundy bg-sand px-4 py-3">
+            {/* Clinical Headline Callout + Animated Clinical Bar */}
+            <div className="mt-5 space-y-3 border-l-2 border-burgundy bg-sand px-4 py-3.5">
               <p className="font-sans text-[12px] font-medium leading-[1.55] text-espresso">
                 {product.metafields.clinicalHeadline}
               </p>
+              {product.metafields.clinicalStats[0] && (
+                <ClinicalStatBar
+                  percentage={product.metafields.clinicalStats[0].percentage}
+                  label={product.metafields.clinicalStats[0].claim}
+                  theme="light"
+                />
+              )}
             </div>
 
             {/* Editorial Description */}
@@ -201,10 +208,10 @@ export function ProductDetailClient({
               {product.description}
             </p>
 
-            {/* Variant Selector */}
+            {/* Variant Selector — Architectural Tabs with layoutId Top Accent */}
             {product.variants.length > 1 && (
               <div className="mt-6">
-                <p className="mb-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+                <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-stone">
                   Select {product.variants[0]?.selectedOptions[0]?.name ?? 'Size'}
                 </p>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -217,13 +224,30 @@ export function ProductDetailClient({
                         onClick={() => setSelectedVariantIndex(index)}
                         aria-pressed={selected}
                         className={cn(
-                          'flex min-h-[44px] items-center justify-center rounded-none border px-3 py-2 text-center font-sans text-[12px] font-medium transition-colors',
+                          'relative flex min-h-[56px] flex-col items-start justify-center rounded-none border px-3.5 py-2.5 text-left transition-colors',
                           selected
-                            ? 'border-espresso bg-espresso text-alabaster'
-                            : 'border-hairline bg-crisp text-espresso hover:border-espresso',
+                            ? 'border-espresso bg-sand text-espresso'
+                            : 'border-hairline bg-transparent text-espresso hover:border-espresso/60',
                         )}
                       >
-                        {variant.title}
+                        {selected && (
+                          <motion.span
+                            layoutId="pdp-variant-accent"
+                            aria-hidden="true"
+                            transition={{
+                              duration: prefersReducedMotion ? 0 : 0.28,
+                              ease: EDITORIAL_EASE,
+                            }}
+                            className="absolute inset-x-0 top-0 h-[2px] bg-burgundy"
+                          />
+                        )}
+                        <span className="font-sans text-[12px] font-medium">
+                          {variant.title}
+                        </span>
+                        <Price
+                          amountUsd={variant.price.amount}
+                          className="mt-0.5 font-mono text-[11px] text-stone"
+                        />
                       </button>
                     );
                   })}

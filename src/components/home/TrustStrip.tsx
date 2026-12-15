@@ -1,32 +1,47 @@
-const BENCHMARKS = [
-  'DERMATOLOGIST FORMULATED',
-  'DISCLOSED ACTIVE CONCENTRATIONS',
-  'ZERO SYNTHETIC FRAGRANCE',
-  'DISPATCH: NORTH AMERICA & GCC',
-] as const;
+const MARQUEE_ITEMS: Array<{ text: string; italic: boolean }> = [
+  { text: 'Dermatologist Formulated', italic: false },
+  { text: 'Disclosed Active Percentages', italic: true },
+  { text: 'Zero Synthetic Fragrance', italic: false },
+  { text: 'Cold-Pressed Botanicals', italic: true },
+  { text: 'Express Dispatch: North America & GCC', italic: false },
+];
+
+function MarqueeSequence({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+    >
+      {MARQUEE_ITEMS.map((item) => (
+        <span key={item.text} className="inline-flex shrink-0 items-center gap-8 sm:gap-12">
+          <span
+            className={
+              item.italic
+                ? 'whitespace-nowrap font-serif text-[16px] font-normal italic tracking-[-0.01em] text-espresso'
+                : 'whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-stone'
+            }
+          >
+            {item.text}
+          </span>
+          <span
+            aria-hidden="true"
+            className="block h-[1px] w-5 bg-espresso/25"
+          />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export function TrustStrip() {
   return (
     <section
-      aria-label="Clinical benchmarks"
-      className="border-b border-hairline bg-alabaster py-4"
+      aria-label="Formulation standards"
+      className="alba-marquee overflow-hidden border-b border-hairline bg-alabaster py-4"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-between lg:gap-x-0">
-          {BENCHMARKS.map((item, index) => (
-            <li key={item} className="flex items-center">
-              {index > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="mr-5 hidden h-3 w-[1px] bg-hairline lg:inline-block"
-                />
-              )}
-              <span className="font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-stone">
-                {item}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <div className="alba-marquee-track items-center">
+        <MarqueeSequence />
+        <MarqueeSequence hidden />
       </div>
     </section>
   );

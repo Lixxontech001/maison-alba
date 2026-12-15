@@ -41,7 +41,7 @@ export function MegaMenu({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: EDITORIAL_EASE }}
-            className="fixed inset-x-0 bottom-0 top-[72px] z-30 hidden cursor-default bg-espresso/25 lg:block"
+            className="fixed inset-0 top-0 z-30 hidden cursor-default bg-obsidian/35 lg:block"
           />
 
           {/* Full-Width Dropdown Panel */}

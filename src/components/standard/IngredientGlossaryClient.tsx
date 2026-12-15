@@ -90,7 +90,7 @@ export function IngredientGlossaryClient() {
             size={14}
             strokeWidth={1.25}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-stone"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone"
           />
           <input
             id="glossary-search"
@@ -98,7 +98,7 @@ export function IngredientGlossaryClient() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search molecule or INCI"
-            className="input-luxury pl-6 [&::-webkit-search-cancel-button]:hidden"
+            className="input-luxury h-11 pl-9 [&::-webkit-search-cancel-button]:hidden"
           />
         </div>
       </div>

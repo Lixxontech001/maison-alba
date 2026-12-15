@@ -1,5 +1,6 @@
 'use client';
 
+import { Check } from 'lucide-react';
 import type {
   CategoryHandle,
   Collection,
@@ -15,10 +16,10 @@ import {
   ROUTINE_COLLECTIONS,
   SUBCATEGORY_LABELS,
 } from '@/data/collections';
-import { SORT_OPTIONS } from '@/lib/filters';
 import { useUIStore } from '@/store/useUIStore';
 import { Drawer } from '@/components/ui/Drawer';
 import { Button } from '@/components/ui/Button';
+import { SlidingTabUnderline } from '@/components/ui/MotionPrimitives';
 import { cn } from '@/lib/utils';
 
 export interface MobileFilterDrawerProps {
@@ -31,6 +32,29 @@ export interface MobileFilterDrawerProps {
   onSelectRoutine: (routine: RoutineStep | undefined) => void;
   onSelectSort: (sort: SortOption) => void;
   onClearAll: () => void;
+}
+
+const COMPACT_SORT_TABS: Array<{ value: SortOption; label: string }> = [
+  { value: 'featured', label: 'Featured' },
+  { value: 'bestselling', label: 'Bestselling' },
+  { value: 'price-asc', label: 'Low–High' },
+  { value: 'price-desc', label: 'High–Low' },
+];
+
+function CheckSquare({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-none border transition-colors',
+        checked
+          ? 'border-burgundy bg-burgundy text-alabaster'
+          : 'border-espresso/30 bg-transparent',
+      )}
+    >
+      {checked && <Check size={10} strokeWidth={1.5} />}
+    </span>
+  );
 }
 
 export function MobileFilterDrawer({
@@ -66,63 +90,69 @@ export function MobileFilterDrawer({
       eyebrow="Refine Catalog"
       title="Filter & Sort"
       footer={
-        <div className="grid grid-cols-[auto_1fr] gap-3">
-          <Button variant="secondary" onClick={onClearAll}>
+        <div className="flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={onClearAll}
+            className="shrink-0 border-b border-espresso/40 pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+          >
             Clear All
-          </Button>
-          <Button variant="primary" fullWidth onClick={close}>
-            View {resultCount} {resultCount === 1 ? 'Formulation' : 'Formulations'}
+          </button>
+          <Button variant="primary" onClick={close} className="min-w-[180px]">
+            Show {resultCount} {resultCount === 1 ? 'Result' : 'Results'}
           </Button>
         </div>
       }
     >
-      {/* Sort */}
-      <div className="border-b border-hairline pb-6">
-        <p className="mb-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+      {/* Sort — Single Horizontal Underlined Tab Row */}
+      <div className="border-b border-hairline pb-5">
+        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
           Sort By
         </p>
-        <div className="grid grid-cols-2 gap-2">
-          {SORT_OPTIONS.map((option) => {
+        <div
+          role="tablist"
+          aria-label="Sort formulas"
+          className="no-scrollbar flex items-center gap-5 overflow-x-auto pb-1"
+        >
+          {COMPACT_SORT_TABS.map((option) => {
             const active = filters.sort === option.value;
             return (
               <button
                 key={option.value}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => onSelectSort(option.value)}
-                aria-pressed={active}
                 className={cn(
-                  'flex min-h-[44px] items-center justify-center rounded-none border px-3 text-center font-sans text-[11px] font-medium transition-colors',
-                  active
-                    ? 'border-burgundy bg-burgundy-tint text-burgundy'
-                    : 'border-hairline bg-crisp text-espresso hover:border-espresso',
+                  'relative shrink-0 whitespace-nowrap pb-2 font-sans text-[12px] transition-colors',
+                  active ? 'font-medium text-espresso' : 'text-stone hover:text-espresso',
                 )}
               >
                 {option.label}
+                {active && <SlidingTabUnderline layoutId="mobile-filter-sort" />}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Category & Subcategory */}
-      {isCategoryLocked && lockedCollection.subcategories && lockedCollection.subcategories.length > 0 ? (
-        <div className="border-b border-hairline py-6">
-          <p className="mb-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+      {/* Category & Subcategory — Open-Canvas Hairline Rows */}
+      {isCategoryLocked &&
+      lockedCollection.subcategories &&
+      lockedCollection.subcategories.length > 0 ? (
+        <div className="pt-6">
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
             Subcategory
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div>
             <button
               type="button"
               onClick={() => onSelectSubcategory(undefined)}
               aria-pressed={!filters.subcategory}
-              className={cn(
-                'min-h-[44px] rounded-none border px-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.12em] transition-colors',
-                !filters.subcategory
-                  ? 'border-burgundy bg-burgundy-tint text-burgundy'
-                  : 'border-hairline bg-crisp text-espresso',
-              )}
+              className="flex min-h-[48px] w-full items-center justify-between border-b border-hairline py-3.5 text-left font-sans text-[13px] text-espresso transition-colors hover:text-burgundy"
             >
-              All
+              <span className={cn(!filters.subcategory && 'font-medium')}>All</span>
+              <CheckSquare checked={!filters.subcategory} />
             </button>
             {lockedCollection.subcategories.map((sub) => {
               const active = filters.subcategory === sub.handle;
@@ -132,61 +162,50 @@ export function MobileFilterDrawer({
                   type="button"
                   onClick={() => onSelectSubcategory(active ? undefined : sub.handle)}
                   aria-pressed={active}
-                  className={cn(
-                    'min-h-[44px] rounded-none border px-3.5 font-sans text-[11px] font-medium transition-colors',
-                    active
-                      ? 'border-burgundy bg-burgundy-tint text-burgundy'
-                      : 'border-hairline bg-crisp text-espresso',
-                  )}
+                  className="flex min-h-[48px] w-full items-center justify-between border-b border-hairline py-3.5 text-left font-sans text-[13px] text-espresso transition-colors hover:text-burgundy"
                 >
-                  {sub.label}
+                  <span className={cn(active && 'font-medium')}>{sub.label}</span>
+                  <CheckSquare checked={active} />
                 </button>
               );
             })}
           </div>
         </div>
       ) : (
-        <div className="border-b border-hairline py-6">
-          <p className="mb-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+        <div className="pt-6">
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
             Category
           </p>
-          <div className="space-y-2">
+          <div>
             <button
               type="button"
               onClick={() => onSelectCategory(undefined)}
               aria-pressed={!filters.category}
-              className={cn(
-                'flex min-h-[44px] w-full items-center justify-between rounded-none border px-4 font-sans text-[12px] transition-colors',
-                !filters.category
-                  ? 'border-burgundy bg-burgundy-tint font-medium text-burgundy'
-                  : 'border-hairline bg-crisp text-espresso',
-              )}
+              className="flex min-h-[48px] w-full items-center justify-between border-b border-hairline py-3.5 text-left font-sans text-[13px] text-espresso transition-colors hover:text-burgundy"
             >
-              <span>All Formulations</span>
+              <span className={cn(!filters.category && 'font-medium')}>All Formulas</span>
+              <CheckSquare checked={!filters.category} />
             </button>
+
             {CATEGORY_COLLECTIONS.map((cat) => {
               const catHandle = cat.handle as CategoryHandle;
               const active = activeCategoryForSubs === catHandle;
               const subcategories = CATEGORY_SUBCATEGORY_MAP[catHandle];
 
               return (
-                <div key={cat.id} className="space-y-2">
+                <div key={cat.id}>
                   <button
                     type="button"
                     onClick={() => onSelectCategory(active ? undefined : catHandle)}
                     aria-pressed={active}
-                    className={cn(
-                      'flex min-h-[44px] w-full items-center justify-between rounded-none border px-4 text-left font-sans text-[12px] transition-colors',
-                      active
-                        ? 'border-burgundy bg-burgundy-tint font-medium text-burgundy'
-                        : 'border-hairline bg-crisp text-espresso',
-                    )}
+                    className="flex min-h-[48px] w-full items-center justify-between border-b border-hairline py-3.5 text-left font-sans text-[13px] text-espresso transition-colors hover:text-burgundy"
                   >
-                    <span>{cat.title}</span>
+                    <span className={cn(active && 'font-medium')}>{cat.title}</span>
+                    <CheckSquare checked={active} />
                   </button>
 
                   {active && subcategories.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pl-2">
+                    <div className="pl-4">
                       {subcategories.map((subHandle) => {
                         const subActive = filters.subcategory === subHandle;
                         return (
@@ -197,14 +216,12 @@ export function MobileFilterDrawer({
                               onSelectSubcategory(subActive ? undefined : subHandle)
                             }
                             aria-pressed={subActive}
-                            className={cn(
-                              'min-h-[40px] rounded-none border px-3 font-sans text-[11px] transition-colors',
-                              subActive
-                                ? 'border-espresso bg-espresso text-alabaster'
-                                : 'border-hairline bg-alabaster text-stone',
-                            )}
+                            className="flex min-h-[44px] w-full items-center justify-between border-b border-hairline/70 py-3 text-left font-sans text-[12px] text-stone transition-colors hover:text-espresso"
                           >
-                            {SUBCATEGORY_LABELS[subHandle]}
+                            <span className={cn(subActive && 'font-medium text-espresso')}>
+                              {SUBCATEGORY_LABELS[subHandle]}
+                            </span>
+                            <CheckSquare checked={subActive} />
                           </button>
                         );
                       })}
@@ -219,11 +236,11 @@ export function MobileFilterDrawer({
 
       {/* Concern */}
       {!isConcernLocked && (
-        <div className="border-b border-hairline py-6">
-          <p className="mb-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+        <div className="pt-7">
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
             Skin Concern
           </p>
-          <div className="grid grid-cols-1 gap-2">
+          <div>
             {CONCERN_COLLECTIONS.map((concern) => {
               const handle = concern.handle as SkinConcernHandle;
               const active = filters.concern === handle;
@@ -233,14 +250,10 @@ export function MobileFilterDrawer({
                   type="button"
                   onClick={() => onSelectConcern(active ? undefined : handle)}
                   aria-pressed={active}
-                  className={cn(
-                    'flex min-h-[44px] items-center justify-between rounded-none border px-4 text-left font-sans text-[12px] transition-colors',
-                    active
-                      ? 'border-burgundy bg-burgundy-tint font-medium text-burgundy'
-                      : 'border-hairline bg-crisp text-espresso',
-                  )}
+                  className="flex min-h-[48px] w-full items-center justify-between border-b border-hairline py-3.5 text-left font-sans text-[13px] text-espresso transition-colors hover:text-burgundy"
                 >
-                  <span>{concern.title}</span>
+                  <span className={cn(active && 'font-medium')}>{concern.title}</span>
+                  <CheckSquare checked={active} />
                 </button>
               );
             })}
@@ -250,11 +263,11 @@ export function MobileFilterDrawer({
 
       {/* Routine */}
       {!isRoutineLocked && (
-        <div className="pt-6">
-          <p className="mb-3 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-stone">
+        <div className="pt-7 pb-2">
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
             Routine
           </p>
-          <div className="grid grid-cols-2 gap-2">
+          <div>
             {ROUTINE_COLLECTIONS.map((routine) => {
               const handle = routine.handle as RoutineStep;
               const active = filters.routine === handle;
@@ -264,14 +277,10 @@ export function MobileFilterDrawer({
                   type="button"
                   onClick={() => onSelectRoutine(active ? undefined : handle)}
                   aria-pressed={active}
-                  className={cn(
-                    'flex min-h-[44px] items-center justify-center rounded-none border px-3 font-sans text-[11px] font-medium uppercase tracking-[0.12em] transition-colors',
-                    active
-                      ? 'border-burgundy bg-burgundy-tint text-burgundy'
-                      : 'border-hairline bg-crisp text-espresso',
-                  )}
+                  className="flex min-h-[48px] w-full items-center justify-between border-b border-hairline py-3.5 text-left font-sans text-[13px] text-espresso transition-colors hover:text-burgundy"
                 >
-                  {routine.title}
+                  <span className={cn(active && 'font-medium')}>{routine.title}</span>
+                  <CheckSquare checked={active} />
                 </button>
               );
             })}

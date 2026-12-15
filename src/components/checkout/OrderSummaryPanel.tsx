@@ -7,6 +7,7 @@ import type { AppliedPromo, CartItem } from '@/types/commerce';
 import type { CartSummary } from '@/store/useCartStore';
 import type { PromoValidationResult } from '@/lib/promo';
 import { Price } from '@/components/ui/Price';
+import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
 export interface OrderSummaryPanelProps {
@@ -114,11 +115,11 @@ export function OrderSummaryPanel({
           <form onSubmit={handlePromoSubmit} noValidate>
             <label
               htmlFor="checkout-promo-input"
-              className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone"
+              className="mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75"
             >
               Promo Code
             </label>
-            <div className="flex items-end gap-4">
+            <div className="flex items-center gap-2">
               <input
                 id="checkout-promo-input"
                 type="text"
@@ -137,12 +138,9 @@ export function OrderSummaryPanel({
                   promoError && 'input-luxury-error',
                 )}
               />
-              <button
-                type="submit"
-                className="shrink-0 border-b border-espresso pb-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
-              >
+              <Button type="submit" variant="secondary" className="shrink-0 px-5">
                 Apply
-              </button>
+              </Button>
             </div>
             {promoError && (
               <p role="alert" className="mt-1.5 font-sans text-[11px] text-error">

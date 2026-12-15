@@ -161,7 +161,7 @@ export function CartDrawer() {
 
           {/* Promo Code Box */}
           <div className="mt-6 border-t border-hairline pt-5">
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+            <p className="mb-2 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75">
               Promo Code
             </p>
 
@@ -184,7 +184,7 @@ export function CartDrawer() {
               </div>
             ) : (
               <form onSubmit={handleApplyPromo} noValidate>
-                <div className="flex items-end gap-4">
+                <div className="flex items-center gap-2">
                   <label htmlFor="cart-promo-input" className="sr-only">
                     Promo code
                   </label>
@@ -205,12 +205,9 @@ export function CartDrawer() {
                       promoError ? 'input-luxury-error' : ''
                     }`}
                   />
-                  <button
-                    type="submit"
-                    className="shrink-0 border-b border-espresso pb-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
-                  >
+                  <Button type="submit" variant="secondary" className="shrink-0 px-5">
                     Apply
-                  </button>
+                  </Button>
                 </div>
                 {promoError && (
                   <p role="alert" className="mt-1.5 font-sans text-[11px] text-error">

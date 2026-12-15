@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
 import type { DeliveryMethod, OrderRecord, ShippingAddress } from '@/types/commerce';
 import { SHIPPING_METHOD_META, SHIPPING_RATES_USD, formatPrice } from '@/lib/currency';
@@ -8,6 +9,7 @@ import { getCartSummary, useCartStore } from '@/store/useCartStore';
 import { useCurrencyStore } from '@/store/useCurrencyStore';
 import { generateOrderReference, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives';
 import { OrderSummaryPanel } from './OrderSummaryPanel';
 import { OrderConfirmationView } from './OrderConfirmationView';
 
@@ -38,6 +40,7 @@ type CheckoutStage = 1 | 2 | 3;
 
 export function CheckoutClient() {
   const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const [stage, setStage] = useState<CheckoutStage>(1);
   const [address, setAddress] = useState<ShippingAddress>(INITIAL_ADDRESS);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('standard');
@@ -201,7 +204,7 @@ export function CheckoutClient() {
 
   const inputClass = (key: string) => cn('input-luxury', errors[key] && 'input-luxury-error');
   const labelClass =
-    'mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-stone';
+    'mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-espresso/75';
 
   const stageSteps: Array<{ num: CheckoutStage; label: string }> = [
     { num: 1, label: 'Information' },
@@ -210,16 +213,16 @@ export function CheckoutClient() {
   ];
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
-      <header className="mb-10 border-b border-hairline pb-6">
+    <section className="mx-auto max-w-[1440px] px-5 pt-8 pb-12 sm:px-8 sm:pt-12 sm:pb-14 lg:px-12 lg:pt-14 lg:pb-16">
+      <header className="mb-10">
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy">
-          MAISON ALBA · Checkout Ledger
+          MAISON ALBA · Checkout
         </p>
         <h1 className="mt-2 font-serif text-[34px] font-normal leading-[1.08] tracking-[-0.02em] text-espresso sm:text-[46px]">
-          Complete Your Ritual
+          Complete Your Order
         </h1>
 
-        <ol className="mt-6 flex flex-wrap items-center gap-7">
+        <ol className="mt-7 flex flex-wrap items-center gap-7">
           {stageSteps.map((step) => {
             const isActive = stage === step.num;
             const isCompleted = stage > step.num;
@@ -230,12 +233,12 @@ export function CheckoutClient() {
                   disabled={step.num > stage}
                   onClick={() => setStage(step.num)}
                   className={cn(
-                    'inline-flex items-center gap-2 border-b-[1.5px] pb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none',
+                    'inline-flex items-center gap-2 pb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus:outline-none',
                     isActive
-                      ? 'border-burgundy text-burgundy'
+                      ? 'text-burgundy'
                       : isCompleted
-                        ? 'border-hairline text-espresso hover:border-espresso'
-                        : 'cursor-default border-transparent text-stone/55',
+                        ? 'text-espresso hover:text-burgundy'
+                        : 'cursor-default text-stone/55',
                   )}
                 >
                   <span className="font-mono text-[10px] tabular-nums">
@@ -251,6 +254,19 @@ export function CheckoutClient() {
             );
           })}
         </ol>
+
+        {/* Animated Burgundy Step Progress Bar */}
+        <div
+          aria-hidden="true"
+          className="relative mt-3 h-[2px] w-full overflow-hidden bg-hairline"
+        >
+          <motion.div
+            initial={false}
+            animate={{ scaleX: stage / 3 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: EDITORIAL_EASE }}
+            className="h-full w-full origin-left bg-burgundy"
+          />
+        </div>
       </header>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -368,7 +384,7 @@ export function CheckoutClient() {
                           e.target.value as ShippingAddress['country'],
                         )
                       }
-                      className="input-luxury cursor-pointer appearance-none bg-transparent pr-8"
+                      className="input-luxury cursor-pointer appearance-none pr-10"
                     >
                       {COUNTRIES.map((country) => (
                         <option key={country} value={country}>
@@ -380,7 +396,7 @@ export function CheckoutClient() {
                       size={14}
                       strokeWidth={1.25}
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+                      className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-stone"
                     />
                   </div>
                 </div>

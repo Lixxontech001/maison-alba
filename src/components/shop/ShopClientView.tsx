@@ -208,7 +208,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
                     id="shop-sort-select"
                     value={effectiveFilters.sort}
                     onChange={(event) => handleSelectSort(event.target.value as SortOption)}
-                    className="input-luxury min-w-[164px] cursor-pointer appearance-none bg-transparent py-1.5 pr-7 font-sans text-[12px]"
+                    className="input-luxury h-10 min-w-[172px] cursor-pointer appearance-none pr-9 font-sans text-[12px]"
                   >
                     {SORT_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -220,7 +220,7 @@ export function ShopClientView({ lockedCollection }: ShopClientViewProps) {
                     size={13}
                     strokeWidth={1.25}
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-stone"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone"
                   />
                 </div>
               </div>
